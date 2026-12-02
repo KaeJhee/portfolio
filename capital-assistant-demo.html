@@ -311,7 +311,7 @@ html.kg-motion:not(.kg-settled) .mockup-card:not(.kg-in) { opacity: 0; }
 // (html.framed, set in the head) it does nothing at all, so the height the frame reports never moves. Standalone, it adds
 // html.kg-motion when motion is allowed, then shows the boot overlay once per session when the page also has no #address
 // and is not printing. Timers drive it (never rAF alone) and a hard removal at 2.5s keeps background tabs from sticking.
-// window.kgBoot resolves when the overlay starts to fade; part 2 (end of body) starts the entrance from there.
+// window.kgBoot resolves when the overlay starts to fade; part 2 (after the page markup) starts the entrance from there.
 (function () {
   const root = document.documentElement;
   if (root.classList.contains('framed')) return;
@@ -462,6 +462,48 @@ html.kg-motion:not(.kg-settled) .mockup-card:not(.kg-in) { opacity: 0; }
     </div>
   </div>
 </div>
+<script>
+// Opening motion, part 2 of 2: runs only under html.kg-motion, once the boot overlay starts to fade (or at once).
+// The page is three blocks: the demo note, the instructions and the simulation card. Each fades up once, staggered.
+// Nothing inside the card animates, because the simulation renders its own state. settle() (3s after part 1 runs, and
+// before printing) drops every pending hidden state and finishes running fade-ups.
+(function () {
+  const root = document.documentElement;
+  if (!root.classList.contains('kg-motion')) return;
+  const EASE = 'cubic-bezier(0.2, 0.8, 0.2, 1)', RISE_MS = 500, STEP_MS = 80, CAP_MS = 300, SAFETY_MS = 3000;
+  const blocks = [...document.querySelectorAll('.demo-flag, .mock-note, .mockup-card')];
+  const anims = new Set();
+  let settled = root.classList.contains('kg-settled'); // part 1's 3s safety already fired: never hide what is painted
+
+  function rise(el, delay) {
+    if (el.classList.contains('kg-in')) return;
+    el.classList.add('kg-in');
+    if (!el.animate) return;
+    const a = el.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: RISE_MS, delay, easing: EASE, fill: 'backwards' });
+    anims.add(a);
+    a.onfinish = a.oncancel = () => anims.delete(a);
+  }
+  function settle() {
+    settled = true;
+    root.classList.add('kg-settled');
+    anims.forEach(a => a.finish());
+  }
+  function start() {
+    if (settled) return;
+    // A load with an #address shows its target at once, with every block above it: a lift still running there would skew the scroll to it
+    let t = null;
+    try { t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) {}
+    blocks.forEach((el, i) => {
+      if (t && (el === t || el.compareDocumentPosition(t) & Node.DOCUMENT_POSITION_FOLLOWING)) el.classList.add('kg-in');
+      else rise(el, Math.min(i * STEP_MS, CAP_MS));
+    });
+  }
+
+  setTimeout(settle, Math.max(0, SAFETY_MS - (performance.now() - (window.kgT0 || 0))));
+  window.addEventListener('beforeprint', settle);
+  (window.kgBoot || Promise.resolve()).then(start);
+})();
+</script>
 <script>
 const SendCore = (() => {
   const TRK_DASHBOARD_PATH = '/dashboards/collections';
@@ -1749,48 +1791,6 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('resize', post);
   if (window.ResizeObserver) new ResizeObserver(post).observe(document.documentElement);
   post();
-})();
-</script>
-<script>
-// Opening motion, part 2 of 2: runs only under html.kg-motion, once the boot overlay starts to fade (or at once).
-// The page is three blocks: the demo note, the instructions and the simulation card. Each fades up once, staggered.
-// Nothing inside the card animates, because the simulation renders its own state. settle() (3s after part 1 runs, and
-// before printing) drops every pending hidden state and finishes running fade-ups.
-(function () {
-  const root = document.documentElement;
-  if (!root.classList.contains('kg-motion')) return;
-  const EASE = 'cubic-bezier(0.2, 0.8, 0.2, 1)', RISE_MS = 500, STEP_MS = 80, CAP_MS = 300, SAFETY_MS = 3000;
-  const blocks = [...document.querySelectorAll('.demo-flag, .mock-note, .mockup-card')];
-  const anims = new Set();
-  let settled = root.classList.contains('kg-settled'); // part 1's 3s safety already fired: never hide what is painted
-
-  function rise(el, delay) {
-    if (el.classList.contains('kg-in')) return;
-    el.classList.add('kg-in');
-    if (!el.animate) return;
-    const a = el.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: RISE_MS, delay, easing: EASE, fill: 'backwards' });
-    anims.add(a);
-    a.onfinish = a.oncancel = () => anims.delete(a);
-  }
-  function settle() {
-    settled = true;
-    root.classList.add('kg-settled');
-    anims.forEach(a => a.finish());
-  }
-  function start() {
-    if (settled) return;
-    // A load with an #address shows its target at once, with every block above it: a lift still running there would skew the scroll to it
-    let t = null;
-    try { t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) {}
-    blocks.forEach((el, i) => {
-      if (t && (el === t || el.compareDocumentPosition(t) & Node.DOCUMENT_POSITION_FOLLOWING)) el.classList.add('kg-in');
-      else rise(el, Math.min(i * STEP_MS, CAP_MS));
-    });
-  }
-
-  setTimeout(settle, Math.max(0, SAFETY_MS - (performance.now() - (window.kgT0 || 0))));
-  window.addEventListener('beforeprint', settle);
-  (window.kgBoot || Promise.resolve()).then(start);
 })();
 </script>
 </body>
