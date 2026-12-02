@@ -640,9 +640,144 @@ details.more[open] > summary { margin-bottom: 4px; }
   .exp-head { flex-direction: column; align-items: flex-start; gap: 6px; }
   .exp-role { flex-direction: column; gap: 0; }
 }
+
+/* ── Opening motion, in the style of the Ghost Valuation Model ──
+   Boot overlay (once per session), Overview hero decode, stat count-up, one-time fade-ups.
+   Every hidden state sits under html.kg-motion, which JS adds only when motion is allowed.
+   html.kg-settled (3s safety, beforeprint) drops them all; print forces final states. */
+.kg-boot { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 16px; cursor: pointer; background: var(--bg); transition: opacity 0.24s ease-out; }
+.kg-boot.is-fading { opacity: 0; pointer-events: none; cursor: default; }
+.kg-boot-box { width: min(440px, 100%); display: flex; flex-direction: column; gap: 14px; animation: kg-boot-in 0.3s ease-out both; }
+.kg-boot-head { display: flex; align-items: center; gap: 14px; }
+.kg-boot-name { font-size: 17px; font-weight: 600; line-height: 1.3; color: var(--text); }
+.kg-boot-tag { font-size: 11px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-2); text-wrap: balance; }
+.kg-boot-log { display: flex; flex-direction: column; gap: 5px; padding: 12px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); font-family: var(--mono); font-size: 11.5px; color: var(--text-2); }
+.kg-boot-line { display: flex; align-items: baseline; gap: 10px; min-width: 0; white-space: nowrap; }
+.kg-boot-line.is-wait, .kg-boot-line:not(.is-done) .kg-boot-ok { visibility: hidden; }
+.kg-boot-n { flex-shrink: 0; width: 2ch; color: var(--text-2); }
+.kg-boot-txt { flex: 1 1 auto; min-width: 0; overflow: hidden; }
+.kg-boot-ok { flex-shrink: 0; font-size: 10px; font-weight: 600; letter-spacing: 0.12em; color: var(--ghost); }
+.kg-boot-line.is-ready .kg-boot-txt { color: var(--accent); font-weight: 700; }
+.kg-cursor::after { content: ""; display: inline-block; width: 0.55em; height: 1em; margin-left: 2px; vertical-align: -2px; background: var(--ghost); animation: kg-blink 1s steps(1) infinite; }
+.kg-boot-meter { display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 11px; color: var(--text-2); }
+.kg-boot-meter i { flex: 1; height: 4px; background: var(--border); border-radius: 999px; overflow: hidden; }
+.kg-boot-meter b { display: block; width: 0; height: 100%; background: var(--ghost); }
+.kg-boot-meter span { min-width: 32px; text-align: right; }
+.kg-boot-skip { font-size: 11px; color: var(--text-2); text-align: center; }
+@keyframes kg-boot-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes kg-blink { 50% { opacity: 0; } }
+@media (max-width: 380px) { .kg-boot-log { font-size: 10.5px; } }
+/* Pending targets are opacity-only, so scrollIntoView and the scroll bot measure true positions; the lift lives in element.animate() */
+html.kg-motion:not(.kg-settled) #tab-overview .hero:not(.kg-in),
+html.kg-motion:not(.kg-settled) .stat:not(.kg-in),
+html.kg-motion:not(.kg-settled) .project:not(.kg-in),
+html.kg-motion:not(.kg-settled) .detail:not(.kg-in) { opacity: 0; }
+/* Stat tiles: a top accent line draws in, then rests at .35 */
+html.kg-motion .stat { position: relative; }
+html.kg-motion .stat.kg-in::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; pointer-events: none; transform-origin: left; opacity: 0.35; background: linear-gradient(90deg, transparent, var(--kg-c, var(--ghost)), transparent); animation: kg-scan 1.1s ease-out var(--kg-d, 0ms) both; }
+html.kg-settled .stat.kg-in::before { animation: none; }
+@keyframes kg-scan { 0% { transform: scaleX(0); opacity: 1; } 50% { opacity: 1; } 100% { transform: scaleX(1); opacity: 0.35; } }
+@media print {
+  .kg-boot, html.kg-motion .stat::before { display: none !important; }
+  html.kg-motion #tab-overview .hero, html.kg-motion .stat, html.kg-motion .project, html.kg-motion .detail { opacity: 1 !important; transform: none !important; }
+}
 </style>
 </head>
 <body>
+<script>
+// Opening motion, part 1 of 2: runs before any content paints. Adds html.kg-motion when motion is allowed,
+// then shows the boot overlay once per session when the page is also top level, has no #address and is not
+// printing. Timers drive it (never rAF alone) and a hard removal at 2.5s keeps background tabs from sticking.
+// window.kgBoot resolves when the overlay starts to fade; part 2 (end of body) starts the entrance from there.
+(function () {
+  const root = document.documentElement;
+  let ok = false, top = false;
+  try { ok = !matchMedia('(prefers-reduced-motion: reduce)').matches && !matchMedia('print').matches; } catch (e) {}
+  if (!ok) return;
+  root.classList.add('kg-motion');
+  // The 3s safety counts from here (nothing paints before this script) and is armed here too, so a late or missing part 2 never leaves content hidden
+  window.kgT0 = performance.now();
+  setTimeout(() => root.classList.add('kg-settled'), 3000);
+  try { top = window.self === window.top; } catch (e) {}
+  if (!top || location.hash) return;
+  try {
+    if (sessionStorage.getItem('kg.portfolio.booted') === '1') return;
+    sessionStorage.setItem('kg.portfolio.booted', '1');
+  } catch (e) { /* storage blocked: show it on each load */ }
+
+  const TYPE_MS = 900, HOLD_MS = 260, FADE_MS = 240, FAILSAFE_MS = 2500;
+  const LINES = [['01', 'load toast work · 10 tools', 'OK'], ['02', 'load ghost strategies · 10 tools', 'OK'], ['03', 'build, validate, document', 'OK'], ['', 'ready ◆ portfolio', '']];
+  const ov = document.createElement('div');
+  ov.className = 'kg-boot';
+  ov.setAttribute('aria-hidden', 'true');
+  ov.innerHTML = '<div class="kg-boot-box"><div class="kg-boot-head"><div class="hero-icon">KG</div><div><div class="kg-boot-name">Kristopher Gallow</div>' +
+    '<div class="kg-boot-tag">Portfolio · Toast and Ghost Strategies</div></div></div><div class="kg-boot-log">' +
+    LINES.map(l => '<div class="kg-boot-line is-wait' + (l[2] ? '' : ' is-ready') + '"><span class="kg-boot-n">' + l[0] + '</span><span class="kg-boot-txt"></span>' +
+      (l[2] ? '<span class="kg-boot-ok">[' + l[2] + ']</span>' : '') + '</div>').join('') +
+    '</div><div class="kg-boot-meter"><i><b></b></i><span>0%</span></div><div class="kg-boot-skip">click or press any key to skip</div></div>';
+  document.body.prepend(ov);
+
+  const rows = [...ov.querySelectorAll('.kg-boot-line')], txt = rows.map(r => r.querySelector('.kg-boot-txt'));
+  const bar = ov.querySelector('.kg-boot-meter b'), pct = ov.querySelector('.kg-boot-meter span');
+  const total = LINES.reduce((n, l) => n + l[1].length, 0), step = Math.max(1, Math.ceil(total / (TYPE_MS / 16)));
+  let chars = 0, phase = 'typing', faded;
+  window.kgBoot = new Promise(r => { faded = r; });
+
+  function paint() {
+    let left = chars, cur = -1;
+    LINES.forEach((l, i) => {
+      const n = Math.max(0, Math.min(l[1].length, left));
+      left -= l[1].length;
+      txt[i].textContent = l[1].slice(0, n);
+      rows[i].classList.toggle('is-wait', n === 0);
+      rows[i].classList.toggle('is-done', n === l[1].length);
+      if (cur < 0 && n < l[1].length) cur = i;
+    });
+    txt.forEach((t, i) => t.classList.toggle('kg-cursor', i === (cur < 0 ? LINES.length - 1 : cur)));
+    const p = Math.round(chars / total * 100) + '%';
+    bar.style.width = p;
+    pct.textContent = p;
+  }
+  function fade() {
+    if (phase !== 'typing') return;
+    phase = 'fading';
+    chars = total;
+    paint();
+    ov.classList.add('is-fading');
+    faded();
+    setTimeout(gone, FADE_MS + 120);
+  }
+  function gone() {
+    if (phase === 'gone') return;
+    phase = 'gone';
+    clearInterval(typer); clearTimeout(fadeT); clearTimeout(failT);
+    window.removeEventListener('keydown', key, true);
+    window.removeEventListener('beforeprint', gone);
+    ov.remove();
+    faded();
+  }
+  // Swallow keys until the overlay is gone, so the skip key never reaches the jump menu (Cmd/Ctrl+K, /) or other
+  // shortcuts. A lone modifier does not skip, so the K of Cmd+K still lands here. Tab and browser keys keep defaults.
+  function key(e) {
+    e.stopPropagation();
+    const k = e.key;
+    if (((e.metaKey || e.ctrlKey) && /^k$/i.test(k)) || k === '/' || k === 'Enter' || k === ' ') e.preventDefault();
+    if (!/^(Meta|Control|Shift|Alt|AltGraph|CapsLock|OS)$/.test(k)) fade();
+  }
+  const typer = setInterval(() => {
+    chars = Math.min(total, chars + step);
+    paint();
+    if (chars >= total) clearInterval(typer);
+  }, 16);
+  const fadeT = setTimeout(fade, TYPE_MS + HOLD_MS);
+  const failT = setTimeout(gone, FAILSAFE_MS);
+  window.addEventListener('keydown', key, true);
+  window.addEventListener('beforeprint', gone);
+  ov.addEventListener('click', fade);
+  // A wheel or swipe over the overlay skips it instead of scrolling the page hidden underneath
+  ['wheel', 'touchmove'].forEach(t => ov.addEventListener(t, e => { e.preventDefault(); fade(); }, { passive: false }));
+})();
+</script>
 
 <!-- ── Tab bar ── -->
 <div class="tab-bar-wrap">
@@ -3906,6 +4041,146 @@ if (savedY == null && location.hash && document.fonts) {
     paint(0);
     if (hold) setBtn('Play');
   }
+})();
+</script>
+<script>
+// Opening motion, part 2 of 2: runs only under html.kg-motion, once the boot overlay starts to fade (or at once).
+// Overview hero fades up while its name decodes, the stat tiles stagger in and count up, and each .project and
+// .detail fades up once when it first nears the viewport. settle() (3s after part 1 runs, and before printing) drops every
+// pending hidden state, finishes running fade-ups and restores the exact original text. After that, fade-ups still
+// play, but only for elements that start off screen, so nothing that was already painted is hidden again.
+(function () {
+  const root = document.documentElement;
+  if (!root.classList.contains('kg-motion')) return;
+  const EASE = 'cubic-bezier(0.2, 0.8, 0.2, 1)', RISE_MS = 500, STEP_MS = 80, CAP_MS = 300, DECODE_MS = 520, COUNT_MS = 700, SAFETY_MS = 3000;
+  // Capitals scramble over the reference set; lowercase over digits and symbols, so a half-decoded name never reads as a real word
+  const UPPER = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*+<>/', LOWER = '0123456789#%&*+<>/';
+  const hero = document.querySelector('#tab-overview .hero'), h1 = hero && hero.querySelector('h1');
+  const stats = [...document.querySelectorAll('#tab-overview .stat')];
+  const pending = new Set(document.querySelectorAll('.project, .detail'));
+  const texts = new Map(), anims = new Set();
+  let settled = root.classList.contains('kg-settled'); // part 1's 3s safety already fired: never hide what is painted
+
+  function rise(el, delay) {
+    pending.delete(el);
+    if (el.classList.contains('kg-in')) return;
+    el.classList.add('kg-in');
+    if (!el.animate) return;
+    const a = el.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: RISE_MS, delay, easing: EASE, fill: 'backwards' });
+    anims.add(a);
+    // When the last lift ends, re-lay the scroll bot's dots (its only resize listener), which it measured mid-lift
+    a.onfinish = a.oncancel = () => { anims.delete(a); if (!anims.size) window.dispatchEvent(new Event('resize')); };
+  }
+  function restore(el) {
+    if (!texts.has(el)) return;
+    el.innerHTML = texts.get(el);
+    texts.delete(el);
+    if (el === h1) el.removeAttribute('aria-label');
+  }
+  // Scrambled glyphs settle left to right; screen readers get the final text from aria-label
+  function decode(el) {
+    const text = el.textContent, out = document.createElement('span'), t0 = performance.now();
+    texts.set(el, el.innerHTML);
+    el.setAttribute('aria-label', text);
+    out.setAttribute('aria-hidden', 'true');
+    // One clipped line as wide as the h1: wide glyphs never wrap it, and width:0 keeps them from widening the hero column on phones
+    out.style.cssText = 'display:block;width:0;min-width:100%;overflow:hidden;white-space:nowrap';
+    el.replaceChildren(out);
+    (function tick(now) {
+      if (!texts.has(el)) return;
+      const t = Math.max(0, Math.min(1, (now - t0) / DECODE_MS)), n = Math.floor(t * text.length);
+      let s = text.slice(0, n);
+      for (let i = n; i < text.length; i++) {
+        const c = text[i], g = c === c.toLowerCase() ? LOWER : UPPER;
+        s += c === ' ' ? ' ' : g[(Math.random() * g.length) | 0];
+      }
+      out.textContent = s;
+      if (t < 1) requestAnimationFrame(tick); else restore(el);
+    })(t0);
+    setTimeout(() => restore(el), DECODE_MS + 60);
+  }
+  // easeOutCubic on the numeric part only; prefix and suffix stay, and the end state is the original markup.
+  // Screen readers get the final text from a hidden copy; the counting digits are aria-hidden and tabular, so they never wobble
+  function count(el, delay) {
+    const m = el.textContent.match(/^(\D*)(\d+)(.*)$/);
+    if (!m) return;
+    const t0 = performance.now() + delay, to = Number(m[2]);
+    const sr = document.createElement('span'), out = document.createElement('span'), num = document.createElement('span');
+    texts.set(el, el.innerHTML);
+    sr.className = 'sr-only';
+    sr.textContent = el.textContent;
+    out.setAttribute('aria-hidden', 'true');
+    num.style.fontVariantNumeric = 'tabular-nums';
+    num.textContent = '0';
+    out.append(m[1], num, m[3]);
+    el.replaceChildren(sr, out);
+    (function tick(now) {
+      if (!texts.has(el)) return;
+      const t = Math.max(0, Math.min(1, (now - t0) / COUNT_MS));
+      num.textContent = Math.round(to * (1 - Math.pow(1 - t, 3)));
+      if (t < 1) requestAnimationFrame(tick); else restore(el);
+    })(t0);
+    setTimeout(() => restore(el), delay + COUNT_MS + 60);
+  }
+  function settle() {
+    settled = true;
+    root.classList.add('kg-settled');
+    anims.forEach(a => a.finish());
+    [...texts.keys()].forEach(restore);
+  }
+
+  function start() {
+    if (!settled) {
+      if (hero) rise(hero, 0);
+      if (h1) decode(h1);
+      stats.forEach((s, i) => {
+        const d = STEP_MS * (i + 1), v = s.querySelector('.stat-val');
+        s.style.setProperty('--kg-d', d + 150 + 'ms');
+        if (v) { s.style.setProperty('--kg-c', getComputedStyle(v).color); count(v, d); }
+        rise(s, d);
+      });
+    }
+    // A section reached by its address (load, link, jump menu, Back) shows at once, with everything above it in its
+    // tab: a lift still running there would skew the scroll to it and suspend scroll anchoring while demo frames resize
+    function land() {
+      let t = null;
+      try { t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) {}
+      const panel = t && t.closest('.tab-panel');
+      if (panel) pending.forEach(el => {
+        if (panel.contains(el) && (el === t || el.compareDocumentPosition(t) & Node.DOCUMENT_POSITION_FOLLOWING)) { pending.delete(el); el.classList.add('kg-in'); }
+      });
+    }
+    land();
+    if (!('IntersectionObserver' in window)) { pending.forEach(el => el.classList.add('kg-in')); pending.clear(); return; }
+
+    const onScreen = r => r.height > 0 && r.bottom > 0 && r.top < innerHeight;
+    let lead = settled ? 0 : 4; // the first batch queues behind the hero and the three stats
+    const io = new IntersectionObserver(entries => {
+      let i = lead;
+      lead = 0;
+      entries.forEach(e => {
+        if (!pending.has(e.target)) { io.unobserve(e.target); return; }
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        if (settled && onScreen(e.boundingClientRect)) { pending.delete(e.target); e.target.classList.add('kg-in'); }
+        else rise(e.target, Math.min(i++ * STEP_MS, CAP_MS));
+      });
+    }, { rootMargin: '10% 0px 10% 0px', threshold: 0 });
+    pending.forEach(el => io.observe(el));
+    // A tab switch shows its panel inside the click's task: start what is on screen before that frame paints
+    const mo = new MutationObserver(() => {
+      land(); // setUrl() has already moved the address when a link or Back switches the tab
+      const panel = document.querySelector('.tab-panel.active');
+      if (!panel) return;
+      const hits = [...pending].filter(el => panel.contains(el) && onScreen(el.getBoundingClientRect()));
+      hits.forEach((el, i) => { io.unobserve(el); rise(el, Math.min(i * STEP_MS, CAP_MS)); });
+    });
+    document.querySelectorAll('.tab-panel').forEach(p => mo.observe(p, { attributes: true, attributeFilter: ['class'] }));
+  }
+
+  setTimeout(settle, Math.max(0, SAFETY_MS - (performance.now() - (window.kgT0 || 0))));
+  window.addEventListener('beforeprint', settle);
+  (window.kgBoot || Promise.resolve()).then(start);
 })();
 </script>
 
