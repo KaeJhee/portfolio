@@ -763,10 +763,10 @@ details.more[open] > summary { margin-bottom: 4px; }
           </div>
           <div class="project-tag">Independent</div>
         </div>
-        <div class="project-summary">Share a job link and a local worker starts at once. It reads the posting, recommends APPLY or SKIP against my own targeting rules, and prepares a resume in my exact Word format (only the summary, bullets and skill labels change, with 0 pixels changed outside the edited lines), a cover letter on my own template, and answers to the application's questions. I review, upload and submit. Resume and cover-letter wording is checked against my own sources, and factual answers come only from my saved facts. Claude only, no API keys. Built for my own search first; a version other job seekers can run is planned.</div>
+        <div class="project-summary">A job seeker shares a job link and a local worker starts at once. It reads the posting, recommends APPLY or SKIP against the user's own targeting rules, and prepares a resume in their exact Word format (only the summary, bullets and skill labels change, with 0 pixels changed outside the edited lines in testing), a cover letter on their own template, and answers to the application's questions. The user reviews, uploads and submits. Resume and cover-letter wording is checked against the user's own sources, and factual answers come only from their saved facts. Claude only, no API keys. Single-user today; a version job seekers can install is planned.</div>
         <div class="project-meta">
           <span><b>Stack</b>Python, PyMuPDF, Claude Code CLI, vanilla JS</span>
-          <span><b>Design</b>Exact layout · grounded claims · I submit</span>
+          <span><b>Design</b>Exact layout · grounded claims · the user submits</span>
         </div>
       </div>
 
@@ -1727,16 +1727,16 @@ details.more[open] > summary { margin-bottom: 4px; }
 
     <div class="detail" id="job-market-maker">
       <h3>Job Market Maker</h3>
-      <div class="sub">Job link in, application package out · my exact Word resume format · Claude only, no API keys · I review and submit</div>
-      <p><b>One exception to the discipline above:</b> Claude designed this system as well as writing it, Claude's agents ran its tests and reviews and I accepted the results, and by design it sends my own resume and background to Claude, because tailoring them is the job.</p>
-      <p>A local Mac app that turns a job link into a ready-to-review application package. It fetches the posting from the job board's public API where one exists, scores the fit and recommends APPLY, APPLY WITH CAVEAT or SKIP against my own targeting rules, then, unless the job is a SKIP (analysis only by default, with a Generate materials button), writes three parts in parallel: a resume rewritten inside my original Word PDF, a cover letter on my own Word template, and answers to the application's questions, plus a Skills list for Workday-style forms. It never submits anything: I review, upload and click Submit. In two live runs on real public postings, both jobs were flagged SKIP with concrete reasons, and the full package, generated for both anyway, was ready about 10 to 11.5 minutes after adding the link.</p>
-      <p>I built it for my own job search first, and I plan to offer it to other job seekers next. That means setting up each person's own resume, background and targeting rules before the first run. Today it runs for one person on one Mac, and resume fidelity is verified on my own Word-made PDFs only.</p>
+      <div class="sub">Job link in, application package out · the user's exact Word resume format · Claude only, no API keys · the user reviews and submits</div>
+      <p><b>One exception to the discipline above:</b> Claude designed this system as well as writing it, Claude's agents ran its tests and reviews and I accepted the results, and by design it sends the user's resume and background to Claude, because tailoring them is the job.</p>
+      <p>A local Mac app that turns a job link into a ready-to-review application package. It fetches the posting from the job board's public API where one exists, scores the fit and recommends APPLY, APPLY WITH CAVEAT or SKIP against the user's targeting rules, then, unless the job is a SKIP (analysis only by default, with a Generate materials button), writes three parts in parallel: a resume rewritten inside the user's original Word PDF, a cover letter on their own Word template, and answers to the application's questions, plus a Skills list for Workday-style forms. It never submits anything: the user reviews, uploads and clicks Submit. In two end-to-end test runs on public postings, the full package was ready about 10 to 11.5 minutes after adding the link.</p>
+      <p>Next, I plan to offer it to job seekers to run on their own resumes, which means setting up each person's resume, background and targeting rules before the first run. Today it runs for a single user on one Mac, and resume fidelity is verified on Word-made PDFs only.</p>
 
       <h4>Try it</h4>
       <div class="demo" id="demo-jmm">
         <div class="demo-head">
           <div class="demo-title">From a job link to an application folder</div>
-          <div class="demo-note">Invented posting and data. A simulation of the app, not the real app. The resume pages were rendered by the app's real PDF engine from my public resume.</div>
+          <div class="demo-note">Invented posting and data. A simulation of the app, not the real app. The resume pages were rendered by the app's real PDF engine, with my public resume as the sample.</div>
         </div>
         <iframe class="ca-frame" id="jmm-demo-frame" src="job-market-maker-demo.html" title="Job Market Maker interactive demo" loading="lazy"></iframe>
         <a class="ca-open" href="job-market-maker-demo.html" target="_blank" rel="noopener">Open the full demo in its own tab, with the Technical and Proposal tabs</a>
@@ -1747,12 +1747,12 @@ details.more[open] > summary { margin-bottom: 4px; }
         <summary><span class="more-label"><span class="m-closed">More details</span><span class="m-open">Hide details</span></span><span class="more-list">What's unique · Who built what · Stack</span></summary>
       <h4>What's unique</h4>
       <ul>
-        <li>Edits the real PDF, not a template: only the summary, bullets and skill labels change, and a round-trip check on my resume shows 0 pixels changed outside the edited lines, with Word's line breaks reproduced on 16 of 16 editable slots</li>
+        <li>Edits the real PDF, not a template: only the summary, bullets and skill labels change, and a round-trip check on a Word-made resume shows 0 pixels changed outside the edited lines, with Word's line breaks reproduced on 16 of 16 editable slots</li>
         <li>Writes to fit: every draft is measured with the real font and line widths, and any that misses its exact line count goes back for revision, up to 3 rounds; a slot that still runs long keeps its original wording</li>
-        <li>Grounded claims: a background file built from my own resume, portfolio and project docs is the only source for claims about me, and a separate truth-check pass fixes or reverts unsupported resume wording (3 phrases corrected in the first live run)</li>
-        <li>Asks instead of guessing: application questions about logistics are answered only from my saved facts, otherwise marked as needing my input, and nothing is generated from a guessed posting</li>
+        <li>Grounded claims: a background file built from the user's own resume, portfolio and project docs is the only source for claims about them, and a separate truth-check pass fixes or reverts unsupported resume wording (3 phrases corrected in the first test run)</li>
+        <li>Asks instead of guessing: application questions about logistics are answered only from the user's saved facts, otherwise marked as needing their input, and nothing is generated from a guessed posting</li>
         <li>Readable by stream-order parsers: rewritten text is spliced back into each page's content stream at its reading position, gated by a pixel comparison with automatic fallback (0 fallbacks across 14 Word-made PDFs); not yet tested inside a real applicant tracking system</li>
-        <li>Local and locked down: the server listens on localhost only, with Host and Origin checks and a capture token for the bookmarklet, and every call that sees my resume runs with tools turned off. Those tool-less calls still send the posting, my resume and my background to Claude; the two web-enabled calls see only the company and title, or only the URL</li>
+        <li>Local and locked down: the server listens on localhost only, with Host and Origin checks and a capture token for the bookmarklet, and every call that sees the resume runs with tools turned off. Those tool-less calls still send the posting and the user's resume and background to Claude; the two web-enabled calls see only the company and title, or only the URL</li>
         <li>Reviewed before use: 5 adversarial reviewers, each checked by an independent verifier, confirmed 50 findings (some overlap), followed by fix agents and an independent QA pass; 267 unit tests now pass</li>
       </ul>
       <h4>Who built what</h4>
@@ -2038,7 +2038,7 @@ details.more[open] > summary { margin-bottom: 4px; }
       <div>
         <div class="eyebrow">About</div>
         <h1>Background and operating model</h1>
-        <p>Where I've worked, how I build, and what I'm looking for.</p>
+        <p>Where I've worked, how I build, and the work I do best.</p>
       </div>
     </div>
 
@@ -2049,7 +2049,7 @@ details.more[open] > summary { margin-bottom: 4px; }
       <p>On the team side, I oversee two teammates on daily funding execution, trained five through onboarding, and built the team's new-hire program, policy and SOP index, and training video library. I'm the operational point of contact across Sales, Risk, and Operations on capital decisions, and I ran the time study and ROI analysis behind a 0-to-1 operational strategy that shipped a 70% improvement with Product, Engineering, and Operations.</p>
       <p>Before Toast, I spent four years at Torres Financial Services in San Antonio, moving from Junior Analyst to Portfolio Management Advisor, where I built KPI dashboards for risk, budgeting, and long-term planning and worked with compliance teams on financial regulations.</p>
       <p>Outside of Toast, I founded Ghost Strategies LLC in November 2023, a registered investment advisory practice where I build LLM-powered financial tools: a portfolio analysis terminal for client reviews, a macro research terminal, a blind model evaluation bench, and a LangGraph earnings agent. The practice itself runs on a governed multi-agent operating model that requires human approval before anything is sent or published.</p>
-      <p>I'm based in San Antonio, Texas, and I work remote-only. I'm targeting Senior Manager-track or Senior IC roles in strategy, operations, risk, or AI-process work at companies where the AI-native operating model is the default, not the exception.</p>
+      <p>I'm based in San Antonio, Texas, and I work remote-only. My best work sits at the Senior Manager or senior IC level in strategy, operations, risk, and AI-process automation, where an AI-native operating model is the default, not the exception.</p>
     </div>
 
     <div class="sec">Agent team</div>
@@ -2091,7 +2091,7 @@ details.more[open] > summary { margin-bottom: 4px; }
         <p><b>Every output is validated before I trust it.</b> Deterministic checks judge model output, tools ship with test harnesses, and larger builds go through adversarial multi-agent audits before I accept them.</p>
         <p class="loop-example"><b>Real example:</b> the Portfolio Terminal passed 111 automated checks, then a 130-agent adversarial audit that confirmed 56 defects, all fixed before it was trusted with real work. Its Ghost Suite build now runs over 1,400 checks with the network blocked before any release merges.</p>
       </div>
-      <p><b>No proprietary or client data reaches a model while I build.</b> I prompt with test or sample data. Job Market Maker is the one exception by design: it tailors my own resume, so it sends my resume and background to Claude.</p>
+      <p><b>No proprietary or client data reaches a model while I build.</b> I prompt with test or sample data. Job Market Maker is the one exception by design: it tailors a user's resume, so it sends that resume and background to Claude.</p>
     </div>
 
     <div class="sec">Experience</div>
