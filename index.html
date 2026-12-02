@@ -2074,13 +2074,13 @@ details.more[open] > summary { margin-bottom: 4px; }
     <div class="sec">How I work</div>
     <div class="about-card" id="loop-card">
       <div class="loop" role="tablist" aria-label="How I build, step by step">
-        <button class="loop-step" type="button" role="tab" id="loop-tab-1" aria-controls="loop-panel-1" aria-selected="true"><span class="n">01</span><span class="t">I own the logic and architecture</span></button>
+        <button class="loop-step" type="button" role="tab" id="loop-tab-1" aria-controls="loop-panel-1" aria-selected="true"><span class="n">01</span><span class="t">I own the requirements and logic</span></button>
         <button class="loop-step" type="button" role="tab" id="loop-tab-2" aria-controls="loop-panel-2" aria-selected="false" tabindex="-1"><span class="n">02</span><span class="t">The LLM writes the code</span></button>
-        <button class="loop-step" type="button" role="tab" id="loop-tab-3" aria-controls="loop-panel-3" aria-selected="false" tabindex="-1"><span class="n">03</span><span class="t">I validate every output</span></button>
+        <button class="loop-step" type="button" role="tab" id="loop-tab-3" aria-controls="loop-panel-3" aria-selected="false" tabindex="-1"><span class="n">03</span><span class="t">Every output is validated</span></button>
       </div>
       <div class="loop-back">↺ Every change goes back through the loop. Nothing is trusted until step 03 passes.</div>
       <div class="loop-panel" role="tabpanel" id="loop-panel-1" aria-labelledby="loop-tab-1">
-        <p><b>I own the logic and architecture.</b> I decide what a tool does, how the data flows, and what counts as a correct result.</p>
+        <p><b>I own the requirements and the logic.</b> I decide what a tool does and what counts as a correct result, and on most tools I also set how the data flows. The exception is Job Market Maker, where Claude designed the system as well.</p>
         <p class="loop-example"><b>Real example:</b> in the Funding Verification Tool, the processor match rules (one processor needs an exact bank-file match, the other must differ from a known placeholder) are my business logic, isolated in code instead of buried in spreadsheet formulas.</p>
       </div>
       <div class="loop-panel" role="tabpanel" id="loop-panel-2" aria-labelledby="loop-tab-2" hidden>
@@ -2088,10 +2088,10 @@ details.more[open] > summary { margin-bottom: 4px; }
         <p class="loop-example"><b>Real example:</b> the Portfolio Terminal's roughly 4,400 lines were written by Claude from my written handoff specifications, each with a phased build order, acceptance tests, and mock fixtures. The Ghost Suite build that grew it to about 18,000 lines ran the same way, from a phased written brief with an acceptance check on every row.</p>
       </div>
       <div class="loop-panel" role="tabpanel" id="loop-panel-3" aria-labelledby="loop-tab-3" hidden>
-        <p><b>I validate every output before I trust it.</b> Deterministic checks judge model output, tools ship with test harnesses, and larger builds go through adversarial multi-agent audits.</p>
+        <p><b>Every output is validated before I trust it.</b> Deterministic checks judge model output, tools ship with test harnesses, and larger builds go through adversarial multi-agent audits before I accept them.</p>
         <p class="loop-example"><b>Real example:</b> the Portfolio Terminal passed 111 automated checks, then a 130-agent adversarial audit that confirmed 56 defects, all fixed before it was trusted with real work. Its Ghost Suite build now runs over 1,400 checks with the network blocked before any release merges.</p>
       </div>
-      <p><b>No proprietary data reaches a model.</b> I prompt with test or sample data only, so no proprietary or client information enters a model while I build.</p>
+      <p><b>No proprietary or client data reaches a model while I build.</b> I prompt with test or sample data. Job Market Maker is the one exception by design: it tailors my own resume, so it sends my resume and background to Claude.</p>
     </div>
 
     <div class="sec">Experience</div>
