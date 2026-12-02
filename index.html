@@ -642,7 +642,7 @@ details.more[open] > summary { margin-bottom: 4px; }
 }
 
 /* ── Opening motion, in the style of the Ghost Valuation Model ──
-   Boot overlay (once per session), Overview hero decode, stat count-up, one-time fade-ups.
+   Boot overlay (once every 15 minutes), Overview hero decode, stat count-up, one-time fade-ups.
    Every hidden state sits under html.kg-motion, which JS adds only when motion is allowed.
    html.kg-settled (3s safety, beforeprint) drops them all; print forces final states. */
 .kg-boot { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 16px; cursor: pointer; background: var(--bg); transition: opacity 0.24s ease-out; }
@@ -686,7 +686,7 @@ html.kg-settled .stat.kg-in::before { animation: none; }
 <body>
 <script>
 // Opening motion, part 1 of 2: runs before any content paints. Adds html.kg-motion when motion is allowed,
-// then shows the boot overlay once per session when the page is also top level, has no #address and is not
+// then shows the boot overlay once every 15 minutes when the page is also top level, has no #address and is not
 // printing. Timers drive it (never rAF alone) and a hard removal at 2.5s keeps background tabs from sticking.
 // window.kgBoot resolves when the overlay starts to fade; part 2 (end of body) starts the entrance from there.
 (function () {
@@ -700,9 +700,11 @@ html.kg-settled .stat.kg-in::before { animation: none; }
   setTimeout(() => root.classList.add('kg-settled'), 3000);
   try { top = window.self === window.top; } catch (e) {}
   if (!top || location.hash) return;
+  // Plays at most once every 15 minutes per page, so a quick refresh or back-and-forth skips it
   try {
-    if (sessionStorage.getItem('kg.portfolio.booted') === '1') return;
-    sessionStorage.setItem('kg.portfolio.booted', '1');
+    const KEY = 'kg.portfolio.bootedAt', now = Date.now(), last = Number(localStorage.getItem(KEY)) || 0;
+    if (now - last >= 0 && now - last < 15 * 60 * 1000) return;
+    localStorage.setItem(KEY, String(now));
   } catch (e) { /* storage blocked: show it on each load */ }
 
   const TYPE_MS = 900, HOLD_MS = 260, FADE_MS = 240, FAILSAFE_MS = 2500;

@@ -267,7 +267,7 @@ div.pin.mono, .pta.sm.mono { word-break: break-all; }
 }
 
 /* Opening motion, as on the portfolio (in the style of the Ghost Valuation Model). Standalone only, never in the frame.
-   Boot overlay (once per session) and one-time fade-ups of the three page blocks; nothing inside the simulation moves.
+   Boot overlay (once every 15 minutes) and one-time fade-ups of the three page blocks; nothing inside the simulation moves.
    Every hidden state sits under html.kg-motion, which JS adds only when motion is allowed.
    html.kg-settled (3s safety, beforeprint) drops them all; print forces final states.
    Orange text is under 4.5:1 on these surfaces, so overlay text is --text or --text-2; the meter and cursor carry the accent. */
@@ -309,7 +309,7 @@ html.kg-motion:not(.kg-settled) .mockup-card:not(.kg-in) { opacity: 0; }
 <script>
 // Opening motion, part 1 of 2, as on the portfolio: runs before any content paints. Inside the portfolio's frame
 // (html.framed, set in the head) it does nothing at all, so the height the frame reports never moves. Standalone, it adds
-// html.kg-motion when motion is allowed, then shows the boot overlay once per session when the page also has no #address
+// html.kg-motion when motion is allowed, then shows the boot overlay once every 15 minutes when the page also has no #address
 // and is not printing. Timers drive it (never rAF alone) and a hard removal at 2.5s keeps background tabs from sticking.
 // window.kgBoot resolves when the overlay starts to fade; part 2 (after the page markup) starts the entrance from there.
 (function () {
@@ -323,9 +323,11 @@ html.kg-motion:not(.kg-settled) .mockup-card:not(.kg-in) { opacity: 0; }
   window.kgT0 = performance.now();
   setTimeout(() => root.classList.add('kg-settled'), 3000);
   if (location.hash) return;
+  // Plays at most once every 15 minutes per page, so a quick refresh or back-and-forth skips it
   try {
-    if (sessionStorage.getItem('kg.demo.ca.booted') === '1') return;
-    sessionStorage.setItem('kg.demo.ca.booted', '1');
+    const KEY = 'kg.demo.ca.bootedAt', now = Date.now(), last = Number(localStorage.getItem(KEY)) || 0;
+    if (now - last >= 0 && now - last < 15 * 60 * 1000) return;
+    localStorage.setItem(KEY, String(now));
   } catch (e) { /* storage blocked: show it on each load */ }
 
   const TYPE_MS = 900, HOLD_MS = 260, FADE_MS = 240, FAILSAFE_MS = 2500;
