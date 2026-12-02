@@ -265,10 +265,142 @@ div.pin.mono, .pta.sm.mono { word-break: break-all; }
   .sf-row { grid-template-columns: 1fr; }
   .sf-row label { text-align: left; }
 }
+
+/* Opening motion, as on the portfolio (in the style of the Ghost Valuation Model). Standalone only, never in the frame.
+   Boot overlay (once per session) and one-time fade-ups of the three page blocks; nothing inside the simulation moves.
+   Every hidden state sits under html.kg-motion, which JS adds only when motion is allowed.
+   html.kg-settled (3s safety, beforeprint) drops them all; print forces final states.
+   Orange text is under 4.5:1 on these surfaces, so overlay text is --text or --text-2; the meter and cursor carry the accent. */
+.kg-boot { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 16px; cursor: pointer; background: var(--surface-2); transition: opacity 0.24s ease-out; }
+.kg-boot.is-fading { opacity: 0; cursor: default; }
+.kg-boot-box { width: min(440px, 100%); display: flex; flex-direction: column; gap: 14px; animation: kg-boot-in 0.3s ease-out both; }
+.kg-boot-head { display: flex; align-items: center; gap: 14px; }
+.kg-boot-icon { width: 40px; height: 40px; flex-shrink: 0; background: var(--accent-light); border: 1px solid var(--accent-border); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 600; color: var(--text-2); }
+.kg-boot-name { font-size: 17px; font-weight: 600; line-height: 1.3; color: var(--text); }
+.kg-boot-tag { font-size: 11px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-2); text-wrap: balance; }
+.kg-boot-log { display: flex; flex-direction: column; gap: 5px; padding: 12px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); font-family: var(--mono); font-size: 11.5px; color: var(--text-2); }
+.kg-boot-line { display: flex; align-items: baseline; gap: 10px; min-width: 0; white-space: nowrap; }
+.kg-boot-line.is-wait, .kg-boot-line:not(.is-done) .kg-boot-ok { visibility: hidden; }
+.kg-boot-n { flex-shrink: 0; width: 2ch; color: var(--text-2); }
+.kg-boot-txt { flex: 1 1 auto; min-width: 0; overflow: hidden; }
+.kg-boot-ok { flex-shrink: 0; font-size: 10px; font-weight: 600; letter-spacing: 0.12em; color: var(--text-2); }
+.kg-boot-line.is-ready .kg-boot-txt { color: var(--text); font-weight: 700; }
+.kg-cursor::after { content: ""; display: inline-block; width: 0.55em; height: 1em; margin-left: 2px; vertical-align: -2px; background: var(--accent); animation: kg-blink 1s steps(1) infinite; }
+.kg-boot-meter { display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 11px; color: var(--text-2); }
+.kg-boot-meter i { flex: 1; height: 4px; background: var(--border); border-radius: 999px; overflow: hidden; }
+.kg-boot-meter b { display: block; width: 0; height: 100%; background: var(--accent); }
+.kg-boot-meter span { min-width: 32px; text-align: right; }
+.kg-boot-skip { font-size: 11px; color: var(--text-2); text-align: center; }
+@keyframes kg-boot-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes kg-blink { 50% { opacity: 0; } }
+@media (max-width: 380px) { .kg-boot-log { font-size: 10.5px; } }
+/* Pending targets are opacity-only, so a load with an #address lands on true positions; the lift lives in element.animate() */
+html.kg-motion:not(.kg-settled) .demo-flag:not(.kg-in),
+html.kg-motion:not(.kg-settled) .mock-note:not(.kg-in),
+html.kg-motion:not(.kg-settled) .mockup-card:not(.kg-in) { opacity: 0; }
+@media print {
+  .kg-boot { display: none !important; }
+  html.kg-motion .demo-flag, html.kg-motion .mock-note, html.kg-motion .mockup-card { opacity: 1 !important; transform: none !important; }
+}
 </style>
 <script>try { if (window.self !== window.top) document.documentElement.classList.add('framed'); } catch (e) { document.documentElement.classList.add('framed'); }</script>
 </head>
 <body>
+<script>
+// Opening motion, part 1 of 2, as on the portfolio: runs before any content paints. Inside the portfolio's frame
+// (html.framed, set in the head) it does nothing at all, so the height the frame reports never moves. Standalone, it adds
+// html.kg-motion when motion is allowed, then shows the boot overlay once per session when the page also has no #address
+// and is not printing. Timers drive it (never rAF alone) and a hard removal at 2.5s keeps background tabs from sticking.
+// window.kgBoot resolves when the overlay starts to fade; part 2 (end of body) starts the entrance from there.
+(function () {
+  const root = document.documentElement;
+  if (root.classList.contains('framed')) return;
+  let ok = false;
+  try { ok = !matchMedia('(prefers-reduced-motion: reduce)').matches && !matchMedia('print').matches; } catch (e) {}
+  if (!ok) return;
+  root.classList.add('kg-motion');
+  // The 3s safety counts from here (nothing paints before this script) and is armed here too, so a late or missing part 2 never leaves content hidden
+  window.kgT0 = performance.now();
+  setTimeout(() => root.classList.add('kg-settled'), 3000);
+  if (location.hash) return;
+  try {
+    if (sessionStorage.getItem('kg.demo.ca.booted') === '1') return;
+    sessionStorage.setItem('kg.demo.ca.booted', '1');
+  } catch (e) { /* storage blocked: show it on each load */ }
+
+  const TYPE_MS = 900, HOLD_MS = 260, FADE_MS = 240, FAILSAFE_MS = 2500;
+  const LINES = [['01', 'load spa · 6 invented apps', 'OK'], ['02', 'salesforce, kyb, tracker, chat', 'OK'], ['03', 'arm the guards', 'OK'], ['', 'ready ◆ capital assistant demo', '']];
+  const ov = document.createElement('div');
+  ov.className = 'kg-boot';
+  ov.setAttribute('aria-hidden', 'true');
+  ov.innerHTML = '<div class="kg-boot-box"><div class="kg-boot-head"><div class="kg-boot-icon">CA</div><div><div class="kg-boot-name">Capital Assistant</div>' +
+    '<div class="kg-boot-tag">Interactive demo&nbsp;· invented data</div></div></div><div class="kg-boot-log">' +
+    LINES.map(l => '<div class="kg-boot-line is-wait' + (l[2] ? '' : ' is-ready') + '"><span class="kg-boot-n">' + l[0] + '</span><span class="kg-boot-txt"></span>' +
+      (l[2] ? '<span class="kg-boot-ok">[' + l[2] + ']</span>' : '') + '</div>').join('') +
+    '</div><div class="kg-boot-meter"><i><b></b></i><span>0%</span></div><div class="kg-boot-skip">click or press any key to skip</div></div>';
+  document.body.prepend(ov);
+
+  const rows = [...ov.querySelectorAll('.kg-boot-line')], txt = rows.map(r => r.querySelector('.kg-boot-txt'));
+  const bar = ov.querySelector('.kg-boot-meter b'), pct = ov.querySelector('.kg-boot-meter span');
+  const total = LINES.reduce((n, l) => n + l[1].length, 0), step = Math.max(1, Math.ceil(total / (TYPE_MS / 16)));
+  let chars = 0, phase = 'typing', faded;
+  window.kgBoot = new Promise(r => { faded = r; });
+
+  function paint() {
+    let left = chars, cur = -1;
+    LINES.forEach((l, i) => {
+      const n = Math.max(0, Math.min(l[1].length, left));
+      left -= l[1].length;
+      txt[i].textContent = l[1].slice(0, n);
+      rows[i].classList.toggle('is-wait', n === 0);
+      rows[i].classList.toggle('is-done', n === l[1].length);
+      if (cur < 0 && n < l[1].length) cur = i;
+    });
+    txt.forEach((t, i) => t.classList.toggle('kg-cursor', i === (cur < 0 ? LINES.length - 1 : cur)));
+    const p = Math.round(chars / total * 100) + '%';
+    bar.style.width = p;
+    pct.textContent = p;
+  }
+  function fade() {
+    if (phase !== 'typing') return;
+    phase = 'fading';
+    chars = total;
+    paint();
+    ov.classList.add('is-fading');
+    faded();
+    setTimeout(gone, FADE_MS + 120);
+  }
+  function gone() {
+    if (phase === 'gone') return;
+    phase = 'gone';
+    clearInterval(typer); clearTimeout(fadeT); clearTimeout(failT);
+    window.removeEventListener('keydown', key, true);
+    window.removeEventListener('beforeprint', gone);
+    ov.remove();
+    faded();
+  }
+  // Swallow keys until the overlay is gone, so the skip key never reaches the demo's own shortcuts (Cmd/Ctrl+Enter
+  // sends from the panel). A lone modifier does not skip, so the second key of a chord still lands here. Tab and browser keys keep defaults.
+  function key(e) {
+    e.stopPropagation();
+    const k = e.key;
+    if (((e.metaKey || e.ctrlKey) && /^k$/i.test(k)) || k === '/' || k === 'Enter' || k === ' ') e.preventDefault();
+    if (!/^(Meta|Control|Shift|Alt|AltGraph|CapsLock|OS)$/.test(k)) fade();
+  }
+  const typer = setInterval(() => {
+    chars = Math.min(total, chars + step);
+    paint();
+    if (chars >= total) clearInterval(typer);
+  }, 16);
+  const fadeT = setTimeout(fade, TYPE_MS + HOLD_MS);
+  const failT = setTimeout(gone, FAILSAFE_MS);
+  window.addEventListener('keydown', key, true);
+  window.addEventListener('beforeprint', gone);
+  ov.addEventListener('click', fade);
+  // A wheel or swipe over the overlay skips it instead of scrolling the page hidden underneath
+  ['wheel', 'touchmove'].forEach(t => ov.addEventListener(t, e => { e.preventDefault(); fade(); }, { passive: false }));
+})();
+</script>
 <p class="demo-flag">Invented data. A simulation of Capital Assistant and its guards, not the real tool.</p>
 <div class="mockup-wrap">
   <div class="mock-note">
@@ -1617,6 +1749,48 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('resize', post);
   if (window.ResizeObserver) new ResizeObserver(post).observe(document.documentElement);
   post();
+})();
+</script>
+<script>
+// Opening motion, part 2 of 2: runs only under html.kg-motion, once the boot overlay starts to fade (or at once).
+// The page is three blocks: the demo note, the instructions and the simulation card. Each fades up once, staggered.
+// Nothing inside the card animates, because the simulation renders its own state. settle() (3s after part 1 runs, and
+// before printing) drops every pending hidden state and finishes running fade-ups.
+(function () {
+  const root = document.documentElement;
+  if (!root.classList.contains('kg-motion')) return;
+  const EASE = 'cubic-bezier(0.2, 0.8, 0.2, 1)', RISE_MS = 500, STEP_MS = 80, CAP_MS = 300, SAFETY_MS = 3000;
+  const blocks = [...document.querySelectorAll('.demo-flag, .mock-note, .mockup-card')];
+  const anims = new Set();
+  let settled = root.classList.contains('kg-settled'); // part 1's 3s safety already fired: never hide what is painted
+
+  function rise(el, delay) {
+    if (el.classList.contains('kg-in')) return;
+    el.classList.add('kg-in');
+    if (!el.animate) return;
+    const a = el.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: RISE_MS, delay, easing: EASE, fill: 'backwards' });
+    anims.add(a);
+    a.onfinish = a.oncancel = () => anims.delete(a);
+  }
+  function settle() {
+    settled = true;
+    root.classList.add('kg-settled');
+    anims.forEach(a => a.finish());
+  }
+  function start() {
+    if (settled) return;
+    // A load with an #address shows its target at once, with every block above it: a lift still running there would skew the scroll to it
+    let t = null;
+    try { t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) {}
+    blocks.forEach((el, i) => {
+      if (t && (el === t || el.compareDocumentPosition(t) & Node.DOCUMENT_POSITION_FOLLOWING)) el.classList.add('kg-in');
+      else rise(el, Math.min(i * STEP_MS, CAP_MS));
+    });
+  }
+
+  setTimeout(settle, Math.max(0, SAFETY_MS - (performance.now() - (window.kgT0 || 0))));
+  window.addEventListener('beforeprint', settle);
+  (window.kgBoot || Promise.resolve()).then(start);
 })();
 </script>
 </body>
