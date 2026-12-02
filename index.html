@@ -667,7 +667,7 @@ details.more[open] > summary { margin-bottom: 4px; }
       <div>
         <div class="eyebrow">Portfolio</div>
         <h1>Kristopher Gallow</h1>
-        <p>AI-native operator and systems builder. Senior Capital Underwriter with a Process Automation focus at Toast, now on its Non-R&amp;D AI Initiatives team, plus nine LLM-powered tools shipped through Ghost Strategies LLC.</p>
+        <p>AI-native operator and systems builder. Senior Capital Underwriter with a Process Automation focus at Toast, now on its Non-R&amp;D AI Initiatives team, plus ten LLM-powered tools shipped through Ghost Strategies LLC.</p>
         <div class="hero-links">
           <a class="hero-link" href="#" data-tab-link="contact">Get in touch</a>
           <a class="hero-link" href="Gallow_K_Resume.pdf" download>Resume (PDF)</a>
@@ -683,8 +683,8 @@ details.more[open] > summary { margin-bottom: 4px; }
         <div class="stat-lbl">Years in financial services</div>
       </div>
       <div class="stat">
-        <div class="stat-val" style="color: var(--ghost);">19</div>
-        <div class="stat-lbl">Production tools shipped</div>
+        <div class="stat-val" style="color: var(--ghost);">20</div>
+        <div class="stat-lbl">Tools shipped</div>
       </div>
       <div class="stat">
         <div class="stat-val" style="color: var(--contact);">$500M+</div>
@@ -751,6 +751,22 @@ details.more[open] > summary { margin-bottom: 4px; }
         <div class="project-meta">
           <span><b>Stack</b>Python, LangGraph, LangChain, OpenRouter</span>
           <span><b>Design</b>Code-validated · bounded retries · human-approved</span>
+        </div>
+      </div>
+
+      <div class="project" data-color="ghost" data-tags="llm python js">
+        <div class="project-head">
+          <div class="project-icon">JM</div>
+          <div>
+            <div class="project-title"><a class="project-link" href="#job-market-maker">Job Market Maker</a></div>
+            <div class="project-org">Ghost Strategies · Local job-application app built with Claude Code</div>
+          </div>
+          <div class="project-tag">Independent</div>
+        </div>
+        <div class="project-summary">Share a job link and a local worker starts at once. It reads the posting, recommends APPLY or SKIP against my own targeting rules, and prepares a resume in my exact Word format (only the summary, bullets and skill labels change, with 0 pixels changed outside the edited lines), a cover letter on my own template, and answers to the application's questions. I review, upload and submit. Resume and cover-letter wording is checked against my own sources, and factual answers come only from my saved facts. Claude only, no API keys. Built for my own search first; a version other job seekers can run is planned.</div>
+        <div class="project-meta">
+          <span><b>Stack</b>Python, PyMuPDF, Claude Code CLI, vanilla JS</span>
+          <span><b>Design</b>Exact layout · grounded claims · I submit</span>
         </div>
       </div>
 
@@ -1638,7 +1654,7 @@ details.more[open] > summary { margin-bottom: 4px; }
       <div>
         <div class="eyebrow">Ghost Strategies LLC · Independent</div>
         <h1>Ghost Strategies</h1>
-        <p>Nine LLM-powered tools built independently, and a practice that runs on them under a governed multi-agent operating model. Every project ships with the same discipline: I own the logic and architecture, the LLM writes the code, I validate every output, and I only prompt with test or sample data so no proprietary information ever enters the model.</p>
+        <p>Ten LLM-powered tools built independently, and a practice that runs on them under a governed multi-agent operating model. Every project ships with the same discipline: I own the logic and architecture, the LLM writes the code, I validate every output, and I only prompt with test or sample data so no proprietary information ever enters the model.</p>
       </div>
     </div>
 
@@ -1705,6 +1721,51 @@ details.more[open] > summary { margin-bottom: 4px; }
         <span class="stack-item">Polygon</span>
         <span class="stack-item">Human-in-the-loop</span>
         <span class="stack-item">CLI</span>
+      </div>
+      </details>
+    </div>
+
+    <div class="detail" id="job-market-maker">
+      <h3>Job Market Maker</h3>
+      <div class="sub">Job link in, application package out · my exact Word resume format · Claude only, no API keys · I review and submit</div>
+      <p><b>One exception to the discipline above:</b> Claude designed this system as well as writing it, Claude's agents ran its tests and reviews and I accepted the results, and by design it sends my own resume and background to Claude, because tailoring them is the job.</p>
+      <p>A local Mac app that turns a job link into a ready-to-review application package. It fetches the posting from the job board's public API where one exists, scores the fit and recommends APPLY, APPLY WITH CAVEAT or SKIP against my own targeting rules, then, unless the job is a SKIP (analysis only by default, with a Generate materials button), writes three parts in parallel: a resume rewritten inside my original Word PDF, a cover letter on my own Word template, and answers to the application's questions, plus a Skills list for Workday-style forms. It never submits anything: I review, upload and click Submit. In two live runs on real public postings, both jobs were flagged SKIP with concrete reasons, and the full package, generated for both anyway, was ready about 10 to 11.5 minutes after adding the link.</p>
+      <p>I built it for my own job search first, and I plan to offer it to other job seekers next. That means setting up each person's own resume, background and targeting rules before the first run. Today it runs for one person on one Mac, and resume fidelity is verified on my own Word-made PDFs only.</p>
+
+      <h4>Try it</h4>
+      <div class="demo" id="demo-jmm">
+        <div class="demo-head">
+          <div class="demo-title">From a job link to an application folder</div>
+          <div class="demo-note">Invented posting and data. A simulation of the app, not the real app. The resume pages were rendered by the app's real PDF engine from my public resume.</div>
+        </div>
+        <iframe class="ca-frame" id="jmm-demo-frame" src="job-market-maker-demo.html" title="Job Market Maker interactive demo" loading="lazy"></iframe>
+        <a class="ca-open" href="job-market-maker-demo.html" target="_blank" rel="noopener">Open the full demo in its own tab, with the Technical and Proposal tabs</a>
+        <a class="print-only demo-live" href="https://kaejhee.github.io/portfolio/#demo-jmm">Try it live: kaejhee.github.io/portfolio/#demo-jmm</a>
+      </div>
+
+      <details class="more">
+        <summary><span class="more-label"><span class="m-closed">More details</span><span class="m-open">Hide details</span></span><span class="more-list">What's unique · Who built what · Stack</span></summary>
+      <h4>What's unique</h4>
+      <ul>
+        <li>Edits the real PDF, not a template: only the summary, bullets and skill labels change, and a round-trip check on my resume shows 0 pixels changed outside the edited lines, with Word's line breaks reproduced on 16 of 16 editable slots</li>
+        <li>Writes to fit: every draft is measured with the real font and line widths, and any that misses its exact line count goes back for revision, up to 3 rounds; a slot that still runs long keeps its original wording</li>
+        <li>Grounded claims: a background file built from my own resume, portfolio and project docs is the only source for claims about me, and a separate truth-check pass fixes or reverts unsupported resume wording (3 phrases corrected in the first live run)</li>
+        <li>Asks instead of guessing: application questions about logistics are answered only from my saved facts, otherwise marked as needing my input, and nothing is generated from a guessed posting</li>
+        <li>Readable by stream-order parsers: rewritten text is spliced back into each page's content stream at its reading position, gated by a pixel comparison with automatic fallback (0 fallbacks across 14 Word-made PDFs); not yet tested inside a real applicant tracking system</li>
+        <li>Local and locked down: the server listens on localhost only, with Host and Origin checks and a capture token for the bookmarklet, and every call that sees my resume runs with tools turned off. Those tool-less calls still send the posting, my resume and my background to Claude; the two web-enabled calls see only the company and title, or only the URL</li>
+        <li>Reviewed before use: 5 adversarial reviewers, each checked by an independent verifier, confirmed 50 findings (some overlap), followed by fix agents and an independent QA pass; 267 unit tests now pass</li>
+      </ul>
+      <h4>Who built what</h4>
+      <p>I owned the requirements, constraints, source material, product decisions and acceptance. Claude (Opus, in Claude Code) designed the system and wrote all of the code, tests and docs, using parallel builder agents, adversarial reviewers with independent verifiers, and a QA pass.</p>
+      <h4>Stack</h4>
+      <div class="stack">
+        <span class="stack-item">Python 3.13</span>
+        <span class="stack-item">PyMuPDF</span>
+        <span class="stack-item">Claude Code CLI (headless)</span>
+        <span class="stack-item">JSON Schema output</span>
+        <span class="stack-item">Vanilla JavaScript</span>
+        <span class="stack-item">macOS launchd</span>
+        <span class="stack-item">No API keys</span>
       </div>
       </details>
     </div>
@@ -3536,6 +3597,17 @@ document.addEventListener('click', e => {
   });
 })();
 
+// ── Job Market Maker demo frame: the demo page reports its height ──
+(function () {
+  const f = document.getElementById('jmm-demo-frame');
+  if (!f) return;
+  window.addEventListener('message', e => {
+    if (e.source !== f.contentWindow || !e.data || e.data.type !== 'jmm-demo-height') return;
+    const h = Math.ceil(Number(e.data.height));
+    if (h > 200 && h < 8000) f.style.height = h + 'px';
+  });
+})();
+
 // ── Jump menu (⌘K / Ctrl+K) ──
 (function () {
   const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
@@ -3555,7 +3627,7 @@ document.addEventListener('click', e => {
       items.push({ title: h.textContent, where: TAB_NAMES[tab], tab, target: d, keys });
     });
   });
-  [['demo-ca', 'Try: Capital Assistant', 'toast'], ['demo-send', 'Try: the send beta flow', 'toast'], ['demo-lookup', 'Try: COO/COLE Data Lookup', 'toast'], ['demo-recon', 'Try: COO/COLE reconciler', 'toast'], ['demo-aba', 'Try: routing-number lookup', 'toast'], ['demo-agent', 'Try: replay the earnings agent', 'ghost'], ['demo-vol', 'Try: portfolio volatility math', 'ghost'], ['agent-operated-practice', 'How the Ghost Strategies practice runs', 'ghost'], ['demo-bench', 'Try: blind votes and code judges', 'ghost']].forEach(([id, title, tab]) => {
+  [['demo-ca', 'Try: Capital Assistant', 'toast'], ['demo-send', 'Try: the send beta flow', 'toast'], ['demo-lookup', 'Try: COO/COLE Data Lookup', 'toast'], ['demo-recon', 'Try: COO/COLE reconciler', 'toast'], ['demo-aba', 'Try: routing-number lookup', 'toast'], ['demo-agent', 'Try: replay the earnings agent', 'ghost'], ['demo-jmm', 'Try: Job Market Maker', 'ghost'], ['demo-vol', 'Try: portfolio volatility math', 'ghost'], ['agent-operated-practice', 'How the Ghost Strategies practice runs', 'ghost'], ['demo-bench', 'Try: blind votes and code judges', 'ghost']].forEach(([id, title, tab]) => {
     const t = document.getElementById(id);
     if (t) items.push({ title, where: TAB_NAMES[tab], tab, target: t, keys: 'demo interactive' });
   });
