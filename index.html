@@ -1284,7 +1284,7 @@ details.more[open] > summary { margin-bottom: 4px; }
           <div class="ba-step"><div class="ba-num">1</div><div>Manually maintain VLOOKUP chains across four Google Sheets</div></div>
           <div class="ba-step"><div class="ba-num">2</div><div>#N/A errors propagate when Snowflake data is delayed, no path to manual fix</div></div>
           <div class="ba-step"><div class="ba-num">3</div><div>No audit trail for manual SPA verifications or Toast Checking accounts</div></div>
-          <div class="ba-step"><div class="ba-num">4</div><div>WORLDPAY and CHASE rules embedded in formulas, easily broken</div></div>
+          <div class="ba-step"><div class="ba-num">4</div><div>Processor-specific rules embedded in formulas, easily broken</div></div>
         </div>
         <div class="ba-card after">
           <div class="ba-label">After · 40 seconds</div>
@@ -1346,10 +1346,10 @@ details.more[open] > summary { margin-bottom: 4px; }
         <table class="mockup-table">
           <thead><tr><th>Ext ID</th><th>Proc</th><th>Match R</th><th>Match A</th><th>Label</th></tr></thead>
           <tbody>
-            <tr><td>EXT-8821</td><td>WORLDPAY</td><td><span class="pill-green">YES</span></td><td><span class="pill-green">YES</span></td><td><span class="pill-blue">Toast Checking</span></td></tr>
-            <tr><td>EXT-8820</td><td>CHASE</td><td><span class="pill-green">YES</span></td><td><span class="pill-orange">Check Data</span></td><td><span class="pill-gray">Pending</span></td></tr>
-            <tr><td>EXT-8819</td><td>WORLDPAY</td><td><span class="pill-orange">NO</span></td><td><span class="pill-green">YES</span></td><td><span class="pill-green">Verified</span></td></tr>
-            <tr><td>EXT-8818</td><td>CHASE</td><td><span class="pill-green">YES</span></td><td><span class="pill-green">YES</span></td><td><span class="pill-green">Verified</span></td></tr>
+            <tr><td>EXT-8821</td><td>Processor A</td><td><span class="pill-green">YES</span></td><td><span class="pill-green">YES</span></td><td><span class="pill-blue">Toast Checking</span></td></tr>
+            <tr><td>EXT-8820</td><td>Processor B</td><td><span class="pill-green">YES</span></td><td><span class="pill-orange">Check Data</span></td><td><span class="pill-gray">Pending</span></td></tr>
+            <tr><td>EXT-8819</td><td>Processor A</td><td><span class="pill-orange">NO</span></td><td><span class="pill-green">YES</span></td><td><span class="pill-green">Verified</span></td></tr>
+            <tr><td>EXT-8818</td><td>Processor B</td><td><span class="pill-green">YES</span></td><td><span class="pill-green">YES</span></td><td><span class="pill-green">Verified</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -1360,7 +1360,7 @@ details.more[open] > summary { margin-bottom: 4px; }
         <li>MID normalization for JavaScript scientific notation: Snowflake XLSX exports return Merchant IDs as 1.23E+9, breaking direct string compares</li>
         <li>Hash-join via Map objects: equivalent to NewFunding LEFT JOIN Snowflake LEFT JOIN OriginalCsv LEFT JOIN DSL, executes in milliseconds for hundreds of thousands of rows</li>
         <li>Persistent DSL Worker Pool (size 3): operators routinely drop 4 to 10 large DSL files at once, so XLSX parsing runs through a fixed pool of three Web Workers fed by a queue and dispatcher, with zero-copy ArrayBuffer transfer and workers reused across drops rather than re-spawned</li>
-        <li>Processor-specific match logic isolated in code: WORLDPAY requires exact DSL-to-file match; CHASE requires file value to differ from a known placeholder</li>
+        <li>Processor-specific match logic isolated in code: one processor requires an exact DSL-to-file match; the other requires the file value to differ from a known placeholder</li>
         <li>Real-time override injection: when a Snowflake lookup misses, manual GUID/MID/Proc Partner entry constructs a synthetic Snowflake-like object and the JOIN re-runs without a page refresh</li>
         <li>Labels and overrides keyed to External ID, survive re-uploads of any source file within the same session</li>
         <li>Template-based XLSX export: bundles the master Google Sheet's exact conditional formatting rules in a base64 template and edits the template XML at runtime via JSZip to inject the live data, preserving every YES/NO/Check Data cell fill from the original</li>
@@ -1999,7 +1999,7 @@ details.more[open] > summary { margin-bottom: 4px; }
       <h3>AI-Assisted Financial Modeling Suite</h3>
       <div class="sub">Dynamic financial engines built with Claude</div>
       <div class="source-row"><a class="source-link" href="https://github.com/KaeJhee/valuation-model" target="_blank" rel="noopener">Valuation model source: KaeJhee/valuation-model ↗</a></div>
-      <p>A separate workstream under Ghost Strategies focused on financial modeling rather than terminal apps. Includes a probability-weighted valuation model and a $3M TRS retirement planner. I own the financial logic and architecture while directing Claude to generate the code. Every output is validated against standard financial formulas before being trusted, and I only prompt with test or sample data to keep any real client information out of the model.</p>
+      <p>A separate workstream under Ghost Strategies focused on financial modeling rather than terminal apps. Includes a probability-weighted valuation model and a TRS retirement planner. I own the financial logic and architecture while directing Claude to generate the code. Every output is validated against standard financial formulas before being trusted, and I only prompt with test or sample data to keep any real client information out of the model.</p>
     </div>
 
     <div class="detail" id="training-terminal">
@@ -2081,7 +2081,7 @@ details.more[open] > summary { margin-bottom: 4px; }
       <div class="loop-back">↺ Every change goes back through the loop. Nothing is trusted until step 03 passes.</div>
       <div class="loop-panel" role="tabpanel" id="loop-panel-1" aria-labelledby="loop-tab-1">
         <p><b>I own the logic and architecture.</b> I decide what a tool does, how the data flows, and what counts as a correct result.</p>
-        <p class="loop-example"><b>Real example:</b> in the Funding Verification Tool, the processor match rules (WORLDPAY needs an exact bank-file match, CHASE must differ from a known placeholder) are my business logic, isolated in code instead of buried in spreadsheet formulas.</p>
+        <p class="loop-example"><b>Real example:</b> in the Funding Verification Tool, the processor match rules (one processor needs an exact bank-file match, the other must differ from a known placeholder) are my business logic, isolated in code instead of buried in spreadsheet formulas.</p>
       </div>
       <div class="loop-panel" role="tabpanel" id="loop-panel-2" aria-labelledby="loop-tab-2" hidden>
         <p><b>The LLM writes the code.</b> Claude is my primary builder, and which model fills which slot in my tools is decided task by task on recorded evidence from my own evaluation bench, blind votes and code judges, not habit.</p>
