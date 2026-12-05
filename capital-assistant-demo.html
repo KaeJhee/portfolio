@@ -268,7 +268,8 @@ div.pin.mono, .pta.sm.mono { word-break: break-all; }
 
 /* Opening motion, as on the portfolio (in the style of the Ghost Valuation Model). Standalone only, never in the frame.
    Boot overlay (each new tab, then every 15 minutes) and one-time fade-ups of the three page blocks; nothing inside the simulation moves.
-   Every hidden state sits under html.kg-motion, which JS adds only when motion is allowed.
+   Every hidden state sits under html.kg-motion, which JS adds unless printing; under reduced motion html.kg-gentle
+   keeps it to fades (no lift).
    html.kg-settled (3s safety, beforeprint) drops them all; print forces final states.
    Orange text is under 4.5:1 on these surfaces, so overlay text is --text or --text-2; the meter and cursor carry the accent. */
 .kg-boot { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 16px; cursor: pointer; background: var(--surface-2); transition: opacity 0.24s ease-out; }
@@ -292,6 +293,9 @@ div.pin.mono, .pta.sm.mono { word-break: break-all; }
 .kg-boot-meter span { min-width: 32px; text-align: right; }
 .kg-boot-skip { font-size: 11px; color: var(--text-2); text-align: center; }
 @keyframes kg-boot-in { from { opacity: 0; transform: translateY(8px); } }
+/* Reduced motion gets the gentle set: fades only */
+html.kg-gentle .kg-boot-box { animation-name: kg-boot-fade; }
+@keyframes kg-boot-fade { from { opacity: 0; } }
 @keyframes kg-blink { 50% { opacity: 0; } }
 @media (max-width: 380px) { .kg-boot-log { font-size: 10.5px; } }
 /* Pending targets are opacity-only, so a load with an #address lands on true positions; the lift lives in element.animate() */
@@ -309,16 +313,19 @@ html.kg-motion:not(.kg-settled) .mockup-card:not(.kg-in) { opacity: 0; }
 <script>
 // Opening motion, part 1 of 2, as on the portfolio: runs before any content paints. Inside the portfolio's frame
 // (html.framed, set in the head) it does nothing at all, so the height the frame reports never moves. Standalone, it adds
-// html.kg-motion when motion is allowed, then shows the boot overlay in each new tab (then every 15 minutes) when the page also has no #address
+// html.kg-motion unless printing, then shows the boot overlay in each new tab (then every 15 minutes) when the page also has no #address
 // and is not printing. Timers drive it (never rAF alone) and a hard removal at 2.5s keeps background tabs from sticking.
 // window.kgBoot resolves when the overlay starts to fade; part 2 (after the page markup) starts the entrance from there.
 (function () {
   const root = document.documentElement;
   if (root.classList.contains('framed')) return;
   let ok = false;
-  try { ok = !matchMedia('(prefers-reduced-motion: reduce)').matches && !matchMedia('print').matches; } catch (e) {}
+  try { ok = !matchMedia('print').matches; } catch (e) {}
   if (!ok) return;
   root.classList.add('kg-motion');
+  // Reduced motion (Windows Animation effects off, common on work laptops and remote desktops) gets the gentle set:
+  // the boot screen, decode and count-up still play, but every fade is opacity only, so nothing slides
+  try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('kg-gentle'); } catch (e) {}
   // The 3s safety counts from here (nothing paints before this script) and is armed here too, so a late or missing part 2 never leaves content hidden
   window.kgT0 = performance.now();
   setTimeout(() => root.classList.add('kg-settled'), 3000);
@@ -473,6 +480,8 @@ html.kg-motion:not(.kg-settled) .mockup-card:not(.kg-in) { opacity: 0; }
   const root = document.documentElement;
   if (!root.classList.contains('kg-motion')) return;
   const EASE = 'cubic-bezier(0.2, 0.8, 0.2, 1)', RISE_MS = 500, STEP_MS = 80, CAP_MS = 300, SAFETY_MS = 3000;
+  // The gentle set (reduced motion) fades in place with no lift
+  const LIFT = root.classList.contains('kg-gentle') ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }];
   const blocks = [...document.querySelectorAll('.demo-flag, .mock-note, .mockup-card')];
   const anims = new Set();
   let settled = root.classList.contains('kg-settled'); // part 1's 3s safety already fired: never hide what is painted
@@ -481,7 +490,7 @@ html.kg-motion:not(.kg-settled) .mockup-card:not(.kg-in) { opacity: 0; }
     if (el.classList.contains('kg-in')) return;
     el.classList.add('kg-in');
     if (!el.animate) return;
-    const a = el.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: RISE_MS, delay, easing: EASE, fill: 'backwards' });
+    const a = el.animate(LIFT, { duration: RISE_MS, delay, easing: EASE, fill: 'backwards' });
     anims.add(a);
     a.onfinish = a.oncancel = () => anims.delete(a);
   }

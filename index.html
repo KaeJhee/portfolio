@@ -552,9 +552,10 @@ details.more[open] > summary { margin-bottom: 4px; }
 
 .at-lead { margin-bottom: 18px !important; }
 .at-film { position: relative; aspect-ratio: 20 / 9; overflow: hidden; border-radius: 10px; background: #FFFFFF; }
-.at-film img, .at-film video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.at-film video { opacity: 0; transition: opacity 0.4s; }
-.at-film video.is-on { opacity: 1; }
+.at-film img, .at-film video, .at-film canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.at-film video { opacity: 0; }
+.at-film canvas { opacity: 0; transition: opacity 0.4s; }
+.at-film canvas.is-on { opacity: 1; }
 .at-legend { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 10px 16px; padding: 0; margin: 14px 0 0; }
 .at-legend li { display: grid; grid-template-columns: 8px 1fr; align-content: start; column-gap: 8px; }
 .at-legend i { width: 8px; height: 8px; border-radius: 50%; background: var(--bc); align-self: start; margin-top: 5px; outline: 2px solid transparent; outline-offset: 2px; transition: outline-color 0.2s; }
@@ -579,7 +580,7 @@ details.more[open] > summary { margin-bottom: 4px; }
   .sbot.is-walking .b-leg-l, .sbot.is-walking .b-leg-r, .sbot.is-walking .b-arm-l, .sbot.is-walking .b-arm-r, .sbot.is-walking .bot { animation: none; }
 }
 @media print {
-  .sbot-rail, .at-foot, .at-film video { display: none !important; }
+  .sbot-rail, .at-foot, .at-film video, .at-film canvas { display: none !important; }
   .at-legend i { outline-color: transparent !important; }
   .at-legend b { color: var(--text-2) !important; }
   .at-legend li[data-agent] b::after { opacity: 1 !important; }
@@ -643,7 +644,8 @@ details.more[open] > summary { margin-bottom: 4px; }
 
 /* ── Opening motion, in the style of the Ghost Valuation Model ──
    Boot overlay (each new tab, then every 15 minutes), Overview hero decode, stat count-up, one-time fade-ups.
-   Every hidden state sits under html.kg-motion, which JS adds only when motion is allowed.
+   Every hidden state sits under html.kg-motion, which JS adds unless printing; under reduced motion html.kg-gentle
+   keeps it to fades (no lift, no sweep).
    html.kg-settled (3s safety, beforeprint) drops them all; print forces final states. */
 .kg-boot { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 16px; cursor: pointer; background: var(--bg); transition: opacity 0.24s ease-out; }
 .kg-boot.is-fading { opacity: 0; cursor: default; }
@@ -665,6 +667,10 @@ details.more[open] > summary { margin-bottom: 4px; }
 .kg-boot-meter span { min-width: 32px; text-align: right; }
 .kg-boot-skip { font-size: 11px; color: var(--text-2); text-align: center; }
 @keyframes kg-boot-in { from { opacity: 0; transform: translateY(8px); } }
+/* Reduced motion gets the gentle set: fades only, and the stat line rests without its sweep */
+html.kg-gentle .kg-boot-box { animation-name: kg-boot-fade; }
+html.kg-motion.kg-gentle .stat.kg-in::before { animation: none; }
+@keyframes kg-boot-fade { from { opacity: 0; } }
 @keyframes kg-blink { 50% { opacity: 0; } }
 @media (max-width: 380px) { .kg-boot-log { font-size: 10.5px; } }
 /* Pending targets are opacity-only, so scrollIntoView and the scroll bot measure true positions; the lift lives in element.animate() */
@@ -685,16 +691,19 @@ html.kg-settled .stat.kg-in::before { animation: none; }
 </head>
 <body>
 <script>
-// Opening motion, part 1 of 2: runs before any content paints. Adds html.kg-motion when motion is allowed,
+// Opening motion, part 1 of 2: runs before any content paints. Adds html.kg-motion unless printing,
 // then shows the boot overlay in each new tab (then every 15 minutes) when the page is also top level, has no #address and is not
 // printing. Timers drive it (never rAF alone) and a hard removal at 2.5s keeps background tabs from sticking.
 // window.kgBoot resolves when the overlay starts to fade; part 2 (end of body) starts the entrance from there.
 (function () {
   const root = document.documentElement;
   let ok = false, top = false;
-  try { ok = !matchMedia('(prefers-reduced-motion: reduce)').matches && !matchMedia('print').matches; } catch (e) {}
+  try { ok = !matchMedia('print').matches; } catch (e) {}
   if (!ok) return;
   root.classList.add('kg-motion');
+  // Reduced motion (Windows Animation effects off, common on work laptops and remote desktops) gets the gentle set:
+  // the boot screen, decode and count-up still play, but every fade is opacity only, so nothing slides
+  try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('kg-gentle'); } catch (e) {}
   // The 3s safety counts from here (nothing paints before this script) and is armed here too, so a late or missing part 2 never leaves content hidden
   window.kgT0 = performance.now();
   setTimeout(() => root.classList.add('kg-settled'), 3000);
@@ -3972,6 +3981,8 @@ if (savedY == null && location.hash && document.fonts) {
   // Agent team: a prerendered video whose first and last frames match the still. It plays once, the first time the
   // card is on screen (pausing while it is off screen), and ends on the still with a Replay button. Under reduced
   // motion it waits for Play. CUE times are seconds into the video file, taken from the scene's timing table.
+  // The video itself stays invisible and each frame is drawn into a canvas, so the page shows it as ordinary page
+  // pixels: GPU video boosts (such as RTX Video HDR on an HDR screen) apply only to <video> and made it glare.
   const film = document.querySelector('#agent-team .at-film');
   if (film && 'IntersectionObserver' in window) {
     const card = film.closest('.at-card'), status = card.querySelector('.at-status'), btn = card.querySelector('.at-replay');
@@ -3979,7 +3990,7 @@ if (savedY == null && location.hash && document.fonts) {
     const FINAL = status.textContent;
     const CUE = {"off": 0.733, "launch": [2.05, 3.58, 5.06, 6.49, 7.87, 9.2, 10.53, 11.86], "done": [3.58, 5.06, 6.49, 7.87, 9.2, 10.53, 11.86, 13.19]};
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let v = null, hold = motion.matches, seen = false, raf = 0;
+    let v = null, c = null, cx = null, hold = motion.matches, seen = false, raf = 0;
     function paint(ft) {
       let n = 0;
       items.forEach((li, i) => {
@@ -3996,13 +4007,19 @@ if (savedY == null && location.hash && document.fonts) {
       btn.textContent = label;
       btn.setAttribute('aria-label', label + ' the agent team animation');
     }
+    function draw() {
+      if (!v || v.readyState < 2) return false;
+      if (c.width !== v.videoWidth) { c.width = v.videoWidth; c.height = v.videoHeight; }
+      cx.drawImage(v, 0, 0, c.width, c.height);
+      return true;
+    }
     function tick() {
       raf = v && !v.paused ? requestAnimationFrame(tick) : 0;
-      if (v) paint(v.currentTime);
+      if (v) { if (draw() && !v.paused) c.classList.add('is-on'); paint(v.currentTime); }
     }
     function finish() {
       hold = true;
-      if (v) { v.pause(); v.classList.remove('is-on'); }
+      if (v) { v.pause(); c.classList.remove('is-on'); }
       paint(0); setBtn('Replay');
     }
     function make() {
@@ -4011,10 +4028,14 @@ if (savedY == null && location.hash && document.fonts) {
       ['muted', 'playsinline', 'disablepictureinpicture', 'disableremoteplayback'].forEach(a => v.setAttribute(a, ''));
       v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1;
       v.src = window.matchMedia('(max-width: 700px)').matches ? 'agent-team-960.mp4' : 'agent-team.mp4';
-      v.addEventListener('playing', () => { v.classList.add('is-on'); setBtn('Pause'); if (!raf) raf = requestAnimationFrame(tick); });
+      c = document.createElement('canvas');
+      c.setAttribute('aria-hidden', 'true');
+      cx = c.getContext('2d');
+      v.addEventListener('playing', () => { if (draw()) c.classList.add('is-on'); setBtn('Pause'); if (!raf) raf = requestAnimationFrame(tick); });
       v.addEventListener('pause', () => { if (!v.ended) setBtn('Play'); });
+      v.addEventListener('seeked', draw);
       v.addEventListener('ended', finish);
-      film.appendChild(v);
+      film.append(v, c);
     }
     function play() {
       if (!v) make();
@@ -4031,13 +4052,13 @@ if (savedY == null && location.hash && document.fonts) {
     motion.addEventListener('change', e => {
       if (!e.matches) return;
       hold = true;
-      if (v) { v.pause(); v.remove(); v = null; }
+      if (v) { v.pause(); v.remove(); c.remove(); v = c = cx = null; }
       paint(0); setBtn('Play');
     });
     btn.addEventListener('click', () => {
       if (v && !v.paused) { hold = true; v.pause(); return; }
       hold = false;
-      if (v && !v.classList.contains('is-on')) v.currentTime = 0;
+      if (v && !c.classList.contains('is-on')) v.currentTime = 0;
       play();
     });
     paint(0);
@@ -4055,6 +4076,8 @@ if (savedY == null && location.hash && document.fonts) {
   const root = document.documentElement;
   if (!root.classList.contains('kg-motion')) return;
   const EASE = 'cubic-bezier(0.2, 0.8, 0.2, 1)', RISE_MS = 500, STEP_MS = 80, CAP_MS = 300, DECODE_MS = 520, COUNT_MS = 700, SAFETY_MS = 3000;
+  // The gentle set (reduced motion) fades in place with no lift
+  const LIFT = root.classList.contains('kg-gentle') ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }];
   // Capitals scramble over the reference set; lowercase over digits and symbols, so a half-decoded name never reads as a real word
   const UPPER = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*+<>/', LOWER = '0123456789#%&*+<>/';
   const hero = document.querySelector('#tab-overview .hero'), h1 = hero && hero.querySelector('h1');
@@ -4068,7 +4091,7 @@ if (savedY == null && location.hash && document.fonts) {
     if (el.classList.contains('kg-in')) return;
     el.classList.add('kg-in');
     if (!el.animate) return;
-    const a = el.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: RISE_MS, delay, easing: EASE, fill: 'backwards' });
+    const a = el.animate(LIFT, { duration: RISE_MS, delay, easing: EASE, fill: 'backwards' });
     anims.add(a);
     // When the last lift ends, re-lay the scroll bot's dots (its only resize listener), which it measured mid-lift
     a.onfinish = a.oncancel = () => { anims.delete(a); if (!anims.size) window.dispatchEvent(new Event('resize')); };

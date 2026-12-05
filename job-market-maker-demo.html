@@ -621,7 +621,8 @@ code, .diff-table, .arch-box .a-m, .jmm .j-lines, .jmm .j-pre, .clock { font-var
 
 /* Opening motion, the same as the portfolio's (in the style of the Ghost Valuation Model), standalone only.
    Boot overlay (each new tab, then every 15 minutes), Product Demo hero decode, stat count-up, one-time fade-ups of section blocks.
-   Every hidden state sits under html.kg-motion, which JS adds only when motion is allowed and the page is not framed.
+   Every hidden state sits under html.kg-motion, which JS adds unless printing or framed; under reduced motion
+   html.kg-gentle keeps it to fades (no lift, no sweep).
    html.kg-settled (3s safety, beforeprint) drops them all; print forces final states. Nothing inside the simulation is touched. */
 .kg-boot { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 16px; cursor: pointer; background: var(--bg); transition: opacity 0.24s ease-out; }
 .kg-boot.is-fading { opacity: 0; cursor: default; }
@@ -643,6 +644,14 @@ code, .diff-table, .arch-box .a-m, .jmm .j-lines, .jmm .j-pre, .clock { font-var
 .kg-boot-meter span { min-width: 32px; text-align: right; }
 .kg-boot-skip { font-size: 11px; color: var(--text-2); text-align: center; }
 @keyframes kg-boot-in { from { opacity: 0; transform: translateY(8px); } }
+/* Reduced motion gets the gentle set: fades only, and the stat line rests without its sweep */
+html.kg-gentle .kg-boot-box { animation-name: kg-boot-fade; }
+/* This page's own reduced-motion rule stops every animation and transition; the boot screen keeps its fades and cursor */
+html.kg-gentle .kg-boot { transition: opacity 0.24s ease-out !important; }
+html.kg-gentle .kg-boot-box { animation: kg-boot-fade 0.3s ease-out both !important; }
+html.kg-gentle .kg-cursor::after { animation: kg-blink 1s steps(1) infinite !important; }
+html.kg-motion.kg-gentle .stat.kg-in::before { animation: none; }
+@keyframes kg-boot-fade { from { opacity: 0; } }
 @keyframes kg-blink { 50% { opacity: 0; } }
 @media (max-width: 380px) { .kg-boot-log { font-size: 10.5px; } }
 /* Pending targets are opacity-only, so a #address and scrollIntoView measure true positions; the lift lives in element.animate().
@@ -664,7 +673,7 @@ html.kg-settled .stat.kg-in::before { animation: none; }
 <body>
 <script>
 // Opening motion, part 1 of 2: runs before any content paints. Inside the portfolio's iframe (html.framed) it does
-// nothing at all. Otherwise it adds html.kg-motion when motion is allowed, then shows the boot overlay in each new tab (then every 15 minutes)
+// nothing at all. Otherwise it adds html.kg-motion unless printing, then shows the boot overlay in each new tab (then every 15 minutes)
 // when the page also has no #address and is not printing. Timers drive it (never rAF alone) and a hard removal at 2.5s
 // keeps background tabs from sticking. window.kgBoot resolves when the overlay starts to fade; part 2 (after the page
 // markup) starts the entrance from there.
@@ -672,9 +681,12 @@ html.kg-settled .stat.kg-in::before { animation: none; }
   const root = document.documentElement;
   if (root.classList.contains('framed')) return;
   let ok = false;
-  try { ok = !matchMedia('(prefers-reduced-motion: reduce)').matches && !matchMedia('print').matches; } catch (e) {}
+  try { ok = !matchMedia('print').matches; } catch (e) {}
   if (!ok) return;
   root.classList.add('kg-motion');
+  // Reduced motion (Windows Animation effects off, common on work laptops and remote desktops) gets the gentle set:
+  // the boot screen, decode and count-up still play, but every fade is opacity only, so nothing slides
+  try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('kg-gentle'); } catch (e) {}
   // The 3s safety counts from here (nothing paints before this script) and is armed here too, so a late or missing part 2 never leaves content hidden
   window.kgT0 = performance.now();
   setTimeout(() => root.classList.add('kg-settled'), 3000);
@@ -1298,6 +1310,8 @@ html.kg-settled .stat.kg-in::before { animation: none; }
   const root = document.documentElement;
   if (!root.classList.contains('kg-motion')) return;
   const EASE = 'cubic-bezier(0.2, 0.8, 0.2, 1)', RISE_MS = 500, STEP_MS = 80, CAP_MS = 300, DECODE_MS = 520, COUNT_MS = 700, SAFETY_MS = 3000;
+  // The gentle set (reduced motion) fades in place with no lift
+  const LIFT = root.classList.contains('kg-gentle') ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }];
   // Capitals scramble over the reference set; lowercase over digits and symbols, so a half-decoded name never reads as a real word
   const UPPER = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*+<>/', LOWER = '0123456789#%&*+<>/';
   const flag = document.querySelector('#panel-demo > .demo-flag'), hero = document.querySelector('#panel-demo > .hero'), h1 = hero && hero.querySelector('h1');
@@ -1311,7 +1325,7 @@ html.kg-settled .stat.kg-in::before { animation: none; }
     if (el.classList.contains('kg-in')) return;
     el.classList.add('kg-in');
     if (!el.animate) return;
-    const a = el.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: RISE_MS, delay, easing: EASE, fill: 'backwards' });
+    const a = el.animate(LIFT, { duration: RISE_MS, delay, easing: EASE, fill: 'backwards' });
     anims.add(a);
     a.onfinish = a.oncancel = () => anims.delete(a);
   }
