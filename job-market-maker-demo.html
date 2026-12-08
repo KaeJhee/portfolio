@@ -961,7 +961,7 @@ html.kg-settled .stat.kg-in::before { animation: none; }
       <div class="pr-meta"><span><strong>Kristopher Gallow</strong> · built with Claude Code · 2026-12-01 · 3 review findings shown below</span></div>
     </div>
     <div class="pr-body">
-      <div class="honesty">Built and working on one Mac, for one user today. A rollout to other job seekers is planned, not built. It is a local app (127.0.0.1 only), not a hosted service, but its tool-less model calls (analysis, writing and truth checks) send the posting and the user's resume and background to Claude, and the answers call also sends the user's saved facts. The two calls with web tools see only the company and title, or only the URL. There was no pull request; this layout only presents the build. The Product Demo tab is a simulation with invented data. The resume pages there were rendered by this engine from the public resume.</div>
+      <div class="honesty">Built and working on one Mac, with support for a separate profile per person. A Windows version is built but has not run on a PC yet, and a rollout to job seekers is planned, not built. It is a local app (127.0.0.1 only), not a hosted service, but its tool-less model calls (analysis, writing and truth checks) send the posting and the user's resume and background to Claude, and the answers call also sends the user's saved facts. The two calls with web tools see only the company and title, or only the URL. There was no pull request; this layout only presents the build. The Product Demo tab is a simulation with invented data. The resume pages there were rendered by this engine from the public resume.</div>
 
       <h4 style="margin-top:16px">Who built it</h4>
       <ul>
@@ -978,27 +978,42 @@ html.kg-settled .stat.kg-in::before { animation: none; }
       </ul>
       <p>The resume is the user's real Word PDF with only the summary, bullets and skill labels rewritten, fitted to the same lines. Resume and cover-letter claims are audited against a single background file. Everything runs through the local Claude Code CLI in headless mode on the user's existing subscription, with no API keys and no other models.</p>
 
-      <h4>Files changed</h4>
+      <h4>Files changed (as of 2026-12-08)</h4>
       <ul class="pr-checklist">
         <li><span><code>app/server.py</code>: local HTTP server and API</span></li>
-        <li><span><code>app/jmm/</code>: __init__, pdf_engine, cover_letter, fetcher, claude_runner, prompts, pipeline, worker, store, inbox, config</span></li>
-        <li><span><code>app/web/</code>: app.js, index.html, styles.css, capture.html</span></li>
-        <li><span><code>app/tests/</code>: 7 test files plus the mock Claude CLI</span></li>
+        <li><span><code>app/jmm/</code>: __init__, pdf_engine, cover_letter, fetcher, claude_runner, prompts, pipeline, worker, store, inbox, config, autofill</span></li>
+        <li><span><code>app/web/</code>: app.js, index.html, styles.css, capture.html, workday-fill.js</span></li>
+        <li><span><code>app/tests/</code>: 11 test files plus the mock Claude CLI</span></li>
         <li><span>Launcher: <code>Start Job Market Maker.command</code>, <code>install.sh</code>, <code>requirements.txt</code></span></li>
-        <li><span><code>scripts/</code>: add-job.sh, install-autostart.sh, uninstall-autostart.sh</span></li>
+        <li><span><code>scripts/</code>: jmm, jmm.py, add-job.sh, install-autostart.sh, uninstall-autostart.sh</span></li>
+        <li><span>Windows: <code>bin/jmm.cmd</code>, <code>install.cmd</code>, <code>Start Job Market Maker.cmd</code> (not yet run on a PC)</span></li>
         <li><span>Docs: README.md, SPEC.md</span></li>
       </ul>
 
       <h4>How to run</h4>
-      <p>Double-click <code>Start Job Market Maker.command</code>. It installs the one dependency (PyMuPDF 1.28.2) on first run, starts the server on 127.0.0.1:4317 and opens the browser. Optional launchd autostart scripts are included.</p>
+      <p>Double-click <code>Start Job Market Maker.command</code>. It installs the one dependency (PyMuPDF 1.28.2) on first run, starts the server on 127.0.0.1:4317 and opens the browser. Optional launchd autostart scripts are included. With more than one profile, <code>jmm</code> and a profile name or number starts or opens that profile, each on its own port.</p>
     </div>
     <div class="pr-stats">
-      <div class="pr-stat"><strong class="add">20,600</strong>lines of source</div>
-      <div class="pr-stat"><strong class="chg">32</strong>files</div>
-      <div class="pr-stat"><strong>267</strong>tests passed (275 run, 8 live tests skipped)</div>
+      <div class="pr-stat"><strong class="add">26,700</strong>lines of source</div>
+      <div class="pr-stat"><strong class="chg">43</strong>files</div>
+      <div class="pr-stat"><strong>410</strong>tests passed (418 run, 8 live tests skipped)</div>
       <div class="pr-stat"><strong>50</strong>review findings confirmed (some overlap)</div>
     </div>
-    <div class="pr-note">Line count is <code>wc -l</code> over the 32 source files on 2026-12-01, excluding test fixtures and the virtualenv. It is the size of the files, not a diff.</div>
+    <div class="pr-note">Line count is <code>wc -l</code> over the 43 source files on 2026-12-08 (26,682 lines), excluding test fixtures and the virtualenv. It is the size of the files, not a diff. At the first build on 2026-12-01 it was 20,561 lines in 32 files, with 267 tests passing and 8 live tests skipped (275 run).</div>
+  </div>
+
+  <div class="sec">Since the first build</div>
+  <div class="pr-card">
+    <div class="pr-body">
+      <p>Added 2026-12-05 to 2026-12-08. The Product Demo tab still shows the app as of 2026-12-02, so none of these appear in it.</p>
+      <ul>
+        <li><b>Answers:</b> each answer can be redone on its own with a note for that question only, an answer that needs a fact gets a box where the user types it, and regenerating keeps every question and warns before replacing edits.</li>
+        <li><b>Workday autofill:</b> an Autofill tab per job and a Workday Fill bookmarklet fill the My Experience page with the same tailored bullets as the resume. It never clicks Save, Next or Submit, and it is tested on mock pages only.</li>
+        <li><b>Fetching when a board pushes back:</b> spaced retries that honor Retry-After, Claude reading the board's public data feed, scheduled retries of the link (2, 10 and 30 minutes by default, set in Settings), and a bookmarklet capture that fills in the waiting job.</li>
+        <li><b>Profiles:</b> one install can hold several profiles, each with its own data folder, port, settings and bookmarklets. A <code>jmm</code> command starts, lists, stops and adds them, and one server runs per data folder.</li>
+        <li><b>Windows:</b> a Windows version (the <code>jmm</code> command, an installer and a start file) is built and its tests pass on the Mac, but it has not run on a PC yet.</li>
+      </ul>
+    </div>
   </div>
 
   <div class="sec">Architecture</div>
@@ -1199,7 +1214,7 @@ html.kg-settled .stat.kg-in::before { animation: none; }
     <table class="vtable">
       <thead><tr><th>Check</th><th>Result</th><th>Measured how</th></tr></thead>
       <tbody>
-        <tr><td>Unit tests</td><td>267 pass, 8 live job-board tests skipped by default (275 run on 2026-12-01), including node-based UI checks</td><td><code>unittest discover</code> at the code verification, 2026-12-01</td></tr>
+        <tr><td>Unit tests</td><td>410 pass, 8 live job-board tests skipped by default (418 run on 2026-12-08; 267 of 275 at the first build), including node-based UI checks</td><td><code>unittest discover</code>, 2026-12-08</td></tr>
         <tr><td>Resume round trip</td><td>0 pixels changed outside edited lines; 100% line-break match (calibration 1.0)</td><td><code>fidelity_check</code> on the sample resume</td></tr>
         <tr><td>Stream-order splice</td><td>Works on 14 of 14 Word-made PDFs, 0 fallbacks</td><td>Run over 14 Word-made resume PDFs</td></tr>
         <tr><td>End-to-end test runs</td><td>2 public postings, full materials generated for both, ready in about 10 to 11.5 minutes; both recommended SKIP (current default: SKIP jobs get the analysis only); the truth check corrected 3 unsupported phrases in the first</td><td>Real Claude, public postings (companies not named)</td></tr>
@@ -1252,7 +1267,7 @@ html.kg-settled .stat.kg-in::before { animation: none; }
     <div class="challenge-card problem">
       <h3 class="red">&#9888; Current state</h3>
       <ul>
-        <li>A single-user local Mac app, running on one machine today. The <code>.command</code> launcher is the supported start, because macOS privacy settings can block other apps from reading <code>~/Documents</code>.</li>
+        <li>A local Mac app, running on one machine today, with support for a separate profile per person. A Windows version is built but has not run on a PC yet. The <code>.command</code> launcher is the supported start, because macOS privacy settings can block other apps from reading <code>~/Documents</code>.</li>
         <li>LinkedIn and Indeed often block direct fetching, so the bookmarklet or a pasted job description is the path there.</li>
         <li>Workday and SmartRecruiters application questions are not public, so those jobs get answers only to questions found in the posting text, questions added by hand, or the 3 common defaults when there are none.</li>
         <li>ATS character limits are not read yet. The length cap works when a limit is supplied, but the Greenhouse, Lever and Ashby parsers don't pass one.</li>
@@ -1289,14 +1304,14 @@ html.kg-settled .stat.kg-in::before { animation: none; }
     <div class="build-item"><div class="build-num">2</div><div><h4>Bookmarklet question capture <span class="build-tag">Proposed</span></h4><p>Read the questions from an open application page when the board doesn't publish them.</p></div></div>
     <div class="build-item"><div class="build-num">3</div><div><h4>Truth-check hardening <span class="build-tag">Proposed</span></h4><p>Tighten the truth-check prompt and re-audit re-fitted text.</p></div></div>
     <div class="build-item"><div class="build-num">4</div><div><h4>Outcome tracking <span class="build-tag">Proposed</span></h4><p>Report response rates by recommendation once the data exists. Until then: no outcome data yet.</p></div></div>
-    <div class="build-item"><div class="build-num">5</div><div><h4>Rollout to other job seekers <span class="build-tag">Planned</span></h4><p>Open it to people who want to use it for their own search. Today it is single-user on one Mac, and resume fidelity is verified on Word-made PDFs only.</p></div></div>
+    <div class="build-item"><div class="build-num">5</div><div><h4>Rollout to other job seekers <span class="build-tag">Planned</span></h4><p>Open it to people who want to use it for their own search. Today it runs on one Mac and supports a profile per person, and resume fidelity is verified on Word-made PDFs only.</p></div></div>
   </div>
 
   <div class="sec">Where it goes</div>
   <div class="ask">Job Market Maker is a Ghost Strategies tool, and the next step is a version job seekers can run on their own resumes. The pattern behind it travels to any work that turns source records into documents under strict format and accuracy rules: one source of truth, deterministic checks on the model's output, an audit that fixes or reverts, and a person who approves before anything ships.</div>
 </div><!-- /panel-auto -->
 
-<div class="footer">Job Market Maker · a Ghost Strategies project by Kristopher Gallow · single user today, rollout planned · sample data in this demo is invented</div>
+<div class="footer">Job Market Maker · a Ghost Strategies project by Kristopher Gallow · one Mac today, rollout planned · sample data in this demo is invented</div>
 </div><!-- /page -->
 
 <script>
