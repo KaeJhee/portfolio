@@ -856,11 +856,11 @@ html.kg-settled .stat.kg-in::before { animation: none; }
           <div class="project-icon">CA</div>
           <div>
             <div class="project-title"><a class="project-link" href="#capital-assistant">Capital Assistant</a></div>
-            <div class="project-org">Toast · One bookmarklet across SPA, Salesforce and three more sites · send beta with selected reps</div>
+            <div class="project-org">Toast · One bookmarklet across SPA, Salesforce and three more sites · release 2026-12-18.3, in production as a send beta with three underwriters</div>
           </div>
           <div class="project-tag">Featured</div>
         </div>
-        <div class="project-summary">The first phase of our agentic layer, built without a model: one bookmarklet that checks which site it is on and does the work there. On SPA's application page it opens a four-tab panel with the routing recommendation, the ownership lines, the email send kit and the exception and risk hand-offs. In Salesforce Classic it finds the account, creates or finds the case, fills the email, confirms it went out after the rep clicks Send and closes the case, and the receipt comes back to SPA as the log line. On our KYB provider and collections tracker it reads the lien filings and the default and churn history, and in our team chat it fills the risk review form. On a clean run the rep types nothing into Salesforce. It has already been run on well over 400 applications, with zero AI tokens.</div>
+        <div class="project-summary">The first phase of our agentic layer, built without a model: one bookmarklet that checks which site it is on and does the work there. On SPA's application page it opens a four-tab panel that follows the rep from one application to the next, with the routing recommendation and 24-month lien review, the ownership lines, the email send kit and the exception and risk hand-offs. When the application lists an MCA debt, or the lien review finds UCC filings to review, it starts the NOIA MCA email with those debts already filled in. In Salesforce Classic it finds the account, creates or finds the case, fills the email, confirms it went out after the rep clicks Send and closes the case, and the receipt comes back to SPA as the log line. On our KYB provider and collections tracker it reads the lien filings and every page of the default and churn history, and in our team chat it fills the risk review form. On a clean run the rep types nothing into Salesforce. It has already been run on well over 400 applications, with zero AI tokens.</div>
         <div class="project-meta">
           <span><b>Stack</b>JavaScript, Bookmarklets, Shadow DOM, Node.js, Playwright</span>
           <span><b>Runs on</b>SPA, Salesforce + 3 more sites</span>
@@ -1064,18 +1064,18 @@ html.kg-settled .stat.kg-in::before { animation: none; }
     <!-- Capital Assistant -->
     <div class="detail" id="capital-assistant">
       <h3>Capital Assistant</h3>
-      <div class="sub">One bookmarklet across SPA, Salesforce and three more sites · send beta with selected reps · well over 400 applications · zero AI tokens</div>
+      <div class="sub">One bookmarklet across SPA, Salesforce and three more sites · release 2026-12-18.3 · send beta in production with three underwriters · well over 400 applications · zero AI tokens</div>
 
-      <p>The first phase of our agentic layer, built without a model: Capital Assistant is one bookmarklet, now with selected reps, that connects SPA, our internal application system, to Salesforce and to the sites around it. It checks which site it is on and opens the matching panel, never clicks Send or Submit, and consumes zero AI tokens. It has already been run on well over 400 applications.</p>
+      <p>The first phase of our agentic layer, built without a model: Capital Assistant is one bookmarklet, in production as a send beta with three underwriters, that connects SPA, our internal application system, to Salesforce and to the sites around it. It checks which site it is on and opens the matching panel, never clicks Send or Submit, and consumes zero AI tokens. It has already been run on well over 400 applications.</p>
 
-      <p>Its send flow carries a filled template through the account, the case, the email and the close, and the receipt comes back as the SPA log line, while the rep keeps the Send click. The kit is built on the Emails tab of its SPA panel, which reads the application details from the page and prefills them, or in Send mode in the <a href="#email-template-automation-suite">Email Template Automation Suite</a>. The kit and the receipt are defined as a data contract, written so they can become the request and response of a server-side send if SPA takes this on natively. It also carries the readers from my <a href="#underwriting-collections-toolkit">Underwriting &amp; Collections Toolkit</a>.</p>
+      <p>Its send flow carries a filled template through the account, the case, the email and the close, and the receipt comes back as the SPA log line, while the rep keeps the Send click. The kit is built on the Emails tab of its SPA panel, which reads the application details from the page and prefills them. Its routing card reads the MCA debt listed on the application and, once the KYB provider's filings are pasted in, runs the 24-month lien review; Start NOIA MCA then opens that notice with the debts, and where they were found, already filled in. The kit can also be built in Send mode in the <a href="#email-template-automation-suite">Email Template Automation Suite</a>. The kit and the receipt are defined as a data contract, written so they can become the request and response of a server-side send if SPA takes this on natively. It also carries the readers from my <a href="#underwriting-collections-toolkit">Underwriting &amp; Collections Toolkit</a>.</p>
 
       <h4>What opens where</h4>
       <ul>
-        <li><b>SPA application page:</b> a four-tab panel. UW notes runs the routing recommendation, AOD builds the legal-entity and ownership lines for the applicant and any defaulted affiliates, Emails builds the send kit, and More holds the credit-exception scorecard builder and the risk review hand-off</li>
+        <li><b>SPA application page:</b> a four-tab panel that follows the rep to the next application. UW notes runs the routing recommendation and the 24-month lien review and can start the NOIA MCA email prefilled, AOD builds the legal-entity and ownership lines for the applicant and any defaulted affiliates, Emails builds the send kit, and More holds the credit-exception scorecard data, which an internal web app turns into the scorecard in one paste, and the risk review hand-off</li>
         <li><b>Salesforce:</b> the send flow, from finding the account to closing the case</li>
         <li><b>Our KYB provider:</b> the Liens card, from the Lien Docket</li>
-        <li><b>Our collections tracker:</b> the Default &amp; Churn card, from the extractor</li>
+        <li><b>Our collections tracker:</b> the Default &amp; Churn card, from the extractor, reading every page of its grids</li>
         <li><b>Our team chat:</b> fills the risk review form from data copied on the application page, and the rep clicks Submit</li>
       </ul>
 
@@ -1083,7 +1083,7 @@ html.kg-settled .stat.kg-in::before { animation: none; }
       <div class="demo" id="demo-ca">
         <div class="demo-head">
           <div class="demo-title">Capital Assistant, across five sites</div>
-          <div class="demo-note">Invented data. A simulation of the tool and its guards, not the real tool.</div>
+          <div class="demo-note">Invented data. A simulation of release 2026-12-18.3 and its guards, not the real tool. New here? Start with its guided tour.</div>
         </div>
         <iframe class="ca-frame" id="ca-demo-frame" src="capital-assistant-demo.html" title="Capital Assistant interactive demo" loading="lazy"></iframe>
         <a class="ca-open" href="capital-assistant-demo.html" target="_blank" rel="noopener">Open the demo in its own tab</a>
@@ -1190,7 +1190,8 @@ html.kg-settled .stat.kg-in::before { animation: none; }
         <li>Provenance over text matching: subjects repeat per merchant, so the saved case is bound by window identity and its opened time against the Save moment, and a send is verified only when the case shows one more outbound email than a baseline taken after the send started; anything else is flagged and the rep closes the case by hand</li>
         <li>One shared code path: the generator and the bookmarklet run the same kit builder and field code, extracted at build time, and a build or template-stamp mismatch between them is refused, so the two sides stay in step. Field values are escaped and the email HTML passes an allowlist sanitizer before it reaches Salesforce, and the generator's preview and template restore pass the same sanitizer</li>
         <li>Data that expires and code that is pinned: an unfinished send clears itself after 24 hours, the local send log keeps 90 days and never stores the recipient or the email body, a kit pasted into Salesforce is wiped from the clipboard, and third-party scripts load with integrity hashes</li>
-        <li>Release integrity and testing: every panel shows a content-hash code ID, and the send code is covered by unit tests and by a browser suite that runs forged kits, among other cases, against stateful mocks of the Classic console and the application page</li>
+        <li>The right application, every time: on SPA the panel waits for the next application to finish loading and re-checks it before every copy, so one application's values never land under another's, and a send waiting for its receipt stays with its own application</li>
+        <li>Release integrity and testing: every panel shows a content-hash code ID, and the release is covered by 170 unit tests and by a browser suite that runs forged kits, among other cases, against stateful mocks of the Classic console and the application page</li>
       </ul>
 
       <h4>Stack</h4>

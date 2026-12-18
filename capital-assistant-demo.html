@@ -292,13 +292,21 @@ div.pin.mono, .pta.sm.mono { word-break: break-all; }
 .ca-applist.hint { border-radius: 10px; box-shadow: 0 0 0 2px var(--accent-border); animation: bmPulse 1.6s infinite; }
 @media (prefers-reduced-motion: reduce) { .ca-applist.hint { animation: none; } }
 html.touring .ca-applist.hint { box-shadow: none; animation: none; }
+.lienrev { margin: 8px 0; font-size: 12px; }
+.lienrev ul { margin: 4px 0 4px; }
+.fspot { margin-top: 10px; border: 1.5px dashed var(--p-line); border-radius: 10px; padding: 8px 10px; }
+.fspot .rt { display: flex; gap: 8px; align-items: center; }
+.fspot .kcap { font: 700 11px var(--mono); color: var(--p-pre); border: 1.5px solid var(--p-pre); border-radius: 6px; padding: 2px 5px; background: #fff; }
+.fspot .rh { font-weight: 700; font-size: 12.5px; }
+.fspot .rs { font-size: 11px; color: var(--p-muted); }
+.fspot input { margin-top: 7px; width: 100%; padding: 5px 8px; border: 1.5px solid var(--p-line); border-radius: 6px; font: 11.5px var(--mono); }
 .coach .c-lost { display: none; color: #FFD3B0; font-size: 11.5px; margin-top: 6px; }
 .coach.lost .c-lost { display: block; }
 .sfmini { display: flex; align-items: center; gap: 8px; border: 1px solid var(--p-line); border-radius: 999px; padding: 7px 14px; background: #fff; cursor: pointer; font: inherit; font-size: 12.5px; align-self: start; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12); }
 .sfmini i { width: 9px; height: 9px; border-radius: 50%; flex: none; }
 .sfmini .st { color: var(--p-muted); }
 .coach .spin { border-color: rgba(255, 255, 255, 0.25); border-top-color: #fff; margin-top: 0; }
-.sugg .sg-h, .autocard .sg-h { font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--p-muted); }
+.autocard .sg-h { font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--p-muted); }
 .sg-tag { display: inline-block; font-size: 10.5px; font-weight: 600; color: var(--p-blue); background: var(--p-blue-bg); border-radius: 10px; padding: 1px 8px; vertical-align: middle; }
 .cmp { font-size: 11.5px; line-height: 1.5; color: var(--p-text); background: #F4F6F9; border-radius: 8px; padding: 7px 9px; margin: 8px 0; }
 .pg-notes { font-size: 12px; }
@@ -479,11 +487,11 @@ html.kg-motion:not(.kg-settled) .mockup-card:not(.kg-in) { opacity: 0; }
 <div class="mockup-wrap">
   <div class="mock-note">
     <div class="ca-intro">
-      <div class="ca-intro-h">Capital Assistant <span>Interactive demo · invented data · nothing to install</span></div>
+      <div class="ca-intro-h">Capital Assistant <span>Interactive demo of release 2026-12-18.3 · invented data · nothing to install</span></div>
       <p>Capital Assistant is one browser bookmark. On a loan application it reads the page, prepares the customer email, and then does the CRM case work around that email. Below is a pretend browser: the tabs along its top are the sites the tool works on, and <b>★ Capital Assistant</b> on its bookmarks bar is the tool. Its send flow is in production today, in a beta with three underwriters. New here? Start with the guided tour.</p>
       <div class="ca-start">
-        <button class="start-btn primary" onclick="tourStart('today')"><b>▶ Guided tour</b><span>Send your first email, step by step. About 3 minutes.</span></button>
-        <button class="start-btn next" onclick="tourStart('next')"><b>Next phase · proposed</b><span>The email picked from the application, sent with one approval.</span></button>
+        <button class="start-btn primary" onclick="tourStart('today')"><b>▶ Guided tour</b><span>Send your first email, step by step. About 4 minutes.</span></button>
+        <button class="start-btn next" onclick="tourStart('next')"><b>Next phase · proposed</b><span>The same prefilled email, sent with one approval.</span></button>
         <button class="start-btn" onclick="tourExplore()"><b>Explore on my own</b><span>Six applications, each on a different path. Each has a Try line.</span></button>
       </div>
     </div>
@@ -817,7 +825,7 @@ const SendCore = (() => {
     buildRiskReview, validateRiskReview, chatSafe, spaAppGuid, properName, formatDate, formatMonthDay, buildSpaLog, Aod, DefaultChurn, routeHost };
 })();
 const SEND_CONFIG = {
-  spaLogPattern: '{sent_md} {template_name}, case {case_number}',
+  spaLogPattern: '{sent_md}: {template_name} - {case_number}',
   testPrefix: '[TEST] ',
 };
 const isTestReceipt = st => !!(st && st.receipt && (st.receipt.test || (st.kit && st.kit.test)));
@@ -844,7 +852,7 @@ function routerCopy(title, lines, footer) {
 const Docket = (function () {
     function pd(s){if(!s)return null;s=(""+s).trim();var m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);if(m)return new Date(+m[3],+m[1]-1,+m[2]);m=s.match(/^(\d{4})-(\d{2})-(\d{2})/);if(m)return new Date(+m[1],+m[2]-1,+m[3]);var d=new Date(s);return isNaN(d.getTime())?null:d;}
     function lv(v){if(!v)return false;var t=(""+v).trim();return t!==""&&t!=="-"&&t!=="\u2013";}
-  function lienRow(f){var own=f.partyName.toUpperCase().indexOf("OUR LENDER")===0;var d=pd(f.filedDate),vl=lv(f.amountText),li=f.amountText.trim();var fs=f.filedDate+", "+(own?(f.ours?"our lender, our filing":"our lender, other filing"):(f.partyName||"party not listed")+", filing "+f.filingNo)+(vl?", amount "+li:"");return{own:own,inw:f.inw,fs:fs,k:d?d.getTime():-8640000000000000};}
+  function lienRow(f){var own=f.partyName.toUpperCase().indexOf("OUR LENDER")===0;var d=pd(f.filedDate),vl=lv(f.amountText),li=f.amountText.trim();var fs=f.filedDate+", "+(own?(f.ours?"our lender, our filing":"our lender, other filing"):(f.partyName||"party not listed")+", filing "+f.filingNo)+(vl?", amount "+li:"");var ex=own&&!!f.ours||/PARTNER PROGRAM/i.test(f.partyName);return{own:own,ex:ex,tax:/tax lien/i.test(f.type),inw:f.inw,fs:fs,k:d?d.getTime():-8640000000000000};}
   return { lienRow: lienRow };
 })();
 const RISK_TEXT = 'Sample adverse action reason';
@@ -856,12 +864,12 @@ const OWN = (le, people) => ['Legal entity name', le].concat(...people.map((p, i
 const APPS = [
   { n: 1, restaurant: 'Sample Noodle Co.', legal: 'Sample Noodle Hospitality LLC', contact: 'dana sample', email: 'dana.s@example.com',
     submitted: '11/12/2026', top: 'Established', term: '360', offer: '$25,000.00', debt: 'MCA: $18,000.00', judgement: 'No', reasons: 'None', cases: [], liveDate: '06/01/2022',
-    router: { title: '360-day term', lines: ['PD = [redacted]', 'Standard lien check'], footer: 'Existing advance: $18,000.00', sev: 'warn' },
+    router: { title: '360-day term', lines: ['PD = [redacted]', 'Standard lien check'], footer: 'MCA Debt: $18,000.00', sev: 'warn' },
     owners: OWN('Sample Noodle Hospitality LLC', [['Dana Sample', 60], ['Sam Example', 40]]),
     liens: [F('UCC Filing', 'Open', '09/30/2026', 'Sample Capital Advance LLC', '000000101', '', 1), F('UCC Filing', 'Open', '06/11/2026', 'Example Funding LLC', '000000102', '$40,000.00', 1),
       F('UCC Filing', 'Open', '03/02/2026', 'OUR LENDER', '000000103', '', 1, 1), F('UCC Filing', 'Closed', '04/18/2026', 'Placeholder Bank NA', '000000104', '', 1), F('UCC Filing', 'Open', '01/05/2015', 'Demo Equipment Leasing', '000000105', '', 0)],
     trkParent: 'Sample Noodle Group', dRows: [[DR('SAMPLE-0101', '', '', '$0.00', '3')]], cRows: [CR('Location 1', 'Customer')],
-    tip: 'KYB provider tab: Copy NOIA Listings. Emails → NOIA MCA (Use example values pastes the same listings), Copy kit, then Salesforce and back to SPA for the receipt.' },
+    tip: 'UW notes reads the MCA debt and offers Start NOIA MCA with the MCA debt. To list the UCC filings too, click Capital Assistant on the KYB provider tab, Copy All Filings, and paste it into UW notes: the button changes to with these filings. Then Copy kit, Salesforce, and back to SPA for the receipt.' },
   { n: 2, restaurant: 'Example Kettle Cafe', legal: 'Example Kettle Partners LLC', contact: 'MARISOL DEMO', email: 'marisol.d@example.com',
     submitted: '11/10/2026', top: 'New', term: '180', offer: '$12,500.00', debt: 'None', judgement: 'No', reasons: 'None', cases: [], liveDate: '09/14/2026',
     router: { title: 'New account', lines: ['Tax and lien check'], footer: '', sev: 'pre' },
@@ -869,7 +877,7 @@ const APPS = [
     liens: [F('Federal Tax Lien', 'Open', '08/14/2026', 'SAMPLE FEDERAL TAX AGENCY', '000000201', '$6,250.00', 1), F('State Tax Lien', 'Open', '02/03/2026', 'STATE OF EXAMPLE DEPARTMENT OF REVENUE', '000000202', '$1,980.00', 1),
       F('UCC Filing', 'Open', '07/22/2026', 'Sample Lender Inc', '000000203', '', 1), F('UCC Filing', 'Open', '05/10/2016', 'Sample Oven Leasing Co', '000000204', '', 0)],
     trkParent: 'Example Kettle Group', dRows: [[DR('SAMPLE-0201', '', '', '$0.00', '1')]], cRows: [CR('Location 3', 'Churned', '05/02/2025', 'Sample reason')],
-    tip: 'UW notes shows New account · Tax and lien check. The KYB provider lists the tax liens and the UCC filing for the NOIA. Collections tracker: a churn only (amber). The contact is in capitals; the email preview still shows "Marisol".' },
+    tip: 'UW notes shows New account · Tax and lien check. Paste the KYB provider\'s Copy All Filings into UW notes: the UCC filing goes into the NOIA, and the tax liens are counted separately. Collections tracker: a churn only (amber). The contact is in capitals; the email preview still shows "Marisol".' },
   { n: 3, restaurant: 'Demo Taqueria', legal: 'Demo Taqueria Foods LLC', contact: 'mary-jane placeholder', email: 'mj.p@example.com',
     submitted: '10/28/2026', top: 'Established', term: '180', offer: '$18,000.00', debt: 'None', judgement: 'No', reasons: 'None', cases: ['20000102'], liveDate: '02/20/2020',
     router: { title: '180-day term', lines: ['PD = [redacted]', 'Lien check window [redacted]'], footer: '', sev: 'warn' },
@@ -914,7 +922,8 @@ const uwTime = () => new Date().toLocaleTimeString('en-US', { hour: 'numeric', m
 const todayMdy = () => { const d = new Date(); return String(d.getMonth() + 1).padStart(2, '0') + '/' + String(d.getDate()).padStart(2, '0') + '/' + d.getFullYear(); };
 const cur = () => APPS[S.app];
 const INPUTS = {
-  source_of_debt:     { label: 'Source of debt', ph: 'One filing per line (KYB provider: Copy NOIA Listings)', multi: true },
+  platform_debt_identified: { label: 'Where the debt was identified', options: ['as observed with the SOS', 'as listed on your application', 'as observed with the SOS and listed on your application', 'as identified on your previous application'], ex: 'as listed on your application' },
+  source_of_debt:     { label: 'Source of debt', ph: 'One debt or filing per line', multi: true },
   date_changed:       { label: 'Date of bank account change', ph: 'e.g., 11/02/2026', ex: '11/02/2026' },
   lender:             { label: 'Lender name', ph: 'e.g., Sample Lender Inc', ex: 'Sample Lender Inc' },
   original_noia_date: { label: 'Original NOIA date', ph: 'e.g., 11/13/2026', ex: '11/13/2026' },
@@ -939,7 +948,7 @@ const debtList = t => { const l = String(t || '').split('\n').map(s => s.trim())
 const T = (name, cat, modes, profile, subject, inputs, body) => ({ name, cat, modes, profile, subject, inputs: inputs || [], body: body || generic(name) });
 const NEW = ['new'], FOLLOW = ['followup'], BOTH = ['new', 'followup'];
 const TEMPLATES = [
-  T('NOIA MCA', 'NOIA', BOTH, 'REGB', SUBJ.NOIA, ['source_of_debt'], v => intro(v) + '<p>In our review we found the debts below. Please reply with a short note on each one: what it is for, and the balance today.</p><ul>' + debtList(v.source_of_debt) + '</ul><p>We will pick your application back up as soon as we hear from you.</p>' + sign),
+  T('NOIA MCA', 'NOIA', BOTH, 'REGB', SUBJ.NOIA, ['platform_debt_identified', 'source_of_debt'], v => intro(v) + '<p>To keep it moving, we need a little more information about the following debt, ' + pvt(v.platform_debt_identified, 'Where the debt was identified') + ':</p><ul>' + debtList(v.source_of_debt) + '</ul><p>Please reply with what each one is for and the balance today. We will pick your application back up as soon as we hear from you.</p>' + sign),
   T('NOIA Bank Change', 'NOIA', BOTH, 'REGB', SUBJ.NOIA, ['date_changed'], v => intro(v) + '<p>Date of bank account change: <b>' + pvt(v.date_changed, 'Date of bank account change') + '</b></p><p class="pv-muted">[The rest of this template is not shown in the demo]</p>' + sign),
   T('NOIA Bank History', 'NOIA', BOTH, 'REGB', SUBJ.NOIA),
   T('NOIA Bankruptcy', 'NOIA', BOTH, 'REGB', SUBJ.NOIA),
@@ -990,7 +999,7 @@ function fresh() {
     P: null, sf: { step: 'idle', kit: null, msg: null, receipt: null, waitFrom: 0, copied: false, details: false, unverified: false },
     kyb: null, trk: null, close: { kyb: 0, trk: 0 }, closeTok: { kyb: 0, trk: 0 }, copied: { kyb: false, trk: false },
     chat: { filled: null, submitted: false, view: null }, otherTok: 0, spaMsgTok: 0, spaMsgLeft: 0, trkGridPage: 1,
-    next: false, auto: APPS.map(() => null), notes: APPS.map(() => []), autoCases: APPS.map(() => []), sent: APPS.map(() => []), lastKit: ''
+    next: false, auto: APPS.map(() => null), notes: APPS.map(() => []), autoCases: APPS.map(() => []), lastKit: ''
   };
 }
 function later(fn, ms) { const g = GEN; TIMERS.push(setTimeout(() => { if (g === GEN) fn(); }, ms)); }
@@ -1079,7 +1088,7 @@ function hdr(site, label, chips, refresh) {
   return '<div class="cp-hd"><span class="nm">Capital Assistant</span>' + (chips || '') + (label ? '<span class="cp-chip site">' + label + '</span>' : '') +
     (refresh ? '<button class="cp-ic" title="Refresh for this page" onclick="' + refresh + '">↻</button>' : '') +
     '<button class="cp-ic" title="Close (clears the panel)" onclick="closePanel(\'' + site + '\')">×</button></div>' +
-    '<div class="cp-build">demo build · invented data</div>';
+    '<div class="cp-build">build 2026-12-18.3 · demo · invented data</div>';
 }
 const closedBox = () => '<div class="cp-closed">Panel closed.<br>Click <b>★ Capital Assistant</b> on the bookmarks bar.</div>';
 const noteHtml = n => n ? '<div class="cp-note ' + n.k + '">' + n.t + '</div>' : '';
@@ -1173,14 +1182,73 @@ function spaRefresh() {
   renderSpa();
   if (!kept) later(() => { if (S.P && S.P.notice && /^Refreshed/.test(S.P.notice.t)) { S.P.notice = null; renderSpa(); } }, 4000);
 }
+/* ── The NOIA MCA feed, as the real panel builds it: the MCA debt read from the application, plus the UCC filings
+   to review once the KYB provider's Copy All Filings is pasted into UW notes (tax liens are counted, not listed) ── */
+function mcaLines(a) { const m = /^MCA:\s*(.+)$/.exec(String(a.debt || '').trim()); return m ? ['MCA Debt: ' + m[1]] : []; }
+function noiaFeed(a) {
+  const P = S.P, f = P && P.filings && P.filings.app === a.i ? P.filings : null;
+  const sos = f ? f.rows.filter(r => !r.ex && !r.tax).map(r => r.fs) : [], mca = mcaLines(a), lines = mca.concat(sos);
+  const where = !lines.length ? '' : sos.length && mca.length ? 'as observed with the SOS and listed on your application' : sos.length ? 'as observed with the SOS' : 'as listed on your application';
+  return { lines, where, sos: sos.length, mca: mca.length, tax: f ? f.rows.filter(r => !r.ex && r.tax).length : 0, pasted: !!f };
+}
+/* Fill the two NOIA fields from the feed, unless the rep has typed in them */
+function noiaFill() {
+  const P = S.P;
+  if (!P || !P.tpl || P.tpl.name !== 'NOIA MCA') return 0;
+  const x = noiaFeed(APPS[P.app]), ed = P.edited || {};
+  if (!ed.source_of_debt) P.vals.source_of_debt = x.lines.join('\n');
+  if (!ed.platform_debt_identified) P.vals.platform_debt_identified = x.where;
+  return x.lines.length;
+}
+const noiaStart = act(() => {
+  const P = S.P;
+  P.tab = 'emails'; P.collapsed = false;
+  pickTpl(TEMPLATES.findIndex(t => t.name === 'NOIA MCA'));
+  const n = (P.vals.source_of_debt || '').split('\n').filter(Boolean).length;
+  P.notice = { k: 'green', t: 'NOIA MCA started with ' + n + ' line' + (n === 1 ? '' : 's') + ' in Source of debt: check the form, then copy the kit' };
+  renderSpa();
+});
+function filingsPaste(e) { e.preventDefault(); filingsTry((e.clipboardData || window.clipboardData).getData('text')); }
+const filingsTry = act(text => {
+  const P = S.P, a = APPS[P.app], t = String(text || '').trim(), d = docket(a);
+  const mine = d.empty ? t === 'No filings per the KYB provider' : !!t && t === d.allT;
+  if (!mine) {
+    const other = APPS.find(x => x !== a && t && t === docket(x).allT);
+    P.filingsMsg = other ? 'These filings are for another business: copy them on this application\'s KYB provider tab' : 'That is not the KYB provider\'s Copy All Filings';
+    return renderSpa();
+  }
+  P.filings = { app: a.i, rows: d.empty ? [] : d.rows };
+  P.filingsMsg = '';
+  noiaFill();
+  renderSpa();
+});
 function uwHtml(a) {
   const r = a.router;
   return '<div class="card ' + r.sev + '"><div class="tool"><span class="n">1</span>App Router</div><div class="src">Read from the page</div>' +
     '<div class="big">' + esc(r.title) + '</div><div class="meta">' + esc(a.top + ' · term ' + a.term + ' · PD [redacted]') + '</div><ul>' + r.lines.map(l => '<li>' + esc(l) + '</li>').join('') + '</ul>' +
-    (r.footer ? '<div class="cnote strong">' + esc(r.footer) + '</div>' : '') +
-    '<button class="pbtn" onclick="uwCopy(this)">Copy recommendation</button><div class="dnote">Decision thresholds are internal and not shown.</div></div>' +
+    (r.footer ? '<div class="cnote strong">' + esc(r.footer) + '</div>' : '') + lienReviewHtml(a) +
+    '<button class="pbtn" onclick="uwCopy(this)">Copy recommendation</button>' + noiaBtnHtml(a) + '<div class="dnote">Decision thresholds are internal and not shown.</div>' + filingsSpotHtml(a) + '</div>' +
     '<div class="off"><span class="n">2</span><b>Liens</b><span class="r"><button class="plink" onclick="goSite(\'kyb\')">click Capital Assistant on the KYB provider tab</button></span></div>' +
     '<div class="off"><span class="n">3</span><b>Default</b><span class="r"><button class="plink" onclick="goSite(\'trk\')">click Capital Assistant on the collections tracker tab</button></span></div>';
+}
+function lienReviewHtml(a) {
+  const x = noiaFeed(a);
+  if (!x.pasted) return '';
+  return '<div class="lienrev"><b>24-month lien review: ' + x.sos + ' filing' + (x.sos === 1 ? '' : 's') + ' to review</b>' +
+    (x.sos ? '<ul>' + x.lines.filter(l => !/^MCA Debt: /.test(l)).map(l => '<li>' + esc(l) + '</li>').join('') + '</ul>' : '') +
+    (x.tax ? '<div class="src">Tax liens: ' + x.tax + (x.sos ? '' : ' (no UCC/MCA filings)') + '</div>' : '') + '</div>';
+}
+function noiaBtnHtml(a) {
+  const x = noiaFeed(a);
+  return x.lines.length ? '<button class="pbtn sec" style="--c:var(--p-pre)" onclick="noiaStart()">Start NOIA MCA with ' + (x.sos ? 'these filings' : 'the MCA debt') + '</button>' : '';
+}
+function filingsSpotHtml(a) {
+  const P = S.P, got = P.filings && P.filings.app === a.i;
+  return '<div class="fspot"><div class="rt"><span class="kcap">' + KCAP + '</span><div><div class="rh">' + (got ? 'Paste again' : 'Paste filings from the KYB provider') + '</div>' +
+    '<div class="rs">Copy All Filings on the Liens card, on the KYB provider tab</div></div></div>' +
+    '<input id="uwFilings" placeholder="The KYB provider\'s Copy All Filings goes here" onpaste="filingsPaste(event)" aria-label="Filings from the KYB provider">' +
+    (P.filingsMsg ? '<div class="spot-err">' + esc(P.filingsMsg) + '</div>' : '') +
+    '<div class="cfoot" style="margin-top:6px"><span></span><button class="plink" onclick="filingsTry(S.clip || \'\')">Simulate ' + MODK + '+V</button></div></div>';
 }
 const uwCopy = act(btn => { const r = APPS[S.P.app].router; return demoCopy(routerCopy(r.title, r.lines, r.footer), btn); });
 const aodText = () => S.P.aodText != null ? S.P.aodText : APPS[S.P.app].owners;
@@ -1236,7 +1304,7 @@ function pillsHtml() {
 }
 function spaSearch(v) { S.P.q = v; byId('spaPills').innerHTML = pillsHtml(); }
 function spaSearchKey(e) { if (e.key === 'Enter' && !e.metaKey && !e.ctrlKey) { const m = matches(); if (m.length) pickTpl(TEMPLATES.indexOf(m[0])); } }
-function pickTpl(i) { const P = S.P; P.tpl = TEMPLATES[i]; P.vals = {}; P.follow = ''; P.notice = null; P.collapsed = false; renderSpa(); }
+function pickTpl(i) { const P = S.P; P.tpl = TEMPLATES[i]; P.vals = {}; P.edited = {}; P.follow = ''; P.notice = null; P.collapsed = false; noiaFill(); renderSpa(); }
 function vars() { const a = APPS[S.P.app]; return Object.assign({ first: a.first, date: a.submitted, restaurant: a.restaurant }, S.P.vals); }
 const PREFILLED = 3;
 function missingFields() { return S.P.tpl.inputs.filter(k => !String(S.P.vals[k] || '').trim()).map(k => INPUTS[k].label); }
@@ -1246,27 +1314,26 @@ function progHtml() {
 }
 function previewHtml() { const t = S.P.tpl; return '<div class="sub">' + (t.profile === 'REPLY' ? '<span class="pv-muted">(the case\'s own subject)</span>' : esc(t.subject)) + '</div>' + t.body(vars()); }
 function emailsLive() { byId('spaProg').innerHTML = progHtml(); byId('spaPrev').innerHTML = previewHtml(); }
-function spaField(k, v) { S.P.vals[k] = v; emailsLive(); }
+function spaField(k, v) { S.P.vals[k] = v; (S.P.edited = S.P.edited || {})[k] = true; emailsLive(); }
 function spaFollowIn(v) { S.P.follow = v; }
 function useCase(c) { S.P.follow = c; renderSpa(); }
 function fillExample() {
   const a = APPS[S.P.app];
-  S.P.tpl.inputs.forEach(k => { S.P.vals[k] = k === 'source_of_debt' ? docket(a).noiaT || '' : k === 'legal_entities' ? a.legal : INPUTS[k].ex; });
+  const x = noiaFeed(a);
+  S.P.tpl.inputs.forEach(k => { S.P.vals[k] = k === 'source_of_debt' ? x.lines.join('\n') || docket(a).noiaT || '' : k === 'platform_debt_identified' ? x.where || INPUTS[k].ex : k === 'legal_entities' ? a.legal : INPUTS[k].ex; });
   renderSpa();
 }
 function emailsHtml(a, pend) {
   const P = S.P;
   let h = '';
   if (S.next) {
-    h += '<div class="nx-flag"><b>Next phase · proposed.</b> Today\'s flow is in production in a beta with three underwriters, who paste the kit and click Send themselves. This mode shows the proposed next step, simulated.</div>';
+    h += '<div class="nx-flag"><b>Next phase · proposed.</b> Today\'s flow is in production in a beta with three underwriters, who paste the kit and click Send themselves. In this mode one approval sends the same email (simulated).</div>';
     if (S.auto[a.i]) return h + autoHtml(S.auto[a.i]);
-    if (!P.tpl && !P.own && !P.sugg) applySugg(a);
-    if (P.sugg && !P.own) { h += suggHtml(P.sugg); if (!P.tpl) return h; }
   }
   if (pend) h += spotHtml(pend);
   if (P.done) h += doneHtml(P.done);
   if (P.collapsed) return h + '<button class="nextrow" onclick="nextEmail()"><span>⌕</span> ＋ Next email</button>';
-  if (!S.next || P.own || !P.sugg) {
+  {
     h += '<div class="plbl">Template</div><input class="psearch" placeholder="Type to search the send templates ( / )" value="' + esc(P.q) + '" oninput="spaSearch(this.value)" onkeydown="spaSearchKey(event)" aria-label="Search templates">' +
       '<div id="spaPills">' + pillsHtml() + '</div>';
     if (!P.tpl) return h + '<div class="src" style="font-size:11.5px">Type a few letters (try <b>mca</b>, <b>rec</b> or <b>coo</b>) and press Enter, or click a template.</div>';
@@ -1281,6 +1348,7 @@ function emailsHtml(a, pend) {
   h += '<div class="plbl">Fields</div><div id="spaProg">' + progHtml() + '</div><div class="pgrid">' + ro('Restaurant name', a.restaurant, false, true) + ro('Customer first name', a.first) + ro('Application date', a.submitted) + ro('Legal entity', a.legal, false, true) + '</div>';
   t.inputs.forEach(k => {
     const f = INPUTS[k], v = esc(P.vals[k] || '');
+    if (f.options) { h += '<div class="pf"><label>' + f.label + '</label><select class="pin" onchange="spaField(\'' + k + '\', this.value)"><option value="">Pick where it was found</option>' + f.options.map(o => '<option' + (o === P.vals[k] ? ' selected' : '') + '>' + esc(o) + '</option>').join('') + '</select></div>'; return; }
     h += '<div class="pf"><label>' + f.label + '</label>' + (f.multi ? '<textarea class="pta" placeholder="' + esc(f.ph) + '" oninput="spaField(\'' + k + '\', this.value)">' + v + '</textarea>'
       : '<input class="pin" placeholder="' + esc(f.ph) + '" value="' + v + '" oninput="spaField(\'' + k + '\', this.value)">') + '</div>';
   });
@@ -1321,7 +1389,7 @@ const copyKit = act(async btn => {
   const now = Date.now(), kitId = 'k' + now.toString(36) + Math.random().toString(36).slice(2, 8).padEnd(6, '0');
   const html = t.body(vars()).replace(/<span class="pv( typed)?">/g, '<span>'), tmp = document.createElement('div');
   tmp.innerHTML = html;
-  const kit = { kind: 'ca-send-kit', v: 1, demo: 'fictional data', kitId, build: 'demo', createdAt: new Date(now).toISOString(),
+  const kit = { kind: 'ca-send-kit', v: 1, demo: 'fictional data', kitId, build: '2026-12-18.3', createdAt: new Date(now).toISOString(),
     guid: a.guid, appId: a.appId, templateName: t.name, profile: t.profile, mode: caseNo ? 'followup' : 'new', followUp: caseNo ? { caseNumber: caseNo } : null,
     sender: 'the team\'s shared address', email: { to: a.email, subjectFromCase: t.profile === 'REPLY', subject: t.profile === 'REPLY' ? '' : t.subject, text: (tmp.textContent || '').trim() },
     case: { subject: t.profile === 'REPLY' ? '' : t.subject, description: t.name, label: PROFILES[t.profile].label, category: PROFILES[t.profile].category } };
@@ -1354,7 +1422,6 @@ function finishSend(r) {
   const P = S.P, a = APPS[P.app], pend = S.apps[a.i].pend;
   const line = spaLineToCopy(pend.tpl, { receipt: { emailSentAt: r.emailSentAt, caseNumber: r.caseNumber, test: false }, kit: { guid: a.guid, appId: a.appId, test: false } }, '').line;
   S.log[pend.kitId].status = 'finished'; S.log[pend.kitId].caseNo = r.caseNumber;
-  S.sent[a.i].push(pend.tpl);
   S.apps[a.i].pend = null;
   if (S.added[a.i].indexOf(r.caseNumber) < 0 && a.cases.indexOf(r.caseNumber) < 0) S.added[a.i].push(r.caseNumber);
   Object.assign(P, { done: { caseNo: r.caseNumber, line, copied: false }, collapsed: true, tpl: null, vals: {}, follow: '', spotMsg: '', tab: 'emails' });
@@ -1572,7 +1639,7 @@ function renderSf() {
   if (!S.open.sf) { el.innerHTML = closedBox(); return; }
   const s = S.sf;
   if (s.min) {
-    const done = s.step === 'done', step = done ? 'Done · paste the receipt on SPA' : ((SF_TITLES[s.step] || {}).pill || (SF_TITLES[s.step] || {}).title || 'Ready');
+    const done = s.step === 'done', step = done ? 'Done · paste receipt on SPA' : ((SF_TITLES[s.step] || {}).pill || (SF_TITLES[s.step] || {}).title || 'Ready');
     el.innerHTML = '<button class="sfmini" title="Open Capital Assistant" onclick="sfMin(false)"><i style="background:' + (done ? '#1F8C4A' : 'var(--p-blue)') + '"></i><b>Capital Assistant</b><span class="st">' + esc(step) + '</span></button>';
     return;
   }
@@ -1701,7 +1768,7 @@ function docket(a) {
   let closed = 0;
   const rows = a.liens.filter(f => f.filedDate && f.filingNo).filter(f => { if (f.status.toLowerCase() === 'closed') { closed++; return false; } return true; })
     .map(Docket.lienRow).sort((x, y) => y.k - x.k), iw = rows.filter(r => r.inw);
-  return { all: iw.length, noia: iw.filter(r => !r.own).length, parsed: rows.length, closed, allT: iw.map(r => r.fs).join('\n'), noiaT: iw.filter(r => !r.own).map(r => r.fs).join('\n'), empty: !!a.liensEmpty };
+  return { all: iw.length, noia: iw.filter(r => !r.ex).length, parsed: rows.length, closed, allT: iw.map(r => r.fs).join('\n'), noiaT: iw.filter(r => !r.ex).map(r => r.fs).join('\n'), empty: !!a.liensEmpty, rows: iw };
 }
 function kybRead() { S.kyb = { app: S.app, at: uwTime(), changed: false }; S.closeTok.kyb++; S.close.kyb = 0; }
 function renderKybPage() {
@@ -1879,39 +1946,7 @@ function resetDemo() {
   renderAll();
 }
 
-/* ════════ Next phase (proposed; today's flow is in production in a beta): the email suggested from the application's state, sent with one approval ════════ */
-/* Illustrative rules for this demo only. The tool in production today has the rep pick the template, paste a kit and click Send. */
-function suggestFor(a) {
-  const open = a.cases.concat(S.added[a.i], S.autoCases[a.i]).filter(c => S.cases[c] && !S.cases[c].closed);
-  const hold = (title, why, action, go) => ({ hold: true, title, why, action, go });
-  const pick = (tpl, why, vals, follow) => S.sent[a.i].indexOf(tpl) >= 0
-    ? hold('Nothing else to send yet', [tpl + ' already went out on this application', 'The next email depends on the customer\'s reply'])
-    : { tpl, why, vals: vals || {}, follow: follow || '' };
-  if (a.reasons.indexOf(RISK_TEXT) >= 0) return hold('Hold: risk review first', ['The application has a flagged adverse action', 'A risk review comes before any customer email'], 'Open the risk review', "spaTab('more')");
-  if (open.length) return pick('Received Response', ['Case ' + open[0] + ' is open on this application', 'So the email is a reply on that case, and no new case is made'], null, open[0]);
-  if (a.partner) return hold('No customer email needed', ['A partner program filing is on the lien report', 'That goes to an exception scorecard, not to the customer'], 'Open the exception scorecard', "excOpen('partner')");
-  if (a.exDefaults) return hold('No customer email needed', ['The parent group has ' + a.exDefaults.length + ' defaults in the collections tracker, and the change of ownership is already done', 'That goes to a change-of-ownership exception scorecard, not to the customer'], 'Open the exception scorecard', "excOpen('coo')");
-  const d = docket(a);
-  if (d.noia) {
-    const own = a.liens.filter(f => f.inw && !f.ours && f.status.toLowerCase() !== 'closed'), tax = own.filter(f => /tax/i.test(f.type)).length, ucc = own.length - tax;
-    const parts = [tax ? tax + ' tax lien' + (tax > 1 ? 's' : '') : '', ucc ? ucc + ' UCC filing' + (ucc > 1 ? 's' : '') + ' from other lenders' : ''].filter(Boolean).join(' and ');
-    return pick('NOIA MCA', [parts + ' in the review window' + (a.debt !== 'None' ? ', plus the reported debt (' + a.debt + ')' : ''), 'Each one needs the applicant\'s explanation, so the notice lists them, already filled in'], { source_of_debt: d.noiaT });
-  }
-  return hold('No email needed yet', ['Nothing on the application needs the customer right now']);
-}
-function applySugg(a) {
-  const s = suggestFor(a), P = S.P;
-  P.sugg = s;
-  if (s.tpl) { P.tpl = TEMPLATES.find(t => t.name === s.tpl); P.vals = Object.assign({}, s.vals); P.follow = s.follow; }
-}
-function suggHtml(s) {
-  return '<div class="sugg card ' + (s.hold ? 'warn' : 'pre') + '" style="margin:8px 0"><div class="sg-h">' + (s.hold ? 'Suggestion' : 'Suggested email') + '</div>' +
-    '<div class="big">' + esc(s.hold ? s.title : s.tpl) + (s.tpl ? ' <span class="sg-tag">' + (s.follow ? 'reply on Case ' + esc(s.follow) : 'new case') + '</span>' : '') + '</div>' +
-    '<ul>' + s.why.map(w => '<li>' + esc(w) + '</li>').join('') + '</ul>' +
-    (s.action ? '<button class="pbtn sec" onclick="' + s.go + '">' + esc(s.action) + '</button>' : '') +
-    '<div class="cfoot"><span>Illustrative rules for this demo</span><button class="plink" onclick="pickOwn()">Pick a different template</button></div></div>';
-}
-function pickOwn() { Object.assign(S.P, { own: true, tpl: null, vals: {}, follow: '', q: '' }); renderSpa(); }
+/* ════════ Next phase (proposed; today's flow is in production in a beta): the same email, sent with one approval ════════ */
 function autoLine(tpl, caseNo, a, at) {
   return spaLineToCopy(tpl, { receipt: { emailSentAt: at, caseNumber: caseNo, test: false }, kit: { guid: a.guid, appId: a.appId, test: false } }, '').line;
 }
@@ -1958,16 +1993,16 @@ const autoApprove = act(() => {
     if (au.n === 4) S.cases[caseNo].closed = true;
     if (au.n === 5) S.notes[a.i].push(au.line);
     if (au.n === 6 && !au.follow) S.autoCases[a.i].push(caseNo);
-    if (au.n >= last) { au.done = true; S.sent[a.i].push(t.name); }
+    if (au.n >= last) au.done = true;
     renderAll();
     if (!au.done) tick();
   }, 750);
   tick();
 });
-function autoAgain() { const P = S.P; S.auto[P.app] = null; Object.assign(P, { tpl: null, vals: {}, follow: '', sugg: null, own: false, q: '', notice: null }); renderSpa(); }
+function autoAgain() { const P = S.P; S.auto[P.app] = null; Object.assign(P, { tpl: null, vals: {}, edited: {}, follow: '', q: '', notice: null }); renderSpa(); }
 function setMode(on) {
   S.next = !!on;
-  if (S.P) Object.assign(S.P, { tpl: null, vals: {}, follow: '', sugg: null, own: false, q: '', notice: null });
+  if (S.P) Object.assign(S.P, { tpl: null, vals: {}, edited: {}, follow: '', q: '', notice: null });
   renderAll();
 }
 
@@ -2006,39 +2041,58 @@ const STEP_BOOKMARK = {
   done: () => panelReady(T_APP),
   doIt: () => { if (!S.open.spa || !S.P) bookmarkClick(); }
 };
-const STEP_EMAILS = {
-  t: 'Open the Emails tab',
-  b: 'Click <b>Emails</b> in the panel.',
-  target: () => tabBtn('Emails'),
-  done: () => panelReady(T_APP) && S.P.tab === 'emails',
-  doIt: () => { tourPanel(); }
+const isNoiaOpen = () => panelReady(T_APP) && S.P.tab === 'emails' && S.P.tpl && S.P.tpl.name === 'NOIA MCA';
+const STEP_START = {
+  t: 'Start the email',
+  b: () => 'Click <b>Start NOIA MCA with ' + (noiaFeed(APPS[T_APP]).sos ? 'these filings' : 'the MCA debt') + '</b> on the App Router card. It opens the Emails tab with NOIA MCA already filled in.',
+  target: () => S.P && S.P.tab !== 'uw' && !isNoiaOpen() ? tabBtn('UW notes') : byText('#pnl-spa .pbtn', t => t.indexOf('Start NOIA MCA') === 0),
+  done: isNoiaOpen,
+  doIt: () => { ensureApp(T_APP); if (panelReady(T_APP)) noiaStart(); }
 };
 const TOURS = {
   today: { name: 'Today\'s flow', steps: [
     STEP_OPEN,
     STEP_BOOKMARK,
-    { t: 'It already read the page', info: true,
-      b: 'The <b>UW notes</b> tab shows how to route this application: its term, the existing cash advance and which lien check applies. Nobody typed anything.',
-      why: 'The AOD and More tabs hold the owner lines, exception scorecards and the risk review hand-off. This tour stays on the email.',
+    { t: 'It read the application', info: true,
+      b: 'The <b>App Router</b> card on UW notes shows how to route this application, and it found an <b>MCA debt of $18,000.00</b> listed on it. It already offers <b>Start NOIA MCA with the MCA debt</b>.',
+      why: 'Next, add the UCC filings from the lien report, so the email lists those debts too.',
       target: () => qs('#pnl-spa .cp-body .card') || qs('#pnl-spa .cp-body') },
-    STEP_EMAILS,
-    { t: 'Pick the email',
-      b: 'This applicant has an open cash advance, so the right email is <b>NOIA MCA</b>: a notice that asks about that debt. Click it, or type <b>mca</b> in the search box.',
-      target: () => byText('#spaPills .tpill', t => t === 'NOIA MCA') || qs('#pnl-spa .psearch'),
-      done: () => panelReady(T_APP) && S.P.tpl && S.P.tpl.name === 'NOIA MCA',
-      doIt: () => { if (tourPanel()) pickTpl(TEMPLATES.findIndex(t => t.name === 'NOIA MCA')); } },
-    { t: 'Fill the one missing field',
-      b: 'The values in blue came from the application. <b>Source of debt</b> is yours to fill: click <b>Use example values</b> to paste in the filings the lien report found.',
-      target: () => byText('#pnl-spa .plink', t => t === 'Use example values'),
-      done: () => panelReady(T_APP) && S.P.tpl && String(S.P.vals.source_of_debt || '').trim(),
-      doIt: () => { if (tourPanel()) { if (!S.P.tpl || S.P.tpl.name !== 'NOIA MCA') pickTpl(TEMPLATES.findIndex(t => t.name === 'NOIA MCA')); fillExample(); } } },
+    { t: 'Open the lien report',
+      b: 'Click the <b>KYB provider · Liens</b> tab at the top of the pretend browser.',
+      target: () => byId('stab-kyb'),
+      done: () => S.site === 'kyb',
+      doIt: () => goSite('kyb') },
+    { t: 'Read the liens',
+      b: 'Click <b>★ Capital Assistant</b>. On this site it reads the UCC filings and keeps the ones inside the review window.',
+      target: () => byId('caBm'),
+      done: () => S.site === 'kyb' && S.open.kyb && !!S.kyb,
+      doIt: () => { goSite('kyb'); if (!S.open.kyb) bookmarkClick(); } },
+    { t: 'Copy the filings',
+      b: 'Click <b>Copy All Filings</b> on the Liens card.',
+      target: () => byText('#pnl-kyb .pbtn', t => t.indexOf('Copy All Filings') === 0),
+      done: () => S.clip === docket(APPS[T_APP]).allT,
+      doIt: () => demoCopy(docket(APPS[T_APP]).allT, null) },
+    { t: 'Back to the application',
+      b: 'Click the <b>SPA · Application</b> tab.',
+      target: () => byId('stab-spa'),
+      done: () => S.site === 'spa',
+      doIt: () => goSite('spa') },
+    { t: 'Paste the filings',
+      b: 'Press <b>' + MODK + '+V</b> in the paste box on the App Router card, or click <b>Simulate ' + MODK + '+V</b>. It runs the 24-month lien review.',
+      target: () => S.P && S.P.tab !== 'uw' ? tabBtn('UW notes') : byText('#pnl-spa .fspot .plink', t => t.indexOf('Simulate') === 0),
+      done: () => panelReady(T_APP) && !!S.P.filings,
+      doIt: () => { ensureApp(T_APP); if (panelReady(T_APP)) { if (S.P.tab !== 'uw') spaTab('uw'); filingsTry(docket(APPS[T_APP]).allT); } } },
+    STEP_START,
+    { t: 'It filled the email', info: true,
+      b: 'Source of debt lists the MCA debt and the UCC filings from other lenders, and <b>Where the debt was identified</b> is set to match. Your organization\'s own filing is left out. Check the form and the preview.',
+      target: () => byText('#pnl-spa .pf label', t => t === 'Source of debt') ? byText('#pnl-spa .pf label', t => t === 'Source of debt').parentElement : byId('spaPrev') },
     { t: 'Copy the kit',
-      b: 'Read the preview, then click <b>Copy kit</b>. The kit is the email plus what the CRM needs to file it. It expires after 10 minutes.',
+      b: 'Click <b>Copy kit</b>. The kit is the email plus what the CRM needs to file it. It expires after 10 minutes.',
       target: () => byText('#pnl-spa .pbtn', t => t.indexOf('Copy kit') === 0 || t === 'Kit copied'),
       done: () => !!S.apps[T_APP].pend,
-      doIt: () => { if (tourPanel()) { if (!S.P.tpl || S.P.tpl.name !== 'NOIA MCA') pickTpl(TEMPLATES.findIndex(t => t.name === 'NOIA MCA')); if (!String(S.P.vals.source_of_debt || '').trim()) fillExample(); copyKit(null); } } },
+      doIt: () => { if (tourPanel()) { if (!S.P.tpl || S.P.tpl.name !== 'NOIA MCA') noiaStart(); copyKit(null); } } },
     { t: 'Go to the CRM',
-      b: 'Click the <b>Salesforce console</b> tab at the top of the pretend browser.',
+      b: 'Click the <b>Salesforce console</b> tab.',
       target: () => byId('stab-sf'),
       done: () => S.site === 'sf',
       doIt: () => goSite('sf') },
@@ -2057,12 +2111,12 @@ const TOURS = {
       target: () => qs('#pnl-sf .cp'),
       done: () => S.sf.step === 'review' },
     { t: 'Send it yourself',
-      b: 'Read the email on the left, then click <b>Send</b>. Today a person always clicks Send: the tool never does.',
+      b: 'Read the email on the left, then click <b>Send</b>. In today\'s flow a person always clicks Send: the tool never does.',
       target: () => qs('#sfPage .sf-btn.go'),
-      done: () => ['checking', 'sentwait', 'closeopen', 'closing', 'done'].indexOf(S.sf.step) >= 0,
+      done: () => ['checking', 'sentwait', 'closeopen', 'closing', 'closemanual', 'closecheck', 'done'].indexOf(S.sf.step) >= 0,
       doIt: () => sfSendClick() },
     { t: 'It closes the case', wait: true,
-      b: 'It confirms the email went out, then closes the case by itself.',
+      b: 'It confirms the email went out, then saves the case as Closed by itself.',
       target: () => qs('#pnl-sf .cp'),
       done: () => S.sf.step === 'done' },
     { t: 'Copy the receipt',
@@ -2081,36 +2135,32 @@ const TOURS = {
       done: () => !S.apps[T_APP].pend,
       doIt: () => { if (tourPanel() && S.sf.receipt) receiptTry(JSON.stringify(S.sf.receipt)); } },
     { t: 'Done: the email is sent', end: true,
-      b: () => 'The case number is in the application\'s Cases, and the note line <b>' + esc(S.P && S.P.done ? S.P.done.line : '') + '</b> is on your clipboard for its Notes.<br><br>That was one email with no field typed by hand: copy, paste, Send, copy, paste.',
+      b: () => 'The case number is in the application\'s Cases, and the note line <b>' + esc(S.P && S.P.done ? S.P.done.line : '') + '</b> is on your clipboard for its Notes.<br><br>The email was written from what the tool read: the MCA debt on the application and the filings on the lien report. Nobody typed a debt.',
       target: () => qs('#pnl-spa .card.ok'),
       buttons: [['See the next phase', () => tourStart('next'), true], ['Explore on my own', () => tourExplore()]] }
   ] },
   next: { name: 'Next phase · proposed', nx: true, steps: [
     { t: 'A look at the next phase', info: true,
-      b: 'Today\'s flow is in production in a beta that three underwriters use. This mode is the proposed next step on top of it: the assistant suggests the email from what the application shows, and once you approve it, a CRM connection sends it and files the case.',
-      why: 'Everything here is simulated. No email leaves this page.',
+      b: 'Today\'s flow is in production in a beta that three underwriters use. The proposed next step keeps the same prefilled email and changes only the send: you approve it once, and a CRM connection sends it and files the case.',
+      why: 'Everything in this mode is simulated. No email leaves this page.',
       target: () => byId('modeNext') },
     STEP_OPEN,
     STEP_BOOKMARK,
-    STEP_EMAILS,
-    { t: 'The email is already picked', info: true,
-      b: 'It read the application and suggests <b>NOIA MCA</b>. The reasons are listed under the name, and the debts are already filled in from the lien report.',
-      why: 'Try the other applications later: one gets a reply on its open case, and one is held for a risk review.',
-      target: () => qs('#pnl-spa .sugg') },
+    Object.assign({}, STEP_START, { b: 'UW notes found the MCA debt on the application. Click <b>Start NOIA MCA with the MCA debt</b>: the email opens already filled in, exactly as it does today.' }),
     { t: 'Read it in full', info: true,
       b: 'Check the recipient, the fields and the email. You can still change a field or pick another template.',
       target: () => byId('spaPrev') },
     { t: 'One approval',
-      b: 'Click <b>Approve and send</b>. In this proposed flow it is the only click.',
+      b: 'Click <b>Approve and send</b>. In this proposed flow it is the only click after the email is filled.',
       target: () => byText('#pnl-spa .pbtn', t => t === 'Approve and send'),
       done: () => !!S.auto[T_APP],
-      doIt: () => { if (tourPanel()) autoApprove(); } },
+      doIt: () => { if (tourPanel()) { if (!S.P.tpl || S.P.tpl.name !== 'NOIA MCA') noiaStart(); autoApprove(); } } },
     { t: 'The connection does the rest', wait: true,
       b: 'It creates the case, sends the email from the team\'s address, closes the case, and writes the note and the case number back to the application.',
       target: () => qs('#pnl-spa .autocard'),
       done: () => !!(S.auto[T_APP] && S.auto[T_APP].done) },
     { t: 'Check the application', end: true,
-      b: 'The application now shows the case number and the note. Nothing was copied or pasted.<br><br><b>Today:</b> six steps across two sites. <b>Next phase:</b> one approval.',
+      b: 'The application now shows the case number and the note. Nothing was copied or pasted.<br><br><b>Today:</b> copy the kit, paste it in the CRM, click Send, copy the receipt, paste it, paste the note. <b>Next phase:</b> one approval.',
       target: () => qs('#spaPage .pg-log'),
       buttons: [['Try another application', () => tourExplore(true), true], ['Take the tour of today\'s flow', () => tourStart('today')]] }
   ] }
