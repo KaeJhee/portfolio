@@ -266,6 +266,71 @@ div.pin.mono, .pta.sm.mono { word-break: break-all; }
   .sf-row label { text-align: left; }
 }
 
+/* Start card, mode switch, the next-phase views and the guided-tour coach */
+.mock-note { display: block; }
+.ca-intro { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 14px 16px; }
+.ca-intro-h { font-size: 15px; font-weight: 700; color: var(--text); display: flex; gap: 4px 10px; align-items: baseline; flex-wrap: wrap; }
+.ca-intro-h span { font-size: 11.5px; font-weight: 500; color: var(--text-3); }
+.ca-intro p { margin: 4px 0 12px; font-size: 12.5px; line-height: 1.55; color: var(--text-2); max-width: 80ch; }
+.ca-start { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.start-btn { text-align: left; border: 1px solid var(--border); background: var(--surface-2); border-radius: 10px; padding: 9px 12px; cursor: pointer; font: inherit; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.start-btn b { font-size: 13px; color: var(--text); }
+.start-btn span { font-size: 11.5px; color: var(--text-2); line-height: 1.4; }
+.start-btn:hover { border-color: var(--accent-border); }
+.start-btn.primary { background: var(--accent-light); border-color: var(--accent-border); }
+.start-btn.primary b { color: var(--accent-dark); }
+.start-btn.next b { color: var(--purple); }
+.start-btn.next:hover { border-color: #CDB8F2; }
+.ca-modebar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+.ca-mode { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); padding: 2px; }
+.ca-mode button { border: none; background: none; font: 600 11.5px 'Inter', sans-serif; color: var(--text-2); padding: 4px 12px; border-radius: 999px; cursor: pointer; }
+.ca-mode button.on { background: var(--text); color: #fff; }
+.ca-mode #modeNext.on { background: var(--purple); }
+.nx-flag { border-radius: 8px; padding: 7px 10px; font-size: 11.5px; line-height: 1.45; background: var(--purple-light); color: #4B2A86; }
+.nx-flag b { font-weight: 700; }
+.sfsteps li.todo { color: var(--p-faint); }
+.ca-applist.hint { border-radius: 10px; box-shadow: 0 0 0 2px var(--accent-border); animation: bmPulse 1.6s infinite; }
+@media (prefers-reduced-motion: reduce) { .ca-applist.hint { animation: none; } }
+html.touring .ca-applist.hint { box-shadow: none; animation: none; }
+.coach .c-lost { display: none; color: #FFD3B0; font-size: 11.5px; margin-top: 6px; }
+.coach.lost .c-lost { display: block; }
+.sfmini { display: flex; align-items: center; gap: 8px; border: 1px solid var(--p-line); border-radius: 999px; padding: 7px 14px; background: #fff; cursor: pointer; font: inherit; font-size: 12.5px; align-self: start; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12); }
+.sfmini i { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+.sfmini .st { color: var(--p-muted); }
+.coach .spin { border-color: rgba(255, 255, 255, 0.25); border-top-color: #fff; margin-top: 0; }
+.sugg .sg-h, .autocard .sg-h { font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--p-muted); }
+.sg-tag { display: inline-block; font-size: 10.5px; font-weight: 600; color: var(--p-blue); background: var(--p-blue-bg); border-radius: 10px; padding: 1px 8px; vertical-align: middle; }
+.cmp { font-size: 11.5px; line-height: 1.5; color: var(--p-text); background: #F4F6F9; border-radius: 8px; padding: 7px 9px; margin: 8px 0; }
+.pg-notes { font-size: 12px; }
+.pg-notes .mono { font-family: var(--mono); font-size: 11.5px; overflow-wrap: anywhere; }
+.muted { color: var(--text-3); }
+html.touring .ca-tip { display: none; }
+.coach { position: absolute; z-index: 60; top: 0; left: 0; width: min(330px, calc(100vw - 20px)); background: #16202B; color: #fff; border-radius: 12px; padding: 12px 14px 10px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28); font-size: 12.5px; line-height: 1.5; transition: top 0.2s ease, left 0.2s ease; }
+.coach[hidden] { display: none; }
+.coach .c-step { font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #FFB27A; }
+.coach.nx .c-step { color: #C9B3F5; }
+.coach .c-t { font-weight: 700; font-size: 14px; margin: 2px 0 4px; }
+.coach .c-b b { color: #FFD3B0; }
+.coach .c-why { color: #AFC0D2; font-size: 11.5px; margin-top: 6px; }
+.coach .c-wait { color: #AFC0D2; font-size: 11.5px; margin-top: 8px; display: flex; gap: 6px; align-items: center; }
+.coach .c-btns { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; align-items: center; }
+.coach .c-btns button { font: 600 11.5px 'Inter', sans-serif; border-radius: 7px; padding: 5px 10px; cursor: pointer; border: 1px solid rgba(255, 255, 255, 0.28); background: transparent; color: #fff; }
+.coach .c-btns button.go { background: var(--accent); border-color: var(--accent); }
+.coach.nx .c-btns button.go { background: #7C4DDB; border-color: #7C4DDB; }
+.coach .c-btns .c-x { margin-left: auto; border: none; color: #AFC0D2; text-decoration: underline; padding: 5px 0; }
+.coach .c-bar { height: 3px; background: rgba(255, 255, 255, 0.15); border-radius: 2px; margin-top: 10px; overflow: hidden; }
+.coach .c-bar i { display: block; height: 100%; background: var(--accent); }
+.coach.nx .c-bar i { background: #9F7AEA; }
+.coach::before { content: ""; position: absolute; left: var(--ax, 24px); width: 12px; height: 12px; background: #16202B; transform: rotate(45deg); }
+.coach.below::before { top: -6px; }
+.coach.above::before { bottom: -6px; }
+.coach.free::before { display: none; }
+.coach-ring { outline: 3px solid var(--accent) !important; outline-offset: 2px; animation: coachPulse 1.6s infinite; }
+@keyframes coachPulse { 0%, 100% { outline-color: rgba(255, 107, 0, 1); } 50% { outline-color: rgba(255, 107, 0, 0.35); } }
+@media (prefers-reduced-motion: reduce) { .coach-ring { animation: none; } .coach { transition: none; } }
+@media (max-width: 760px) { .ca-start { grid-template-columns: minmax(0, 1fr); } }
+@media print { .coach, .ca-start, .ca-modebar { display: none !important; } }
+
 /* Opening motion, as on the portfolio (in the style of the Ghost Valuation Model). Standalone only, never in the frame.
    Boot overlay (each new tab, then every 15 minutes) and one-time fade-ups of the three page blocks; nothing inside the simulation moves.
    Every hidden state sits under html.kg-motion, which JS adds unless printing; under reduced motion html.kg-gentle
@@ -413,11 +478,25 @@ html.kg-motion:not(.kg-settled) .mockup-card:not(.kg-in) { opacity: 0; }
 <p class="demo-flag">Invented data. A simulation of Capital Assistant and its guards, not the real tool.</p>
 <div class="mockup-wrap">
   <div class="mock-note">
-    <span>Six invented applications, each on a different path. Pick one in the application list on the SPA tab, click <b>★ Capital Assistant</b> on the bookmarks bar, and follow its <b>Try</b> line. Switch applications at any time: the panel follows SPA to the new one, as the real one does, and a send waiting for its receipt stays with its own application. The KYB provider and collections tracker tabs show the business of the application on screen.</span>
-    <button class="reset-btn" onclick="resetDemo()">
-      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.37"/></svg>
-      Reset demo
-    </button>
+    <div class="ca-intro">
+      <div class="ca-intro-h">Capital Assistant <span>Interactive demo · invented data · nothing to install</span></div>
+      <p>Capital Assistant is one browser bookmark. On a loan application it reads the page, prepares the customer email, and then does the CRM case work around that email. Below is a pretend browser: the tabs along its top are the sites the tool works on, and <b>★ Capital Assistant</b> on its bookmarks bar is the tool. New here? Start with the guided tour.</p>
+      <div class="ca-start">
+        <button class="start-btn primary" onclick="tourStart('today')"><b>▶ Guided tour</b><span>Send your first email, step by step. About 3 minutes.</span></button>
+        <button class="start-btn next" onclick="tourStart('next')"><b>Next phase · proposed</b><span>The email picked from the application, sent with one approval.</span></button>
+        <button class="start-btn" onclick="tourExplore()"><b>Explore on my own</b><span>Six applications, each on a different path. Each has a Try line.</span></button>
+      </div>
+    </div>
+    <div class="ca-modebar">
+      <div class="ca-mode" role="group" aria-label="Which flow the demo shows">
+        <button id="modeToday" class="on" aria-pressed="true" onclick="tourEnd(); setMode(false)">Today · shipped</button>
+        <button id="modeNext" aria-pressed="false" onclick="tourEnd(); setMode(true)">Next phase · proposed</button>
+      </div>
+      <button class="reset-btn" onclick="tourEnd(); resetDemo()">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.37"/></svg>
+        Reset demo
+      </button>
+    </div>
   </div>
   <div class="mockup-card">
     <div class="ca-tabs" role="tablist" aria-label="Browser tabs">
@@ -844,37 +923,40 @@ const INPUTS = {
   legal_entities:     { label: 'Legal entities', ph: 'Comma-separated', ex: '' }
 };
 const SUBJ = {
-  NOIA: 'Application notice (subject not shown)',
-  REGB: 'Information request (subject not shown)',
-  COO: 'Ownership update (subject not shown)',
-  COLE: 'Legal entity update (subject not shown)'
+  NOIA: 'A few questions about your financing application',
+  REGB: 'Information needed for your financing application',
+  COO: 'Ownership update for your financing application',
+  COLE: 'Legal entity update for your financing application'
 };
 const pvr = x => '<span class="pv">' + esc(x) + '</span>';
 const pvt = (x, label) => x ? '<span class="pv typed">' + esc(x) + '</span>' : '<span class="pv ph">' + esc(label) + '</span>';
-const intro = v => '<p class="pv-muted">[Template text not shown on this page]</p><p>Applicant: ' + pvr(v.first) + ' · Restaurant: ' + pvr(v.restaurant) + ' · Date: ' + pvr(v.date) + '</p>';
-const generic = () => intro;
+/* Sample wording written for this demo. The team's own template text is not on this page. */
+const intro = v => '<p>Hi ' + pvr(v.first) + ',</p><p>This is about the financing application for ' + pvr(v.restaurant) + ' (submitted ' + pvr(v.date) + ').</p>';
+const sign = '<p>Thank you,<br>The capital team</p>';
+const generic = () => v => intro(v) + '<p class="pv-muted">[The rest of this template is not shown in the demo]</p>' + sign;
+const reply = text => v => '<p>Hi ' + pvr(v.first) + ',</p><p>' + text + '</p>' + sign;
 const debtList = t => { const l = String(t || '').split('\n').map(s => s.trim()).filter(Boolean); return l.length ? l.map(x => '<li><b>' + pvt(x) + '</b></li>').join('') : '<li>' + pvt('', 'Source of debt') + '</li>'; };
 const T = (name, cat, modes, profile, subject, inputs, body) => ({ name, cat, modes, profile, subject, inputs: inputs || [], body: body || generic(name) });
 const NEW = ['new'], FOLLOW = ['followup'], BOTH = ['new', 'followup'];
 const TEMPLATES = [
-  T('NOIA MCA', 'NOIA', BOTH, 'REGB', SUBJ.NOIA, ['source_of_debt'], v => intro(v) + '<p>Source of debt:</p><ul>' + debtList(v.source_of_debt) + '</ul>'),
-  T('NOIA Bank Change', 'NOIA', BOTH, 'REGB', SUBJ.NOIA, ['date_changed'], v => intro(v) + '<p>Date of bank account change: <b>' + pvt(v.date_changed, 'Date of bank account change') + '</b></p>'),
+  T('NOIA MCA', 'NOIA', BOTH, 'REGB', SUBJ.NOIA, ['source_of_debt'], v => intro(v) + '<p>In our review we found the debts below. Please reply with a short note on each one: what it is for, and the balance today.</p><ul>' + debtList(v.source_of_debt) + '</ul><p>We will pick your application back up as soon as we hear from you.</p>' + sign),
+  T('NOIA Bank Change', 'NOIA', BOTH, 'REGB', SUBJ.NOIA, ['date_changed'], v => intro(v) + '<p>Date of bank account change: <b>' + pvt(v.date_changed, 'Date of bank account change') + '</b></p><p class="pv-muted">[The rest of this template is not shown in the demo]</p>' + sign),
   T('NOIA Bank History', 'NOIA', BOTH, 'REGB', SUBJ.NOIA),
   T('NOIA Bankruptcy', 'NOIA', BOTH, 'REGB', SUBJ.NOIA),
   T('NOIA Judgement', 'NOIA', BOTH, 'REGB', SUBJ.NOIA),
   T('NOIA MCA Refinance', 'NOIA', BOTH, 'REGB', SUBJ.NOIA),
-  T('NOIA Payoff', 'NOIA', BOTH, 'REGB', SUBJ.NOIA, ['lender', 'original_noia_date'], v => intro(v) + '<p>Lender: <b>' + pvt(v.lender, 'Lender name') + '</b>. Original NOIA date: <b>' + pvt(v.original_noia_date, 'Original NOIA date') + '</b></p>'),
+  T('NOIA Payoff', 'NOIA', BOTH, 'REGB', SUBJ.NOIA, ['lender', 'original_noia_date'], v => intro(v) + '<p>Lender: <b>' + pvt(v.lender, 'Lender name') + '</b>. Original NOIA date: <b>' + pvt(v.original_noia_date, 'Original NOIA date') + '</b></p><p class="pv-muted">[The rest of this template is not shown in the demo]</p>' + sign),
   T('NOIA Deposit', 'NOIA', BOTH, 'REGB', SUBJ.NOIA),
-  T('NOIA Sales', 'NOIA', BOTH, 'REGB', SUBJ.NOIA, ['time_frame', 'comparison_period'], v => intro(v) + '<p>Time frame: <b>' + pvt(v.time_frame, 'Time frame') + '</b>. Comparison period: <b>' + pvt(v.comparison_period, 'Comparison period') + '</b></p>'),
+  T('NOIA Sales', 'NOIA', BOTH, 'REGB', SUBJ.NOIA, ['time_frame', 'comparison_period'], v => intro(v) + '<p>Time frame: <b>' + pvt(v.time_frame, 'Time frame') + '</b>. Comparison period: <b>' + pvt(v.comparison_period, 'Comparison period') + '</b></p><p class="pv-muted">[The rest of this template is not shown in the demo]</p>' + sign),
   T('NOIA Outstanding Default', 'NOIA', BOTH, 'REGB', SUBJ.NOIA),
-  T('NOIA Brand', 'NOIA', BOTH, 'REGB', SUBJ.NOIA, ['legal_entities'], v => intro(v) + '<p>Legal entities:</p><ul>' + (String(v.legal_entities || '').split(',').map(s => s.trim()).filter(Boolean).map(e => '<li><b>' + pvt(e) + '</b></li>').join('') || '<li>' + pvt('', 'Legal entities') + '</li>') + '</ul>'),
+  T('NOIA Brand', 'NOIA', BOTH, 'REGB', SUBJ.NOIA, ['legal_entities'], v => intro(v) + '<p>Legal entities:</p><ul>' + (String(v.legal_entities || '').split(',').map(s => s.trim()).filter(Boolean).map(e => '<li><b>' + pvt(e) + '</b></li>').join('') || '<li>' + pvt('', 'Legal entities') + '</li>') + '</ul><p class="pv-muted">[The rest of this template is not shown in the demo]</p>' + sign),
   T('NOIA AOD', 'NOIA', BOTH, 'REGB', SUBJ.NOIA),
   T('Need Docs', 'Underwriting', FOLLOW, 'REGB', SUBJ.NOIA),
   T('RegB Info Request', 'Underwriting', NEW, 'REGB', SUBJ.REGB),
   T('RegB Owners', 'Underwriting', NEW, 'REGB', SUBJ.REGB),
-  T('Received Response', 'Underwriting', FOLLOW, 'REPLY', ''),
-  T('MCA Lender Response', 'Underwriting', FOLLOW, 'REPLY', ''),
-  T('COO Request', 'Change of Ownership', BOTH, 'COO', SUBJ.COO),
+  T('Received Response', 'Underwriting', FOLLOW, 'REPLY', '', [], reply('Thanks for getting back to us. We have what we need for now and will be in touch as soon as the review is finished.')),
+  T('MCA Lender Response', 'Underwriting', FOLLOW, 'REPLY', '', [], reply('Thanks for sending the details from your lender. We are reviewing them now and will be in touch soon.')),
+  T('COO Request', 'Change of Ownership', BOTH, 'COO', SUBJ.COO, [], v => intro(v) + '<p>Our records show that the ownership of this business has changed. To keep your application moving, please reply with the documents that show the new ownership.</p>' + sign),
   T('COO Request Active', 'Change of Ownership', BOTH, 'COO', SUBJ.COO),
   T('COLE Request', 'Change of Ownership', BOTH, 'COO', SUBJ.COLE),
   T('COLE Request Active', 'Change of Ownership', BOTH, 'COO', SUBJ.COLE),
@@ -907,7 +989,8 @@ function fresh() {
     cases: JSON.parse(JSON.stringify(CASES0)), log: {}, nextCase: 20000101, clip: null,
     P: null, sf: { step: 'idle', kit: null, msg: null, receipt: null, waitFrom: 0, copied: false, details: false, unverified: false },
     kyb: null, trk: null, close: { kyb: 0, trk: 0 }, closeTok: { kyb: 0, trk: 0 }, copied: { kyb: false, trk: false },
-    chat: { filled: null, submitted: false, view: null }, otherTok: 0, spaMsgTok: 0, spaMsgLeft: 0, trkGridPage: 1
+    chat: { filled: null, submitted: false, view: null }, otherTok: 0, spaMsgTok: 0, spaMsgLeft: 0, trkGridPage: 1,
+    next: false, auto: APPS.map(() => null), notes: APPS.map(() => []), autoCases: APPS.map(() => []), sent: APPS.map(() => []), lastKit: ''
   };
 }
 function later(fn, ms) { const g = GEN; TIMERS.push(setTimeout(() => { if (g === GEN) fn(); }, ms)); }
@@ -956,7 +1039,8 @@ function renderChrome() {
     byId('site-' + s).classList.toggle('active', S.site === s);
   });
   byId('caUrl').textContent = SITES[S.site].host + SITES[S.site].path();
-  byId('caBm').classList.toggle('hint', !S.open[S.site] || (S.site === 'spa' && S.spaMsg && !S.noApp));
+  byId('caBm').classList.toggle('hint', !TOUR.id && !S.open[S.site] && !(S.site === 'spa' && S.noApp));
+  ['modeToday', 'modeNext'].forEach((id, k) => { const b = byId(id), on = k === 1 ? S.next : !S.next; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
 }
 function panelIntoView() {
   if (!window.matchMedia || !window.matchMedia('(max-width: 760px)').matches) return;
@@ -981,6 +1065,7 @@ function bookmarkClick() {
   }
   const site = ROUTE_TO_SITE[route];
   if (site === 'spa' && S.spaMsg) { S.open.spa = false; S.spaMsg = false; S.spaMsgTok++; }
+  if (site === 'sf' && S.open.sf && S.sf.min) { sfMin(false); return panelIntoView(); }
   if (S.open[site]) return panelIntoView();
   S.open[site] = true;
   if (site === 'spa') S.P = panelFor(S.app);
@@ -999,7 +1084,7 @@ function hdr(site, label, chips, refresh) {
 const closedBox = () => '<div class="cp-closed">Panel closed.<br>Click <b>★ Capital Assistant</b> on the bookmarks bar.</div>';
 const noteHtml = n => n ? '<div class="cp-note ' + n.k + '">' + n.t + '</div>' : '';
 function closePanel(s, force) {
-  if (s === 'sf' && !force && S.sf.step === 'done' && !S.sf.copied) { S.sf.askClose = true; renderSf(); return; }
+  if (s === 'sf' && !force && S.sf.step === 'done' && !S.sf.copied && !S.sf.copiedOnce) { S.sf.askClose = true; renderSf(); return; }
   S.open[s] = false;
   if (s === 'spa') { S.P = null; S.spaMsg = false; S.spaMsgTok++; }
   if (s === 'kyb') S.kyb = null;
@@ -1010,11 +1095,11 @@ function closePanel(s, force) {
 function renderSpaPage() {
   byId('spaApps').innerHTML = S.noApp ? '' : '<button class="ca-app" onclick="goList()"><b>← Applications list</b><span>back to the list</span></button>';
   if (S.noApp) {
-    byId('spaTip').innerHTML = '<b>Try:</b> Pick an application, then click Capital Assistant. On this list it only says Open an application. A panel that is already open greys out here and follows the next application you pick.';
-    byId('spaPage').innerHTML = '<h4>Capital applications <span class="pg-sub">SPA · list</span></h4><div class="ca-applist">' + APPS.map(x => '<button onclick="goApp(' + x.i + ')"><b>' + esc(x.restaurant) + '</b><span>Submitted ' + esc(x.submitted) + (S.apps[x.i].pend ? ' · <i class="ca-app-pend">receipt pending</i>' : '') + '</span></button>').join('') + '</div>';
+    byId('spaTip').innerHTML = '<b>Start here:</b> open an application below, then click Capital Assistant. The tool only works on an application page: clicked on this list it only says Open an application. A panel that is already open greys out here and follows the next application you pick.';
+    byId('spaPage').innerHTML = '<h4>Capital applications <span class="pg-sub">SPA · list</span></h4><div class="ca-applist' + (TOUR.id ? '' : ' hint') + '">' + APPS.map(x => '<button onclick="goApp(' + x.i + ')"><b>' + esc(x.restaurant) + '</b><span>Submitted ' + esc(x.submitted) + (S.apps[x.i].pend ? ' · <i class="ca-app-pend">receipt pending</i>' : '') + '</span></button>').join('') + '</div>';
     return;
   }
-  const a = cur(), cases = a.cases.concat(S.added[a.i]);
+  const a = cur(), cases = a.cases.concat(S.added[a.i], S.autoCases[a.i]);
   byId('spaTip').innerHTML = '<b>Try:</b> ' + esc(a.tip);
   const kv = [['Business', a.restaurant], ['Legal entity', a.legal], ['Contact', a.contact], ['Email', a.email], ['Business ID', a.guid, 1], ['Application ID', a.appId, 1],
     ['Time on platform', a.top], ['Term (days)', a.term], ['Offer', a.offer], ['PD', '[redacted]'], ['Debts', a.debt], ['Judgment or lawsuit', a.judgement], ['Adverse action', a.reasons]];
@@ -1024,7 +1109,8 @@ function renderSpaPage() {
     '<div class="pg-sec">Emails</div><dl class="kv"><dt>Submitted</dt><dd>' + esc(a.submitted) + '</dd></dl>' +
     '<div class="pg-sec">Owners</div><dl class="kv">' +
     (own.length ? own.map(p => '<dt>Owner</dt><dd>' + esc(p.name) + (p.pct != null ? ' · ' + esc(p.pct) + '%' : '') + '</dd>').join('') : '<dt>Owner 1:</dt><dd class="muted">(no name entered)</dd>') + '</dl>' +
-    '<div class="pg-sec">Cases</div><dl class="kv"><dt>Cases</dt><dd class="mono">' + (cases.length ? cases.map(c => esc(c) + (S.added[a.i].indexOf(c) >= 0 ? ' <span class="muted">(pasted by you)</span>' : '')).join(', ') : '-') + '</dd></dl>';
+    '<div class="pg-log"><div class="pg-sec">Cases</div><dl class="kv"><dt>Cases</dt><dd class="mono">' + (cases.length ? cases.map(c => esc(c) + (S.added[a.i].indexOf(c) >= 0 ? ' <span class="muted">(pasted by you)</span>' : S.autoCases[a.i].indexOf(c) >= 0 ? ' <span class="muted">(written by the connection)</span>' : '')).join(', ') : '-') + '</dd></dl>' +
+    '<div class="pg-sec">Notes</div><div class="pg-notes">' + (S.notes[a.i].length ? S.notes[a.i].map(l => '<div><span class="mono">' + esc(l) + '</span> <span class="muted">(written by the connection)</span></div>').join('') : '<span class="muted">-</span>') + '</div></div>';
 }
 function goList() {
   if (S.noApp) return;
@@ -1171,12 +1257,20 @@ function fillExample() {
 function emailsHtml(a, pend) {
   const P = S.P;
   let h = '';
+  if (S.next) {
+    h += '<div class="nx-flag"><b>Next phase · proposed, not built.</b> Today you copy a kit, paste it in the CRM and click Send yourself.</div>';
+    if (S.auto[a.i]) return h + autoHtml(S.auto[a.i]);
+    if (!P.tpl && !P.own && !P.sugg) applySugg(a);
+    if (P.sugg && !P.own) { h += suggHtml(P.sugg); if (!P.tpl) return h; }
+  }
   if (pend) h += spotHtml(pend);
   if (P.done) h += doneHtml(P.done);
   if (P.collapsed) return h + '<button class="nextrow" onclick="nextEmail()"><span>⌕</span> ＋ Next email</button>';
-  h += '<div class="plbl">Template</div><input class="psearch" placeholder="Type to search the send templates ( / )" value="' + esc(P.q) + '" oninput="spaSearch(this.value)" onkeydown="spaSearchKey(event)" aria-label="Search templates">' +
-    '<div id="spaPills">' + pillsHtml() + '</div>';
-  if (!P.tpl) return h + '<div class="src" style="font-size:11.5px">Type a few letters (try <b>mca</b>, <b>rec</b> or <b>coo</b>) and press Enter, or click a template.</div>';
+  if (!S.next || P.own || !P.sugg) {
+    h += '<div class="plbl">Template</div><input class="psearch" placeholder="Type to search the send templates ( / )" value="' + esc(P.q) + '" oninput="spaSearch(this.value)" onkeydown="spaSearchKey(event)" aria-label="Search templates">' +
+      '<div id="spaPills">' + pillsHtml() + '</div>';
+    if (!P.tpl) return h + '<div class="src" style="font-size:11.5px">Type a few letters (try <b>mca</b>, <b>rec</b> or <b>coo</b>) and press Enter, or click a template.</div>';
+  }
   const t = P.tpl, prof = PROFILES[t.profile], follow = allowsMode(t, 'followup'), onlyFollow = !allowsMode(t, 'new');
   const ro = (l, v, mono, wide) => '<div class="pf' + (wide ? ' wide' : '') + '"><label>' + l + '</label><div class="pin read' + (mono ? ' mono' : '') + '">' + esc(v) + '</div></div>';
   const cases = a.cases.concat(S.added[a.i]);
@@ -1191,9 +1285,10 @@ function emailsHtml(a, pend) {
       : '<input class="pin" placeholder="' + esc(f.ph) + '" value="' + v + '" oninput="spaField(\'' + k + '\', this.value)">') + '</div>';
   });
   h += '<div class="cfoot"><span>Blue values came from SPA.</span>' + (t.inputs.length ? '<button class="plink" onclick="fillExample()">Use example values</button>' : '') + '</div>';
-  h += '<div class="plbl">Preview · template text not shown on this page</div><div class="pprev" id="spaPrev">' + previewHtml() + '</div>' +
-    '<div class="two"><button class="pbtn sec" onclick="testRun(this)">Test run</button><button class="pbtn" onclick="copyKit(this)">Copy kit</button></div>' +
-    '<div class="cfoot"><span>' + (MODK === 'Cmd' ? '⌘↵ Copy kit · ⇧⌘↵ Test run' : 'Ctrl+Enter Copy kit · Ctrl+Shift+Enter Test run') + '</span></div>' +
+  h += '<div class="plbl">Preview · sample wording written for this demo</div><div class="pprev" id="spaPrev">' + previewHtml() + '</div>' +
+    (S.next ? '<button class="pbtn" style="--c:var(--purple)" onclick="autoApprove()">Approve and send</button><div class="cfoot"><span>Simulated: no email leaves this page</span></div>'
+      : '<div class="two"><button class="pbtn sec" onclick="testRun(this)">Test run</button><button class="pbtn" onclick="copyKit(this)">Copy kit</button></div>' +
+        '<div class="cfoot"><span>' + (MODK === 'Cmd' ? '⌘↵ Copy kit · ⇧⌘↵ Test run' : 'Ctrl+Enter Copy kit · Ctrl+Shift+Enter Test run') + '</span></div>') +
     (isCooTemplate(t) ? '<button class="pbtn sec" style="--c:var(--p-pre)" onclick="openExcFromTpl()">Open Exceptions (scorecard)</button>' : '');
   return h;
 }
@@ -1231,6 +1326,7 @@ const copyKit = act(async btn => {
     sender: 'the team\'s shared address', email: { to: a.email, subjectFromCase: t.profile === 'REPLY', subject: t.profile === 'REPLY' ? '' : t.subject, text: (tmp.textContent || '').trim() },
     case: { subject: t.profile === 'REPLY' ? '' : t.subject, description: t.name, label: PROFILES[t.profile].label, category: PROFILES[t.profile].category } };
   S.log[kitId] = { app: a.i, tpl: t.name, status: 'kit_copied', html };
+  S.lastKit = JSON.stringify(kit);
   await demoCopy(JSON.stringify(kit), btn, 'Kit copied');
   S.apps[a.i].pend = { kitId, tpl: t.name, time: uwTime() };
   P.done = null; P.spotMsg = '';
@@ -1258,6 +1354,7 @@ function finishSend(r) {
   const P = S.P, a = APPS[P.app], pend = S.apps[a.i].pend;
   const line = spaLineToCopy(pend.tpl, { receipt: { emailSentAt: r.emailSentAt, caseNumber: r.caseNumber, test: false }, kit: { guid: a.guid, appId: a.appId, test: false } }, '').line;
   S.log[pend.kitId].status = 'finished'; S.log[pend.kitId].caseNo = r.caseNumber;
+  S.sent[a.i].push(pend.tpl);
   S.apps[a.i].pend = null;
   if (S.added[a.i].indexOf(r.caseNumber) < 0 && a.cases.indexOf(r.caseNumber) < 0) S.added[a.i].push(r.caseNumber);
   Object.assign(P, { done: { caseNo: r.caseNumber, line, copied: false }, collapsed: true, tpl: null, vals: {}, follow: '', spotMsg: '', tab: 'emails' });
@@ -1460,7 +1557,7 @@ function sfView() {
       ln(null, 'Leave To empty (it only takes Salesforce Contacts), and CC and BCC as they are'), ln(true, 'BCC: ' + DEMO_REP_BCC + ' (you)'), ln(null, 'The panel checks all of this again until you click Send; its last check is as the email page closes.')],
       note: 'Review the email and click Send yourself. The panel carries on by itself after Send.' };
     case 'checking': return { lines: [ln(null, 'The email tab closed after Send or Cancel. Opening Case ' + num + ' to check…')] };
-    case 'sentwait': return { lines: [ln(null, 'Checking the case for the sent email… (' + Math.floor((Date.now() - s.waitFrom) / 1000) + 's)')], note: 'The panel checks Case ' + num + ' once your email tab comes back. In the real panel, if no new email shows there, it stops (emails that show up later are not counted) and offers I sent it, continue: the send is flagged, and you save the close page yourself. Click it here to see that path.', buttons: [['I sent it, continue', 'sfSentContinue()']] };
+    case 'sentwait': return { lines: [ln(null, 'Checking the case for the sent email… (' + Math.floor((Date.now() - s.waitFrom) / 1000) + 's)')], note: 'Nothing to do: the panel carries on by itself once the email shows on Case ' + num + '. If it never shows, the real panel offers I sent it, continue: the send is flagged and you save the close page yourself. Click it here to see that path.', buttons: [['I sent it, continue', 'sfSentContinue()']] };
     case 'closeopen': return { lines: [ln(true, s.unverified ? 'Email confirmed (flagged)' : 'Email confirmed'), ln(null, 'Waiting for the close page…')] };
     case 'closemanual': return { lines: [ln(true, 'Email confirmed (flagged)'), ln(false, 'Auto-close didn\'t run: the email was not confirmed as sent by the panel. Check the case, then click Save.'), ln(null, 'Status and Stage are set to Closed. Check them and click Save. The panel carries on by itself.')] };
     case 'closecheck': return { lines: [ln(null, 'The close page closed after Save. Opening Case ' + num + ' to check it is Closed…')] };
@@ -1474,12 +1571,17 @@ function renderSf() {
   renderSfPage();
   if (!S.open.sf) { el.innerHTML = closedBox(); return; }
   const s = S.sf;
+  if (s.min) {
+    const done = s.step === 'done', step = done ? 'Done · paste the receipt on SPA' : ((SF_TITLES[s.step] || {}).pill || (SF_TITLES[s.step] || {}).title || 'Ready');
+    el.innerHTML = '<button class="sfmini" title="Open Capital Assistant" onclick="sfMin(false)"><i style="background:' + (done ? '#1F8C4A' : 'var(--p-blue)') + '"></i><b>Capital Assistant</b><span class="st">' + esc(step) + '</span></button>';
+    return;
+  }
   let h = '<div class="cp">' + hdr('sf', 'Salesforce') + '<div class="cp-body">';
   if (s.step === 'done') {
     const r = s.receipt;
     h += '<div class="card ok"><div class="big">Sent · Case ' + esc(r.caseNumber) + '</div><div class="src">' + esc(s.kit.templateName) + ' · created, emailed, closed</div>' +
       (s.askClose ? '<div class="cp-note amber">Close without copying the receipt? Paste it on SPA to finish the send; once closed, it can only be finished there without a receipt.</div><div class="two" style="margin-top:6px"><button class="pbtn sec" onclick="closePanel(\'sf\', true)">Close anyway</button><button class="pbtn" onclick="S.sf.askClose=false;renderSf()">Keep open</button></div>' : '') +
-      '<button class="pbtn' + (s.copied ? ' copied' : '') + '" onclick="copyReceipt()">' + (s.copied ? 'Receipt copied ✓' : 'Copy receipt') + '</button><div style="font-size:12px">Next: go back to the SPA tab and press ' + MODK + '+V</div>' +
+      '<button class="pbtn' + (s.copied ? ' copied' : '') + '" onclick="copyReceipt()">' + (s.copied ? 'Receipt copied ✓' : s.copiedOnce ? 'Copy receipt again' : 'Copy receipt') + '</button><div style="font-size:12px">Next: go back to the SPA tab and press ' + MODK + '+V</div>' +
       '<div class="cfoot"><button class="plink" onclick="S.sf.details=!S.sf.details;renderSf()">Details</button><button class="plink" onclick="goSite(\'spa\')">Go to the SPA tab</button></div>' +
       (s.details ? (s.unverified ? '<div class="src">Flags: unconfirmed send</div>' : '') + '<textarea class="pta sm" readonly>' + esc(JSON.stringify(r)) + '</textarea>' : '') + '</div>';
   } else if (s.step === 'idle') {
@@ -1497,6 +1599,7 @@ function renderSf() {
   el.innerHTML = h + '</div></div>';
 }
 function sfFresh() { return { step: 'paste', kit: null, msg: null, receipt: null, waitFrom: 0, copied: false, details: false, unverified: false }; }
+function sfMin(on) { S.sf.min = on; if (!on) S.sf.copied = false; renderSf(); }
 function sfReset() { S.sf = sfFresh(); renderSf(); }
 function sfPaste(e) { e.preventDefault(); sfBegin((e.clipboardData || window.clipboardData).getData('text')); }
 function sfStop(errors) { S.sf.step = 'stopped'; S.sf.msg = errors; renderSf(); }
@@ -1555,14 +1658,19 @@ function sfClosed() {
   S.sf.receipt = { kind: 'ca-send-receipt', v: 1, demo: 'fictional data', kitId: k.kitId, caseNumber: S.sf.caseNo, mode: k.mode, emailSentAt: new Date().toISOString(), closedAt: new Date().toISOString(), flags: S.sf.unverified ? ['unconfirmed_send', 'manual_close'] : [] };
   S.sf.step = 'done'; ping('spa'); renderAll();
 }
-async function copyReceipt() { await demoCopy(JSON.stringify(S.sf.receipt), null); S.sf.copied = true; S.sf.askClose = false; ping('spa'); renderSf(); renderChrome(); }
+async function copyReceipt() {
+  const ok = await demoCopy(JSON.stringify(S.sf.receipt), null);
+  S.sf.copied = true; S.sf.copiedOnce = true; S.sf.askClose = false; ping('spa'); renderSf(); renderChrome();
+  /* after a successful copy the panel shrinks to a pill, 1.5 s later; a blocked copy keeps it open */
+  if (ok) later(() => { if (S.open.sf && S.sf.step === 'done' && S.sf.copied) { S.sf.min = true; renderSf(); } }, 1500);
+}
 function renderSfPage() {
   const s = S.sf, k = s.kit, el = byId('sfPage'), a = k && APPS.find(x => x.guid === k.guid), st = s.step;
   const row = (l, v, f) => '<div class="sf-row"><label>' + l + '</label><div class="sf-val' + (f ? ' filled' : '') + '">' + v + '</div></div>';
-  let h = '<div class="sf-head">Service Console <span>Cases</span></div>';
+  let h = '<div class="sf-head">Service Console <span>Cases</span></div>' + (S.next ? '<div class="nx-flag" style="margin-bottom:10px"><b>Next phase · proposed.</b> A CRM connection would do this tab\'s work. Cases it made are marked below. Today\'s paste flow still works here.</div>' : '');
   if (!k || st === 'idle' || st === 'paste' || st === 'stopped') {
     h += '<h4>Recent Cases <span class="pg-sub">waiting for a kit</span></h4><div class="grid-mock"><table><tr><th>Case</th><th>Account</th><th>Subject</th><th>Status</th></tr>' +
-      Object.keys(S.cases).map(n => '<tr><td>' + n + '</td><td>' + esc(APPS[S.cases[n].app].restaurant) + '</td><td>' + esc(S.cases[n].subject) + '</td><td>' + (S.cases[n].closed ? 'Closed' : 'Open') + '</td></tr>').join('') + '</table></div>';
+      Object.keys(S.cases).map(n => '<tr><td>' + n + '</td><td>' + esc(APPS[S.cases[n].app].restaurant) + '</td><td>' + esc(S.cases[n].subject) + '</td><td>' + (S.cases[n].closed ? 'Closed' : 'Open') + (S.cases[n].auto ? ' · by the connection' : '') + '</td></tr>').join('') + '</table></div>';
   } else if (st === 'find' || st === 'findcase') {
     h += '<h4>' + (st === 'find' ? 'Account lookup (All Fields)' : 'Case search') + ' <span class="pg-sub">a read through the one guarded same-origin fetch</span></h4><div class="sf-form">' + row('Search', esc(st === 'find' ? k.guid : s.caseNo)) + row('Result', '…') + '</div>';
   } else if (st === 'open' || st === 'save') {
@@ -1765,14 +1873,364 @@ function renderOther() {
 function otherAutoClose(tok) { later(() => { if (S.otherTok === tok && S.open.other) { S.open.other = false; renderOther(); renderChrome(); } }, 8000); }
 function renderAll() { renderChrome(); renderSpaPage(); renderSpa(); renderSf(); renderKybPage(); renderKyb(); renderTrkPage(); renderTrk(); renderChat(); renderOther(); }
 function resetDemo() {
+  const keep = !!(S && S.next);
   GEN++; TIMERS.forEach(clearTimeout); TIMERS = [];
-  S = fresh();
+  S = fresh(); S.next = keep;
   renderAll();
+}
+
+/* ════════ Next phase (proposed, not built): the email suggested from the application's state, sent with one approval ════════ */
+/* Illustrative rules for this demo only. The shipped tool has the rep pick the template, paste a kit and click Send. */
+function suggestFor(a) {
+  const open = a.cases.concat(S.added[a.i], S.autoCases[a.i]).filter(c => S.cases[c] && !S.cases[c].closed);
+  const hold = (title, why, action, go) => ({ hold: true, title, why, action, go });
+  const pick = (tpl, why, vals, follow) => S.sent[a.i].indexOf(tpl) >= 0
+    ? hold('Nothing else to send yet', [tpl + ' already went out on this application', 'The next email depends on the customer\'s reply'])
+    : { tpl, why, vals: vals || {}, follow: follow || '' };
+  if (a.reasons.indexOf(RISK_TEXT) >= 0) return hold('Hold: risk review first', ['The application has a flagged adverse action', 'A risk review comes before any customer email'], 'Open the risk review', "spaTab('more')");
+  if (open.length) return pick('Received Response', ['Case ' + open[0] + ' is open on this application', 'So the email is a reply on that case, and no new case is made'], null, open[0]);
+  if (a.partner) return hold('No customer email needed', ['A partner program filing is on the lien report', 'That goes to an exception scorecard, not to the customer'], 'Open the exception scorecard', "excOpen('partner')");
+  if (a.exDefaults) return hold('No customer email needed', ['The parent group has ' + a.exDefaults.length + ' defaults in the collections tracker, and the change of ownership is already done', 'That goes to a change-of-ownership exception scorecard, not to the customer'], 'Open the exception scorecard', "excOpen('coo')");
+  const d = docket(a);
+  if (d.noia) {
+    const own = a.liens.filter(f => f.inw && !f.ours && f.status.toLowerCase() !== 'closed'), tax = own.filter(f => /tax/i.test(f.type)).length, ucc = own.length - tax;
+    const parts = [tax ? tax + ' tax lien' + (tax > 1 ? 's' : '') : '', ucc ? ucc + ' UCC filing' + (ucc > 1 ? 's' : '') + ' from other lenders' : ''].filter(Boolean).join(' and ');
+    return pick('NOIA MCA', [parts + ' in the review window' + (a.debt !== 'None' ? ', plus the reported debt (' + a.debt + ')' : ''), 'Each one needs the applicant\'s explanation, so the notice lists them, already filled in'], { source_of_debt: d.noiaT });
+  }
+  return hold('No email needed yet', ['Nothing on the application needs the customer right now']);
+}
+function applySugg(a) {
+  const s = suggestFor(a), P = S.P;
+  P.sugg = s;
+  if (s.tpl) { P.tpl = TEMPLATES.find(t => t.name === s.tpl); P.vals = Object.assign({}, s.vals); P.follow = s.follow; }
+}
+function suggHtml(s) {
+  return '<div class="sugg card ' + (s.hold ? 'warn' : 'pre') + '" style="margin:8px 0"><div class="sg-h">' + (s.hold ? 'Suggestion' : 'Suggested email') + '</div>' +
+    '<div class="big">' + esc(s.hold ? s.title : s.tpl) + (s.tpl ? ' <span class="sg-tag">' + (s.follow ? 'reply on Case ' + esc(s.follow) : 'new case') + '</span>' : '') + '</div>' +
+    '<ul>' + s.why.map(w => '<li>' + esc(w) + '</li>').join('') + '</ul>' +
+    (s.action ? '<button class="pbtn sec" onclick="' + s.go + '">' + esc(s.action) + '</button>' : '') +
+    '<div class="cfoot"><span>Illustrative rules for this demo</span><button class="plink" onclick="pickOwn()">Pick a different template</button></div></div>';
+}
+function pickOwn() { Object.assign(S.P, { own: true, tpl: null, vals: {}, follow: '', q: '' }); renderSpa(); }
+function autoLine(tpl, caseNo, a, at) {
+  return spaLineToCopy(tpl, { receipt: { emailSentAt: at, caseNumber: caseNo, test: false }, kit: { guid: a.guid, appId: a.appId, test: false } }, '').line;
+}
+function autoSteps(au, a) {
+  return [
+    'Checked it: the right application, every field filled, the email built from the team template',
+    au.follow ? 'Found Case ' + au.caseNo + ' on ' + a.restaurant + '. The reply goes on it, so no new case' : 'Created Case ' + au.caseNo + ' on ' + a.restaurant + ': one account matched the business ID',
+    'Sent the email from the team\'s shared address to ' + a.email,
+    'Closed Case ' + au.caseNo + ' (Status and Stage: Closed)',
+    'Wrote the note on the application: ' + au.line,
+    au.follow ? 'Case ' + au.caseNo + ' was already in the application\'s Cases' : 'Added Case ' + au.caseNo + ' to the application\'s Cases'
+  ];
+}
+function autoHtml(au) {
+  const a = APPS[S.P.app], steps = autoSteps(au, a);
+  return '<div class="autocard card ' + (au.done ? 'ok' : 'pre') + '" style="margin-top:8px"><div class="sg-h">' + (au.done ? 'Sent with one approval' : 'Approved by you') + '</div>' +
+    '<div class="big">' + (au.done ? esc(au.tpl) + ' · Case ' + esc(au.caseNo) : 'Sending ' + esc(au.tpl) + '…') + '</div>' +
+    '<div class="src">' + (au.done ? 'No kit, no paste, no receipt. Simulated: no email left this page.' : 'The CRM connection does the rest (simulated).') + '</div>' +
+    '<ul class="sfsteps">' + steps.map((t, i) => {
+      const st = i < au.n ? 'done' : i === au.n && !au.done ? 'now' : 'todo';
+      return '<li class="' + st + '"><i>' + (st === 'done' ? '✓' : st === 'now' ? '<span class="spin"></span>' : '·') + '</i><span>' + esc(t) + '</span></li>';
+    }).join('') + '</ul>' +
+    (au.done ? '<div class="cmp"><b>Today:</b> Copy kit, paste it in the CRM, click Send, Copy receipt, paste it on SPA, paste the note. Six steps across two sites.<br><b>Next phase:</b> one approval.</div>' +
+      '<button class="pbtn sec" onclick="autoAgain()">Next email</button>' : '') + '</div>';
+}
+const autoApprove = act(() => {
+  const P = S.P, t = P.tpl, a = APPS[P.app];
+  if (!t || S.auto[a.i]) return;
+  const miss = missingFields();
+  if (miss.length) { P.notice = { k: 'red', t: 'Fill in ' + esc(miss.join(', ')) }; return renderSpa(); }
+  const follow = allowsMode(t, 'followup') ? P.follow.trim() : '';
+  if (!allowsMode(t, 'new') && !follow) { P.notice = { k: 'red', t: esc(t.name) + ' goes on an existing case: enter its case number' }; return renderSpa(); }
+  if (follow && (!S.cases[follow] || S.cases[follow].app !== a.i)) { P.notice = { k: 'red', t: 'Case ' + esc(follow) + ' is not on this application' }; return renderSpa(); }
+  let caseNo = follow;
+  if (!caseNo) { let n = S.nextCase; while (S.cases[String(n)]) n++; S.nextCase = n + 1; caseNo = String(n); }
+  const au = { tpl: t.name, caseNo, follow: !!follow, n: 0, done: false, line: autoLine(t.name, caseNo, a, new Date().toISOString()) };
+  S.auto[a.i] = au; P.notice = null;
+  renderSpa();
+  const last = autoSteps(au, a).length;
+  const tick = () => later(() => {
+    if (S.auto[a.i] !== au) return;
+    au.n++;
+    if (au.n === 2 && !au.follow) S.cases[caseNo] = { app: a.i, subject: t.subject, category: CAT_OF[t.profile], auto: true };
+    if (au.n === 4) S.cases[caseNo].closed = true;
+    if (au.n === 5) S.notes[a.i].push(au.line);
+    if (au.n === 6 && !au.follow) S.autoCases[a.i].push(caseNo);
+    if (au.n >= last) { au.done = true; S.sent[a.i].push(t.name); }
+    renderAll();
+    if (!au.done) tick();
+  }, 750);
+  tick();
+});
+function autoAgain() { const P = S.P; S.auto[P.app] = null; Object.assign(P, { tpl: null, vals: {}, follow: '', sugg: null, own: false, q: '', notice: null }); renderSpa(); }
+function setMode(on) {
+  S.next = !!on;
+  if (S.P) Object.assign(S.P, { tpl: null, vals: {}, follow: '', sugg: null, own: false, q: '', notice: null });
+  renderAll();
+}
+
+/* ════════ Guided tours: a coach that points at the next thing to click ════════ */
+const TOUR = { id: null, i: 0, shown: -1, timer: 0, ring: null, ticks: 0 };
+const qs = sel => document.querySelector(sel);
+const byText = (sel, test) => [...document.querySelectorAll(sel)].find(b => test(b.textContent.replace(/\s+/g, ' ').trim()));
+const appBtn = i => document.querySelectorAll('#spaPage .ca-applist button')[i];
+const panelReady = i => S.open.spa && S.P && !S.P.off && !S.P.loading && S.P.app === i;
+const tabBtn = name => byText('#pnl-spa .cp-tab', t => t.indexOf(name) === 0);
+const T_APP = 0;
+function ensureApp(i) {
+  if (S.site !== 'spa') goSite('spa');
+  if (S.noApp || S.app !== i) goApp(i);
+  if (!S.open.spa || !S.P) bookmarkClick();
+}
+/* For a tour's Do it for me: the tour's application open, its panel ready, on the Emails tab. False while it is still loading. */
+function tourPanel() {
+  ensureApp(T_APP);
+  if (!panelReady(T_APP)) return false;
+  if (S.P.tab !== 'emails') spaTab('emails');
+  return true;
+}
+const STEP_OPEN = {
+  t: 'Open the application',
+  b: () => 'You start in SPA, the loan application system. Click <b>' + esc(APPS[T_APP].restaurant) + '</b> to open its application.',
+  target: () => S.site !== 'spa' ? byId('stab-spa') : S.noApp ? appBtn(T_APP) : S.app !== T_APP ? qs('#spaApps .ca-app') : null,
+  done: () => S.site === 'spa' && !S.noApp && S.app === T_APP,
+  doIt: () => { goSite('spa'); goApp(T_APP); }
+};
+const STEP_BOOKMARK = {
+  t: 'Click the bookmark',
+  b: 'The tool is the bookmark on the bookmarks bar. Click <b>★ Capital Assistant</b> to open its panel on this application.',
+  why: 'It runs in your own browser, on your own logins, and only reads fields on an allowlist (never bank, tax or ID numbers).',
+  target: () => S.open.spa && S.P ? qs('#pnl-spa .cp') : byId('caBm'),
+  done: () => panelReady(T_APP),
+  doIt: () => { if (!S.open.spa || !S.P) bookmarkClick(); }
+};
+const STEP_EMAILS = {
+  t: 'Open the Emails tab',
+  b: 'Click <b>Emails</b> in the panel.',
+  target: () => tabBtn('Emails'),
+  done: () => panelReady(T_APP) && S.P.tab === 'emails',
+  doIt: () => { tourPanel(); }
+};
+const TOURS = {
+  today: { name: 'Today\'s flow', steps: [
+    STEP_OPEN,
+    STEP_BOOKMARK,
+    { t: 'It already read the page', info: true,
+      b: 'The <b>UW notes</b> tab shows how to route this application: its term, the existing cash advance and which lien check applies. Nobody typed anything.',
+      why: 'The AOD and More tabs hold the owner lines, exception scorecards and the risk review hand-off. This tour stays on the email.',
+      target: () => qs('#pnl-spa .cp-body .card') || qs('#pnl-spa .cp-body') },
+    STEP_EMAILS,
+    { t: 'Pick the email',
+      b: 'This applicant has an open cash advance, so the right email is <b>NOIA MCA</b>: a notice that asks about that debt. Click it, or type <b>mca</b> in the search box.',
+      target: () => byText('#spaPills .tpill', t => t === 'NOIA MCA') || qs('#pnl-spa .psearch'),
+      done: () => panelReady(T_APP) && S.P.tpl && S.P.tpl.name === 'NOIA MCA',
+      doIt: () => { if (tourPanel()) pickTpl(TEMPLATES.findIndex(t => t.name === 'NOIA MCA')); } },
+    { t: 'Fill the one missing field',
+      b: 'The values in blue came from the application. <b>Source of debt</b> is yours to fill: click <b>Use example values</b> to paste in the filings the lien report found.',
+      target: () => byText('#pnl-spa .plink', t => t === 'Use example values'),
+      done: () => panelReady(T_APP) && S.P.tpl && String(S.P.vals.source_of_debt || '').trim(),
+      doIt: () => { if (tourPanel()) { if (!S.P.tpl || S.P.tpl.name !== 'NOIA MCA') pickTpl(TEMPLATES.findIndex(t => t.name === 'NOIA MCA')); fillExample(); } } },
+    { t: 'Copy the kit',
+      b: 'Read the preview, then click <b>Copy kit</b>. The kit is the email plus what the CRM needs to file it. It expires after 10 minutes.',
+      target: () => byText('#pnl-spa .pbtn', t => t.indexOf('Copy kit') === 0 || t === 'Kit copied'),
+      done: () => !!S.apps[T_APP].pend,
+      doIt: () => { if (tourPanel()) { if (!S.P.tpl || S.P.tpl.name !== 'NOIA MCA') pickTpl(TEMPLATES.findIndex(t => t.name === 'NOIA MCA')); if (!String(S.P.vals.source_of_debt || '').trim()) fillExample(); copyKit(null); } } },
+    { t: 'Go to the CRM',
+      b: 'Click the <b>Salesforce console</b> tab at the top of the pretend browser.',
+      target: () => byId('stab-sf'),
+      done: () => S.site === 'sf',
+      doIt: () => goSite('sf') },
+    { t: 'Same bookmark, new job',
+      b: 'Click <b>★ Capital Assistant</b> again. On this site it does the case work.',
+      target: () => byId('caBm'),
+      done: () => S.site === 'sf' && S.open.sf,
+      doIt: () => { goSite('sf'); bookmarkClick(); } },
+    { t: 'Paste the kit',
+      b: 'Press <b>' + MODK + '+V</b>, or click <b>Simulate ' + MODK + '+V</b> under the box.',
+      target: () => byText('#pnl-sf .plink', t => t.indexOf('Simulate') === 0) || qs('#pnl-sf .cp'),
+      done: () => ['paste', 'idle', 'stopped'].indexOf(S.sf.step) < 0,
+      doIt: () => { goSite('sf'); if (!S.open.sf) bookmarkClick(); if (S.sf.step === 'stopped') sfReset(); sfBegin(S.lastKit); } },
+    { t: 'Watch it work', wait: true,
+      b: 'It finds the account by the business ID, opens a New Case, checks every field against the kit, saves it and fills in the email. You type nothing.',
+      target: () => qs('#pnl-sf .cp'),
+      done: () => S.sf.step === 'review' },
+    { t: 'Send it yourself',
+      b: 'Read the email on the left, then click <b>Send</b>. Today a person always clicks Send: the tool never does.',
+      target: () => qs('#sfPage .sf-btn.go'),
+      done: () => ['checking', 'sentwait', 'closeopen', 'closing', 'done'].indexOf(S.sf.step) >= 0,
+      doIt: () => sfSendClick() },
+    { t: 'It closes the case', wait: true,
+      b: 'It confirms the email went out, then closes the case by itself.',
+      target: () => qs('#pnl-sf .cp'),
+      done: () => S.sf.step === 'done' },
+    { t: 'Copy the receipt',
+      b: 'Click <b>Copy receipt</b>. The receipt carries the case number back to the application.',
+      target: () => byText('#pnl-sf .pbtn', t => t.indexOf('Copy receipt') === 0 || t.indexOf('Receipt copied') === 0),
+      done: () => !!(S.sf.copiedOnce || S.sf.copied),
+      doIt: () => { goSite('sf'); if (S.sf.min) sfMin(false); copyReceipt(); } },
+    { t: 'Back to the application',
+      b: 'Click the <b>SPA · Application</b> tab. The panel there is waiting for the receipt.',
+      target: () => byId('stab-spa'),
+      done: () => S.site === 'spa',
+      doIt: () => goSite('spa') },
+    { t: 'Paste the receipt',
+      b: 'Press <b>' + MODK + '+V</b>, or click <b>Simulate ' + MODK + '+V</b> in the orange box.',
+      target: () => byText('#spaSpot .plink', t => t.indexOf('Simulate') === 0) || byId('spaSpot') || byId('caBm'),
+      done: () => !S.apps[T_APP].pend,
+      doIt: () => { if (tourPanel() && S.sf.receipt) receiptTry(JSON.stringify(S.sf.receipt)); } },
+    { t: 'Done: the email is sent', end: true,
+      b: () => 'The case number is in the application\'s Cases, and the note line <b>' + esc(S.P && S.P.done ? S.P.done.line : '') + '</b> is on your clipboard for its Notes.<br><br>That was one email with no field typed by hand: copy, paste, Send, copy, paste.',
+      target: () => qs('#pnl-spa .card.ok'),
+      buttons: [['See the next phase', () => tourStart('next'), true], ['Explore on my own', () => tourExplore()]] }
+  ] },
+  next: { name: 'Next phase · proposed', nx: true, steps: [
+    { t: 'A look at the next phase', info: true,
+      b: 'This mode is a proposal, not the shipped tool. The assistant suggests the email from what the application shows, and once you approve it, a CRM connection sends it and files the case.',
+      why: 'Everything here is simulated. No email leaves this page.',
+      target: () => byId('modeNext') },
+    STEP_OPEN,
+    STEP_BOOKMARK,
+    STEP_EMAILS,
+    { t: 'The email is already picked', info: true,
+      b: 'It read the application and suggests <b>NOIA MCA</b>. The reasons are listed under the name, and the debts are already filled in from the lien report.',
+      why: 'Try the other applications later: one gets a reply on its open case, and one is held for a risk review.',
+      target: () => qs('#pnl-spa .sugg') },
+    { t: 'Read it in full', info: true,
+      b: 'Check the recipient, the fields and the email. You can still change a field or pick another template.',
+      target: () => byId('spaPrev') },
+    { t: 'One approval',
+      b: 'Click <b>Approve and send</b>. In this proposed flow it is the only click.',
+      target: () => byText('#pnl-spa .pbtn', t => t === 'Approve and send'),
+      done: () => !!S.auto[T_APP],
+      doIt: () => { if (tourPanel()) autoApprove(); } },
+    { t: 'The connection does the rest', wait: true,
+      b: 'It creates the case, sends the email from the team\'s address, closes the case, and writes the note and the case number back to the application.',
+      target: () => qs('#pnl-spa .autocard'),
+      done: () => !!(S.auto[T_APP] && S.auto[T_APP].done) },
+    { t: 'Check the application', end: true,
+      b: 'The application now shows the case number and the note. Nothing was copied or pasted.<br><br><b>Today:</b> six steps across two sites. <b>Next phase:</b> one approval.',
+      target: () => qs('#spaPage .pg-log'),
+      buttons: [['Try another application', () => tourExplore(true), true], ['Take the tour of today\'s flow', () => tourStart('today')]] }
+  ] }
+};
+function tourInit() {
+  const c = document.createElement('div');
+  c.id = 'coach'; c.className = 'coach'; c.hidden = true;
+  c.setAttribute('role', 'dialog'); c.setAttribute('aria-label', 'Guided tour'); c.setAttribute('aria-live', 'polite');
+  document.body.appendChild(c);
+  window.addEventListener('resize', () => { if (TOUR.id) tourPlace(); });
+}
+function tourStart(id) {
+  Object.assign(TOUR, { id, i: 0, shown: -1, ticks: 0 });
+  resetDemo();
+  S.next = id === 'next';
+  renderAll();
+  document.documentElement.classList.add('touring');
+  clearInterval(TOUR.timer);
+  TOUR.timer = setInterval(tourTick, 250);
+  tourTick();
+}
+function tourEnd() {
+  clearInterval(TOUR.timer);
+  TOUR.id = null;
+  tourRing(null);
+  const c = byId('coach'); if (c) c.hidden = true;
+  document.documentElement.classList.remove('touring');
+  if (S) { renderChrome(); renderSpaPage(); }
+}
+function tourExplore(next) {
+  tourEnd();
+  if (next !== undefined && S.next !== !!next) setMode(!!next);
+  tourScroll(qs('.mockup-card'));
+}
+function tourStep() { return TOURS[TOUR.id].steps[TOUR.i]; }
+function tourTick() {
+  if (!TOUR.id) return;
+  const steps = TOURS[TOUR.id].steps;
+  while (TOUR.i < steps.length - 1 && steps[TOUR.i].done && steps[TOUR.i].done()) TOUR.i++;
+  const st = steps[TOUR.i];
+  if (TOUR.shown !== TOUR.i) { TOUR.shown = TOUR.i; TOUR.ticks = 0; tourRender(); }
+  const el = st.target ? st.target() : null;
+  tourRing(el);
+  byId('coach').classList.toggle('lost', !el);
+  tourPlace(el);
+  /* bring the target and the coach on screen when a step starts, and once more after the page has settled */
+  if (el && (TOUR.ticks === 0 || TOUR.ticks === 3)) tourReveal(el);
+  TOUR.ticks++;
+}
+function tourRender() {
+  const T = TOURS[TOUR.id], st = tourStep(), c = byId('coach'), n = T.steps.length;
+  const body = typeof st.b === 'function' ? st.b() : st.b;
+  let btns = '';
+  if (st.end) btns = st.buttons.map((b, k) => '<button' + (b[2] ? ' class="go"' : '') + ' onclick="tourAct(' + k + ')">' + esc(b[0]) + '</button>').join('');
+  else if (st.info) btns = '<button class="go" onclick="tourNext()">Next</button>';
+  else if (st.doIt) btns = '<button onclick="tourDo()">Do it for me</button>';
+  c.className = 'coach' + (T.nx ? ' nx' : '') + (st.target && !st.target() ? ' lost' : '');
+  c.innerHTML = '<div class="c-step">' + esc(T.name) + ' · step ' + (TOUR.i + 1) + ' of ' + n + '</div><div class="c-t">' + esc(st.t) + '</div><div class="c-b">' + body + '</div>' +
+    (st.why ? '<div class="c-why">' + esc(st.why) + '</div>' : '') +
+    (st.wait ? '<div class="c-wait"><span class="spin"></span>Working… the next step appears by itself</div>' : '') +
+    (st.doIt ? '<div class="c-lost">Can\'t see it? Click Do it for me and the demo gets you back on track.</div>' : '') +
+    '<div class="c-btns">' + btns + '<button class="c-x" onclick="tourEnd()">' + (st.end ? 'Close' : 'Exit tour') + '</button></div>' +
+    '<div class="c-bar"><i style="width:' + Math.round(100 * (TOUR.i + 1) / n) + '%"></i></div>';
+  c.hidden = false;
+}
+function tourNext() { const n = TOURS[TOUR.id].steps.length; if (TOUR.i < n - 1) { TOUR.i++; tourTick(); } }
+function tourDo() { const st = tourStep(); if (st && st.doIt) { st.doIt(); tourTick(); } }
+function tourAct(k) { const st = tourStep(); if (st && st.buttons && st.buttons[k]) st.buttons[k][1](); }
+function tourRing(el) {
+  if (TOUR.ring && TOUR.ring !== el) TOUR.ring.classList.remove('coach-ring');
+  TOUR.ring = el || null;
+  if (el) el.classList.add('coach-ring');
+}
+const smoothOk = () => !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+/* Scroll so the highlighted element and the coach are both on screen. In the portfolio's frame this scrolls the
+   portfolio page itself and keeps clear of its 64px tab bar. */
+function tourReveal(el) {
+  const c = byId('coach'), er = el.getBoundingClientRect(), cr = c && !c.hidden ? c.getBoundingClientRect() : er;
+  let top = Math.min(er.top, cr.top), bottom = Math.max(er.bottom, cr.bottom), win = window, pad = 8;
+  try { if (window.frameElement) { const f = window.frameElement.getBoundingClientRect(); top += f.top; bottom += f.top; win = window.parent; pad = 72; } } catch (e) { /* the frame's page is not reachable: scroll this one */ }
+  const vh = win.innerHeight;
+  let delta = 0;
+  if (bottom - top > vh - pad - 8 || top < pad) delta = top - pad;
+  else if (bottom > vh - 8) delta = bottom - (vh - 8);
+  if (Math.abs(delta) > 2) win.scrollBy({ top: delta, behavior: smoothOk() ? 'smooth' : 'auto' });
+}
+function tourScroll(el) {
+  if (!el) return;
+  el.scrollIntoView({ block: 'center', behavior: smoothOk() ? 'smooth' : 'auto' });
+}
+/* The coach sits under the highlighted element (or over it when there is no room), always inside the demo */
+function tourPlace(el) {
+  const c = byId('coach');
+  if (!c || c.hidden) return;
+  const wrap = qs('.mockup-card').getBoundingClientRect(), sx = window.scrollX, sy = window.scrollY;
+  const W = document.documentElement.clientWidth, cw = c.offsetWidth, ch = c.offsetHeight;
+  const minTop = wrap.top + sy + 6, maxBottom = wrap.bottom + sy - 6;
+  let top, left, cls, ax = 24;
+  if (el && el.isConnected && el.getClientRects().length) {
+    const r = el.getBoundingClientRect(), mid = r.left + sx + r.width / 2;
+    const below = r.bottom + sy + 12, above = r.top + sy - ch - 12;
+    if (below + ch <= maxBottom) { top = below; cls = 'below'; }
+    else if (above >= minTop) { top = above; cls = 'above'; }
+    else { top = Math.max(minTop, maxBottom - ch); cls = 'free'; }
+    left = Math.min(Math.max(8, mid - cw / 2), W - cw - 8);
+    ax = Math.min(Math.max(14, mid - left - 6), cw - 26);
+  } else {
+    top = minTop + 44; left = Math.max(8, wrap.right + sx - cw - 12); cls = 'free';
+  }
+  c.style.top = Math.round(top) + 'px';
+  c.style.left = Math.round(left) + 'px';
+  c.style.setProperty('--ax', Math.round(ax) + 'px');
+  c.classList.remove('below', 'above', 'free');
+  c.classList.add(cls);
 }
 
 document.addEventListener('keydown', e => {
   if (!S) return;
-  if (e.key === 'Enter' && (e.metaKey || e.ctrlKey) && S.site === 'spa' && S.open.spa && S.P && S.P.tab === 'emails' && S.P.tpl) { e.preventDefault(); if (e.shiftKey) testRun(null); else copyKit(null); }
+  if (e.key === 'Escape' && TOUR.id) { tourEnd(); return; }
+  if (e.key === 'Enter' && (e.metaKey || e.ctrlKey) && !S.next && S.site === 'spa' && S.open.spa && S.P && S.P.tab === 'emails' && S.P.tpl) { e.preventDefault(); if (e.shiftKey) testRun(null); else copyKit(null); }
 });
 document.addEventListener('paste', e => {
   if (!S || e.defaultPrevented) return;
@@ -1787,6 +2245,7 @@ document.addEventListener('paste', e => {
 document.addEventListener('DOMContentLoaded', () => {
   S = fresh();
   renderAll();
+  tourInit();
 });
 
 (function () {
