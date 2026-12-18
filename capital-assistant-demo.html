@@ -480,7 +480,7 @@ html.kg-motion:not(.kg-settled) .mockup-card:not(.kg-in) { opacity: 0; }
   <div class="mock-note">
     <div class="ca-intro">
       <div class="ca-intro-h">Capital Assistant <span>Interactive demo · invented data · nothing to install</span></div>
-      <p>Capital Assistant is one browser bookmark. On a loan application it reads the page, prepares the customer email, and then does the CRM case work around that email. Below is a pretend browser: the tabs along its top are the sites the tool works on, and <b>★ Capital Assistant</b> on its bookmarks bar is the tool. New here? Start with the guided tour.</p>
+      <p>Capital Assistant is one browser bookmark. On a loan application it reads the page, prepares the customer email, and then does the CRM case work around that email. Below is a pretend browser: the tabs along its top are the sites the tool works on, and <b>★ Capital Assistant</b> on its bookmarks bar is the tool. Its send flow is in production today, in a beta with three underwriters. New here? Start with the guided tour.</p>
       <div class="ca-start">
         <button class="start-btn primary" onclick="tourStart('today')"><b>▶ Guided tour</b><span>Send your first email, step by step. About 3 minutes.</span></button>
         <button class="start-btn next" onclick="tourStart('next')"><b>Next phase · proposed</b><span>The email picked from the application, sent with one approval.</span></button>
@@ -489,7 +489,7 @@ html.kg-motion:not(.kg-settled) .mockup-card:not(.kg-in) { opacity: 0; }
     </div>
     <div class="ca-modebar">
       <div class="ca-mode" role="group" aria-label="Which flow the demo shows">
-        <button id="modeToday" class="on" aria-pressed="true" onclick="tourEnd(); setMode(false)">Today · shipped</button>
+        <button id="modeToday" class="on" aria-pressed="true" onclick="tourEnd(); setMode(false)">Today · in production (beta)</button>
         <button id="modeNext" aria-pressed="false" onclick="tourEnd(); setMode(true)">Next phase · proposed</button>
       </div>
       <button class="reset-btn" onclick="tourEnd(); resetDemo()">
@@ -1258,7 +1258,7 @@ function emailsHtml(a, pend) {
   const P = S.P;
   let h = '';
   if (S.next) {
-    h += '<div class="nx-flag"><b>Next phase · proposed, not built.</b> Today you copy a kit, paste it in the CRM and click Send yourself.</div>';
+    h += '<div class="nx-flag"><b>Next phase · proposed.</b> Today\'s flow is in production in a beta with three underwriters, who paste the kit and click Send themselves. This mode shows the proposed next step, simulated.</div>';
     if (S.auto[a.i]) return h + autoHtml(S.auto[a.i]);
     if (!P.tpl && !P.own && !P.sugg) applySugg(a);
     if (P.sugg && !P.own) { h += suggHtml(P.sugg); if (!P.tpl) return h; }
@@ -1879,8 +1879,8 @@ function resetDemo() {
   renderAll();
 }
 
-/* ════════ Next phase (proposed, not built): the email suggested from the application's state, sent with one approval ════════ */
-/* Illustrative rules for this demo only. The shipped tool has the rep pick the template, paste a kit and click Send. */
+/* ════════ Next phase (proposed; today's flow is in production in a beta): the email suggested from the application's state, sent with one approval ════════ */
+/* Illustrative rules for this demo only. The tool in production today has the rep pick the template, paste a kit and click Send. */
 function suggestFor(a) {
   const open = a.cases.concat(S.added[a.i], S.autoCases[a.i]).filter(c => S.cases[c] && !S.cases[c].closed);
   const hold = (title, why, action, go) => ({ hold: true, title, why, action, go });
@@ -2087,7 +2087,7 @@ const TOURS = {
   ] },
   next: { name: 'Next phase · proposed', nx: true, steps: [
     { t: 'A look at the next phase', info: true,
-      b: 'This mode is a proposal, not the shipped tool. The assistant suggests the email from what the application shows, and once you approve it, a CRM connection sends it and files the case.',
+      b: 'Today\'s flow is in production in a beta that three underwriters use. This mode is the proposed next step on top of it: the assistant suggests the email from what the application shows, and once you approve it, a CRM connection sends it and files the case.',
       why: 'Everything here is simulated. No email leaves this page.',
       target: () => byId('modeNext') },
     STEP_OPEN,
