@@ -692,8 +692,9 @@ html.kg-settled .stat.kg-in::before { animation: none; }
 <body>
 <script>
 // Opening motion, part 1 of 2: runs before any content paints. Adds html.kg-motion unless printing,
-// then shows the boot overlay in each new tab (then every 15 minutes) when the page is also top level, has no #address and is not
-// printing. Timers drive it (never rAF alone) and a hard removal at 2.5s keeps background tabs from sticking.
+// then shows the boot overlay in each new tab (then every 15 minutes) when the page is also top level, not printing, and opened
+// at its plain address or a tab's (#toast). A link to one project or demo goes straight there.
+// Timers drive it (never rAF alone) and a hard removal at 2.5s keeps background tabs from sticking.
 // window.kgBoot resolves when the overlay starts to fade; part 2 (end of body) starts the entrance from there.
 (function () {
   const root = document.documentElement;
@@ -708,7 +709,7 @@ html.kg-settled .stat.kg-in::before { animation: none; }
   window.kgT0 = performance.now();
   setTimeout(() => root.classList.add('kg-settled'), 3000);
   try { top = window.self === window.top; } catch (e) {}
-  if (!top || location.hash) return;
+  if (!top || (location.hash && !/^#(overview|toast|ghost|about|contact)$/i.test(location.hash))) return;
   // Plays in every new tab, then at most once every 15 minutes in that tab, so a quick refresh skips it
   try {
     const KEY = 'kg.portfolio.bootedAt', now = Date.now(), last = Number(sessionStorage.getItem(KEY)) || 0;
@@ -2390,7 +2391,9 @@ function showTab(tab, scrollTop = true) {
 // so Back, Forward, refresh, and shared links land in the right place
 const isTab = key => Object.prototype.hasOwnProperty.call(TAB_NAMES, key);
 function hashKey() {
-  try { return decodeURIComponent(location.hash.slice(1)); } catch (e) { return ''; }
+  let key = '';
+  try { key = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
+  return isTab(key.toLowerCase()) ? key.toLowerCase() : key; // #Ghost opens the same tab as #ghost
 }
 // The goal only stands in for scrollY while that one smooth scroll is still running
 const goalY = () => scrollGoal != null && performance.now() - scrollGoalAt < 1500 ? scrollGoal : null;
