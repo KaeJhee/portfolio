@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Job Market Maker demo</title>
 <script>try { if (window.self !== window.top) document.documentElement.classList.add('framed'); } catch (e) { document.documentElement.classList.add('framed'); }</script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
@@ -221,25 +221,46 @@ html.framed .mockup-wrap { margin-bottom: 0; }
 }
 
 /* ===================== the simulated app (real app tokens, prefixed) ===================== */
+/* The real app's Ghost split, dark only (since 2026-12-28): a HUD teal frame (window, sidebar, page header, frame
+   corners, toast) around black and white content; status colors only for status. Animations keep their timing. */
+.mockup-card {
+  --hud-bg: 208 45% 4%; --hud-panel: 204 35% 7%; --hud-border: 182 30% 14%; --hud-border-strong: 180 32% 20%;
+  --hud-fg: 195 25% 92%; --hud-muted: 204 11% 65%; --hud-dim: 204 9% 42%;
+  --hud-up: 172 80% 54%; --hud-down: 350 100% 62%; --hud-amber: 38 100% 64%; --hud-glow: 1;
+  --pt-bg: #000; --pt-panel: #0a0a0a; --pt-panel-alt: #141414; --pt-panel-hover: #111; --pt-border: #262626; --pt-border-hot: #3d3d3d;
+  --pt-text: #e6e6e6; --pt-strong: #fff; --pt-dim: #8c8c8c; --pt-muted: #5e5e5e;
+  --pt-ok: #6bb38a; --pt-warn: #c9a35b; --pt-bad: #d47070;
+  --spring: linear(0, 0.044, 0.147, 0.273, 0.404, 0.525, 0.632, 0.722, 0.795, 0.853, 0.897, 0.931, 0.955, 0.972, 0.984, 0.992, 0.997, 1.001, 1.002, 1.003, 1.003, 1.003, 1.003, 1.002, 1.002);
+  --spring-dur: 345ms;
+  --spring-soft: linear(0, 0.045, 0.15, 0.28, 0.413, 0.536, 0.644, 0.734, 0.807, 0.864, 0.908, 0.94, 0.963, 0.979, 0.99, 0.997, 1.001, 1.003, 1.004, 1.004, 1.004, 1.004, 1.003, 1.003, 1.002);
+  --spring-soft-dur: 460ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
 .jmm {
-  --j-bg: #f6f6f8; --j-surface: #ffffff; --j-surface-2: #fafafb; --j-surface-3: #f1f1f4;
-  --j-border: #e5e5ea; --j-border-strong: #d2d2d9;
-  --j-text: #17171c; --j-text-2: #484852; --j-text-3: #6b6b76;
-  --j-accent: #5b5bd6; --j-accent-fg: #4848c0; --j-accent-soft: #eeeefc; --j-accent-soft-2: #dcdcf8; --j-accent-ring: rgba(91, 91, 214, 0.38); --j-track: #e8e8ee;
-  --j-ok: #157a3c; --j-ok-solid: #1f9d55; --j-ok-soft: #e7f6ed;
-  --j-warn: #9a5b06; --j-warn-solid: #d97706; --j-warn-soft: #fdf3e1;
-  --j-bad: #b42323; --j-bad-solid: #dc2f2f; --j-bad-soft: #fdecec;
-  --j-role-summary: #8b5cf6; --j-role-editable: #16a34a; --j-role-locked: #9b9ba6;
-  --j-role-summary-soft: rgba(139, 92, 246, 0.14); --j-role-editable-soft: rgba(22, 163, 74, 0.12);
-  --j-on-accent: #ffffff; --j-accent-hover: #4c4cc4; --j-running-border: #b4b4ea; --j-paper: #ffffff;
-  --j-toast-bg: #26262e; --j-toast-fg: #ffffff;
-  --j-shadow-sm: 0 1px 2px rgba(17, 17, 26, 0.04), 0 1px 1px rgba(17, 17, 26, 0.02);
-  --j-shadow: 0 1px 2px rgba(17, 17, 26, 0.05), 0 6px 16px rgba(17, 17, 26, 0.06);
-  --j-r: 10px; --j-sidebar: 224px; --j-t: 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
-  --j-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --j-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --j-bg: hsl(var(--hud-bg)); --j-surface: var(--pt-panel); --j-surface-2: var(--pt-panel-hover); --j-surface-3: var(--pt-panel-alt);
+  --j-border: var(--pt-border); --j-border-strong: var(--pt-border-hot);
+  --j-text: var(--pt-text); --j-text-2: color-mix(in srgb, var(--pt-text) 62%, var(--pt-dim)); --j-text-3: var(--pt-dim);
+  --j-accent: var(--pt-text); --j-accent-fg: var(--pt-strong); --j-accent-soft: rgba(255, 255, 255, 0.07); --j-accent-soft-2: rgba(255, 255, 255, 0.16); --j-accent-ring: rgba(255, 255, 255, 0.32); --j-track: var(--pt-border);
+  --j-ok: var(--pt-ok); --j-ok-solid: var(--pt-ok); --j-ok-soft: rgba(107, 179, 138, 0.12);
+  --j-warn: var(--pt-warn); --j-warn-solid: var(--pt-warn); --j-warn-soft: rgba(201, 163, 91, 0.12);
+  --j-bad: var(--pt-bad); --j-bad-solid: var(--pt-bad); --j-bad-soft: rgba(212, 112, 112, 0.12);
+  --j-role-summary: #a78bfa; --j-role-editable: var(--pt-ok); --j-role-locked: var(--pt-muted);
+  --j-role-summary-soft: rgba(167, 139, 250, 0.16); --j-role-editable-soft: rgba(107, 179, 138, 0.16);
+  --j-on-accent: var(--pt-bg); --j-accent-hover: var(--pt-text); --j-running-border: color-mix(in srgb, var(--pt-text) 45%, var(--pt-border)); --j-paper: #ffffff;
+  --j-toast-bg: hsl(var(--hud-panel)); --j-toast-fg: hsl(var(--hud-fg));
+  --j-shadow-sm: 0 0 0 0 transparent;
+  --j-shadow: 0 0 0 0 transparent;
+  --j-r: 2px; --j-sidebar: 224px; --j-t: 160ms cubic-bezier(0.2, 0.8, 0.2, 1); --j-pad: 24px;
+  --j-font: 'Inter', 'Inter Variable', 'Helvetica Neue', system-ui, -apple-system, sans-serif;
+  --j-mono: 'JetBrains Mono', 'JetBrains Mono Variable', 'SF Mono', ui-monospace, Menlo, monospace;
+  color-scheme: dark;
   position: relative; display: grid; grid-template-columns: var(--j-sidebar) minmax(0, 1fr);
-  min-height: 620px; background: var(--j-bg); color: var(--j-text); font-family: var(--j-font); font-size: 14px; line-height: 1.5;
+  min-height: 620px; color: var(--j-text); font-family: var(--j-font); font-size: 14px; line-height: 1.5;
+  background:
+    radial-gradient(900px 500px at 10% -10%, hsl(var(--hud-up) / calc(0.09 * var(--hud-glow))), transparent 60%),
+    radial-gradient(700px 400px at 100% 0%, hsl(var(--hud-amber) / calc(0.04 * var(--hud-glow))), transparent 60%),
+    var(--j-bg);
+  font-feature-settings: "zero" 1; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
 }
 .jmm button { font-family: var(--j-font); }
 .jmm .j-side { display: flex; flex-direction: column; gap: 20px; padding: 20px 14px; border-right: 1px solid var(--j-border); background: var(--j-surface-2); }
@@ -330,6 +351,9 @@ html.framed .mockup-wrap { margin-bottom: 0; }
 .jmm .j-add-ways .j-chip { cursor: help; }
 .jmm .j-sample-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 6px; }
 .jmm .j-add-msg { font-size: 12.5px; color: var(--j-warn); margin-bottom: 6px; }
+.jmm .j-add-heads { margin-bottom: 8px; align-items: center; flex-wrap: wrap; }
+.jmm .j-add-heads[hidden] { display: none; }
+.jmm .j-add-heads .j-link { padding: 0 4px; }
 .jmm .j-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 18px 0 14px; flex-wrap: wrap; }
 
 /* job cards */
@@ -559,16 +583,204 @@ html.framed .mockup-wrap { margin-bottom: 0; }
 .jmm .j-toast { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); max-width: calc(100% - 32px); padding: 9px 14px; border-radius: 10px; background: var(--j-toast-bg); color: var(--j-toast-fg); font-size: 12.5px; box-shadow: var(--j-shadow); z-index: 5; opacity: 0; pointer-events: none; transition: opacity 160ms ease; }
 .jmm .j-toast.show { opacity: 1; }
 
+/* ===================== Ghost look (the real app's styles.css since 2026-12-28) =====================
+   Only static styles here. Every animation above keeps its keyframes and timing; the tokens recolor it. */
+.mockup-card { border-color: hsl(var(--hud-border-strong)); background: hsl(var(--hud-bg)); border-radius: 4px; }
+.mockup-card .win-bar { background: hsl(var(--hud-panel)); border-bottom-color: hsl(var(--hud-border)); }
+.mockup-card .win-dots span { background: hsl(var(--hud-border-strong)); }
+.mockup-card .win-title { color: hsl(var(--hud-muted)); font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 0.06em; }
+.jmm ::selection { background: var(--pt-border-hot); color: var(--pt-strong); }
+.jmm :focus-visible { outline: 1px solid var(--pt-strong); outline-offset: 2px; }
+.jmm .j-side :focus-visible { outline-color: hsl(var(--hud-up)); }
+
+/* frame: the sidebar re-declares the accent set in HUD teal, so the live dot, ping and badge glow teal there */
+.jmm .j-side, .jmm .j-toast {
+  --j-accent: hsl(var(--hud-up)); --j-accent-fg: hsl(var(--hud-up)); --j-on-accent: hsl(var(--hud-bg));
+  --j-accent-soft: hsl(var(--hud-up) / 0.1); --j-accent-soft-2: hsl(var(--hud-up) / 0.2); --j-accent-ring: hsl(var(--hud-up) / 0.45);
+  --j-ok: hsl(var(--hud-up)); --j-ok-solid: hsl(var(--hud-up)); --j-warn: hsl(var(--hud-amber)); --j-warn-solid: hsl(var(--hud-amber));
+  --j-bad: hsl(var(--hud-down)); --j-bad-solid: hsl(var(--hud-down));
+  --j-text: hsl(var(--hud-fg)); --j-text-2: hsl(var(--hud-muted)); --j-text-3: hsl(var(--hud-dim));
+  --j-border: hsl(var(--hud-border)); --j-border-strong: hsl(var(--hud-border-strong));
+  --j-surface: hsl(var(--hud-panel)); --j-surface-2: hsl(var(--hud-panel)); --j-surface-3: hsl(var(--hud-border) / 0.6);
+}
+.jmm .j-side { gap: 24px; padding: 22px 14px; background: hsl(var(--hud-bg) / 0.72); border-right-color: hsl(var(--hud-border)); font-family: var(--j-mono); }
+.jmm .j-brand { gap: 10px; padding: 0 8px; color: hsl(var(--hud-fg)); font-family: var(--j-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+.jmm .j-brand span { text-shadow: 0 0 calc(12px * var(--hud-glow)) hsl(var(--hud-up) / 0.55); }
+.jmm .j-brand svg { filter: drop-shadow(0 0 calc(6px * var(--hud-glow)) hsl(var(--hud-up) / 0.45)); }
+.jmm .j-brand rect { fill: hsl(var(--hud-panel)); stroke: hsl(var(--hud-up) / 0.6); stroke-width: 1.5; }
+.jmm .j-brand path { fill: none; stroke: hsl(var(--hud-up)); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.jmm .j-nav { position: relative; }
+.jmm .j-nav-btn { gap: 10px; height: 36px; padding: 0 8px 0 14px; border-radius: var(--j-r); color: hsl(var(--hud-muted)); font-family: var(--j-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; }
+.jmm .j-nav-btn:hover:not(:disabled) { background: hsl(var(--hud-up) / 0.05); color: hsl(var(--hud-fg)); }
+.jmm .j-nav-btn[aria-current="page"] { background: none; box-shadow: none; outline: 0; color: hsl(var(--hud-fg)); text-shadow: 0 0 calc(10px * var(--hud-glow)) hsl(var(--hud-up) / 0.45); }
+.jmm .j-nav-btn[aria-current="page"] svg { color: hsl(var(--hud-up)); filter: drop-shadow(0 0 calc(4px * var(--hud-glow)) hsl(var(--hud-up) / 0.6)); }
+.jmm .j-nav-btn:focus-visible { outline: 1px solid hsl(var(--hud-up)); outline-offset: -1px; }
+/* the teal marker that springs between nav items (Ghost's nav underline) */
+.jmm .j-nav-bar { position: absolute; left: 0; top: 0; z-index: 1; width: 2px; height: 36px; background: hsl(var(--hud-up)); box-shadow: 0 0 calc(10px * var(--hud-glow)) hsl(var(--hud-up) / 0.7); pointer-events: none; opacity: 0; transition: transform var(--spring-dur) var(--spring); }
+.jmm .j-nav-bar.is-on { opacity: 1; }
+.jmm .j-nav-bar.no-anim { transition: none; }
+.jmm .j-nav-badge { font-family: var(--j-mono); font-size: 11px; font-weight: 700; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.jmm .j-worker { border-color: hsl(var(--hud-border-strong)); border-radius: var(--j-r); background: hsl(var(--hud-panel) / 0.8); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; }
+.jmm .j-worker .j-live-dot { box-shadow: 0 0 calc(8px * var(--hud-glow)) currentColor; color: var(--j-ok-solid); }
+
+/* frame: the page is black inside a HUD edge, with teal corner brackets that grow on hover */
+.jmm .j-main { position: relative; margin: 16px 16px 16px 0; padding: 22px var(--j-pad) 28px; background: var(--pt-bg); border: 1px solid hsl(var(--hud-border-strong)); color: var(--pt-text); }
+.jmm .j-main::before, .jmm .j-main::after { content: ""; position: absolute; width: 18px; height: 18px; pointer-events: none; z-index: 3; transform: scale(0.5); opacity: 0.75; transition: transform 0.35s ease, opacity 0.35s ease; }
+.jmm .j-main::before { top: -1px; left: -1px; border-top: 1px solid hsl(var(--hud-up)); border-left: 1px solid hsl(var(--hud-up)); transform-origin: 0 0; }
+.jmm .j-main::after { bottom: -1px; right: -1px; border-bottom: 1px solid hsl(var(--hud-up)); border-right: 1px solid hsl(var(--hud-up)); transform-origin: 100% 100%; }
+.jmm .j-main:hover::before, .jmm .j-main:hover::after { transform: scale(1); opacity: 1; }
+/* frame: page headers in HUD text, with a full-width HUD rule under them */
+.jmm .j-page-head h2 { font-family: var(--j-mono); font-size: 20px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: hsl(var(--hud-fg)); text-shadow: 0 0 calc(12px * var(--hud-glow)) hsl(var(--hud-up) / 0.5); }
+.jmm .j-page-sub { margin: 6px calc(-1 * var(--j-pad)) 20px; padding: 0 var(--j-pad) 16px; border-bottom: 1px solid hsl(var(--hud-border)); color: hsl(var(--hud-muted)); }
+.jmm .j-back { padding: 2px 0; color: hsl(var(--hud-muted)); font-family: var(--j-mono); font-size: 10.5px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
+.jmm .j-back:hover { background: none; color: hsl(var(--hud-up)); }
+.jmm .j-det-head { margin: 0 calc(-1 * var(--j-pad)) 16px; padding: 0 var(--j-pad) 16px; border-bottom: 1px solid hsl(var(--hud-border)); }
+.jmm .j-det-title { font-family: var(--j-mono); font-size: 19px; font-weight: 600; letter-spacing: 0.02em; color: hsl(var(--hud-fg)); text-shadow: 0 0 calc(12px * var(--hud-glow)) hsl(var(--hud-up) / 0.5); }
+.jmm .j-det-sub { color: hsl(var(--hud-muted)); }
+.jmm .j-det-company { color: hsl(var(--hud-fg)); }
+.jmm .j-toast { border-radius: var(--j-r); border: 1px solid hsl(var(--hud-border-strong)); }
+.jmm .j-toast::before, .jmm .j-toast::after { content: ""; position: absolute; width: 9px; height: 9px; pointer-events: none; }
+.jmm .j-toast::before { top: -1px; left: -1px; border-top: 1px solid hsl(var(--hud-up) / 0.8); border-left: 1px solid hsl(var(--hud-up) / 0.8); }
+.jmm .j-toast::after { bottom: -1px; right: -1px; border-bottom: 1px solid hsl(var(--hud-up) / 0.8); border-right: 1px solid hsl(var(--hud-up) / 0.8); }
+
+/* inside: black and white, square corners, mono uppercase labels */
+.jmm .j-card { border-radius: 3px; }
+.jmm .j-card-title, .jmm .j-empty h3 { font-family: var(--j-mono); font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--pt-strong); }
+.jmm .j-card-title .j-small, .jmm .j-card-title .j-chip { letter-spacing: 0.08em; }
+.jmm .j-eyebrow { font-family: var(--j-mono); font-size: 10.5px; font-weight: 500; letter-spacing: 0.14em; }
+.jmm .j-block-title { font-family: var(--j-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--j-text-3); }
+.jmm .j-btn { height: 34px; padding: 0 14px; border-color: var(--j-border-strong); border-radius: var(--j-r); background: var(--j-surface-3); font-family: var(--j-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; }
+.jmm .j-btn:hover:not(:disabled) { background: var(--j-surface-3); border-color: var(--pt-strong); color: var(--pt-strong); }
+.jmm .j-btn-primary { background: var(--pt-strong); border-color: var(--pt-strong); color: var(--pt-bg); font-weight: 700; }
+.jmm .j-btn-primary:hover:not(:disabled) { background: var(--pt-text); border-color: var(--pt-text); color: var(--pt-bg); }
+.jmm .j-btn-sm { height: 30px; padding: 0 10px; font-size: 10.5px; }
+.jmm .j-btn-xs { height: 26px; padding: 0 8px; font-size: 10.5px; letter-spacing: 0.1em; }
+.jmm .j-btn-danger:hover:not(:disabled) { background: var(--j-bad-soft); border-color: var(--j-bad-solid); color: var(--j-bad); }
+.jmm .j-link { border-radius: var(--j-r); color: var(--j-text-2); font-family: var(--j-mono); font-size: 10.5px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; }
+.jmm .j-link:hover { color: var(--pt-strong); background: var(--j-accent-soft); }
+.jmm .j-input, .jmm .j-select, .jmm .j-textarea { border-color: var(--pt-border); border-radius: var(--j-r); background: var(--pt-bg); }
+.jmm .j-input:hover, .jmm .j-select:hover { border-color: var(--pt-border-hot); }
+.jmm .j-input:focus, .jmm .j-select:focus, .jmm .j-textarea:focus { border-color: var(--pt-strong); box-shadow: none; }
+.jmm .j-select { font-family: var(--j-mono); font-size: 12px; letter-spacing: 0.04em; }
+.jmm .j-textarea[readonly] { background: var(--pt-panel-hover); }
+.jmm .j-add:focus-within { border-color: var(--pt-strong); box-shadow: none; }
+.jmm .j-add-hint { font-family: var(--j-mono); font-size: 11px; letter-spacing: 0.04em; }
+.jmm .j-badge { border-radius: var(--j-r); font-family: var(--j-mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; }
+.jmm .j-chip { border-radius: var(--j-r); font-family: var(--j-mono); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; }
+.jmm .j-rec-chip { letter-spacing: 0.1em; }
+.jmm .j-kwc { border-radius: var(--j-r); font-family: var(--j-mono); font-size: 11px; letter-spacing: 0.04em; }
+.jmm .j-note { border-radius: var(--j-r); }
+.jmm .j-note[data-tone="info"], .jmm .j-note[data-tone="ok"], .jmm .j-note[data-tone="warn"] { color: var(--j-text); }
+.jmm .j-seg { border-radius: var(--j-r); background: var(--pt-bg); }
+.jmm .j-seg-btn { border-radius: var(--j-r); color: var(--j-text-3); font-family: var(--j-mono); font-size: 10.5px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; }
+.jmm .j-seg-btn[aria-pressed="true"] { background: var(--j-surface-3); color: var(--pt-strong); }
+.jmm .j-tab { border-radius: var(--j-r) var(--j-r) 0 0; font-family: var(--j-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
+.jmm .j-tab[aria-selected="true"] { color: var(--pt-strong); }
+.jmm .j-tab[aria-selected="true"]::after { border-radius: 0; background: var(--pt-strong); }
+.jmm .j-jc { padding: 16px 20px; border-radius: 3px; }
+.jmm .j-jc:hover { background: var(--pt-panel-hover); }
+.jmm .j-jc-title { color: var(--pt-strong); }
+.jmm .j-jc-title:hover { color: var(--pt-strong); text-decoration: underline; text-decoration-color: var(--pt-border-hot); text-underline-offset: 3px; }
+.jmm .j-jc-sub, .jmm .j-elapsed { font-family: var(--j-mono); font-size: 11.5px; }
+.jmm .j-fit-mini-label { font-family: var(--j-mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; }
+.jmm .j-ring-num { font-family: var(--j-mono); font-weight: 600; color: var(--pt-strong); }
+.jmm .j-best { border: 1px solid var(--j-border-strong); border-radius: var(--j-r); }
+.jmm .j-best-label { font-family: var(--j-mono); font-size: 10.5px; font-weight: 600; letter-spacing: 0.12em; }
+.jmm .j-fsec-head { border-radius: var(--j-r); }
+.jmm .j-fsec-label { font-family: var(--j-mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--pt-strong); }
+.jmm .j-fsec-count { font-family: var(--j-mono); font-size: 11px; font-variant-numeric: tabular-nums; }
+.jmm .j-fsec-avg { font-family: var(--j-mono); font-size: 11px; letter-spacing: 0.04em; }
+.jmm .j-fsec-toggle { font-family: var(--j-mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; }
+.jmm .j-seg-bar, .jmm .j-strip.lg .j-seg-bar { border-radius: 1px; }
+.jmm .j-seg-label { font-family: var(--j-mono); font-size: 10.5px; letter-spacing: 0.04em; }
+.jmm .j-strip.lg .j-seg-label { font-size: 11.5px; }
+.jmm .j-verdict { color: var(--pt-strong); }
+.jmm .j-slot, .jmm .j-qa, .jmm .j-finder, .jmm .j-more { border-radius: 3px; }
+.jmm .j-pagebox { border-radius: var(--j-r); }
+.jmm .j-slot-sec { font-family: var(--j-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.1em; }
+.jmm .j-preset { border-radius: var(--j-r); font-family: var(--j-mono); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; }
+.jmm .j-preset[aria-pressed="true"] { border-color: var(--pt-strong); background: var(--j-surface-3); color: var(--pt-strong); }
+.jmm details.j-truth > div, .jmm details.j-why > div, .jmm .j-lines { border-radius: var(--j-r); }
+.jmm details.j-why summary { font-family: var(--j-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; }
+.jmm .j-st-dur, .jmm .j-fwhen { font-family: var(--j-mono); font-size: 11px; }
+.jmm .j-files button, .jmm .j-frow { border-radius: var(--j-r); }
+.jmm .j-finder-bar { font-family: var(--j-mono); font-size: 11.5px; font-weight: 500; }
+.jmm mark.j-needs { border-radius: var(--j-r); }
+.jmm .j-legend i { border-radius: 1px; }
+.jmm .j-empty { border: 1px dashed var(--j-border-strong); background: transparent; }
+.jmm .j-research a { text-decoration: underline; text-decoration-color: var(--pt-border-hot); text-underline-offset: 3px; }
+
+/* Jobs page (2026-12-28): views, status and fit filters with counts, search, sliding underline */
+.jmm .j-toolbar { flex-direction: column; align-items: stretch; gap: 8px; }
+.jmm .j-toolrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.jmm .j-filters { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.jmm .j-seg-slide { position: relative; }
+.jmm .j-seg-ind { position: absolute; left: 0; top: 0; width: 100px; height: 1px; background: var(--pt-strong); transform-origin: 0 50%; opacity: 0; pointer-events: none; transition: transform var(--spring-dur) var(--spring), opacity 150ms var(--ease-out); }
+.jmm .j-seg-ind.is-on { opacity: 1; }
+.jmm .j-seg-ind.no-anim { transition: none; }
+.jmm .j-seg-count { font-size: 10.5px; letter-spacing: 0; color: var(--j-text-3); font-variant-numeric: tabular-nums; }
+.jmm .j-fit-dot { width: 6px; height: 6px; flex: none; border-radius: 50%; background: var(--pt-dim); }
+.jmm .j-fit-dot[data-tone="ok"] { background: var(--pt-ok); }
+.jmm .j-fit-dot[data-tone="warn"] { background: var(--pt-warn); }
+.jmm .j-fit-dot[data-tone="bad"] { background: var(--pt-bad); }
+.jmm .j-search { position: relative; display: flex; align-items: center; flex: 0 1 260px; min-width: 180px; }
+.jmm .j-search svg { position: absolute; left: 10px; width: 14px; height: 14px; color: var(--j-text-3); pointer-events: none; }
+.jmm .j-search .j-input { padding-left: 30px; }
+.jmm .j-search .j-input::-webkit-search-cancel-button { filter: invert(1) grayscale(1); }
+.jmm .j-input::placeholder, .jmm .j-textarea::placeholder, .jmm .j-add-input::placeholder { color: var(--j-text-3); opacity: 0.85; }
+.jmm button.j-fit-chip { cursor: pointer; transition: border-color 150ms var(--ease-out); }
+.jmm .j-fit-chip:hover { border-color: var(--pt-border-hot); }
+.jmm .j-fit-chip[aria-pressed="true"] { border-color: var(--pt-strong); color: var(--pt-strong); }
+.jmm .j-empty .j-row { justify-content: center; margin-top: 12px; }
+.jmm .j-empty p + p { margin-top: 6px; }
+/* By company: one group per company with 2+ jobs; the body springs open (grid rows 0fr to 1fr) */
+.jmm .j-co-groups { display: flex; flex-direction: column; gap: 8px; }
+.jmm .j-co { border: 1px solid var(--pt-border); border-radius: 3px; background: var(--pt-panel); scroll-margin-top: 16px; }
+.jmm .j-co[data-open="true"] { border-color: var(--pt-border-hot); }
+.jmm .j-co-title { font: inherit; margin: 0; }
+.jmm .j-co-head { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; width: 100%; min-height: 44px; padding: 8px 14px; border: 0; border-radius: 3px; background: none; color: var(--pt-text); text-align: left; cursor: pointer; font-family: var(--j-mono); font-size: 11px; letter-spacing: 0.08em; }
+.jmm .j-co-head:hover { background: var(--pt-panel-hover); }
+.jmm .j-co-head:focus-visible { outline-offset: -1px; }
+.jmm .j-co-chev { width: 14px; height: 14px; flex: none; color: var(--pt-dim); transform: rotate(-90deg); transition: transform var(--spring-dur) var(--spring); }
+.jmm .j-co[data-open="true"] .j-co-chev { transform: rotate(0deg); }
+.jmm .j-co-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--pt-strong); }
+.jmm .j-co-n, .jmm .j-co-best { flex: none; color: var(--pt-dim); text-transform: uppercase; }
+.jmm .j-co-count { color: var(--pt-text); }
+.jmm .j-co-dots { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 3px; }
+.jmm .j-co-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--pt-muted); }
+.jmm .j-co-dot[data-tone="ok"] { background: var(--pt-ok); }
+.jmm .j-co-dot[data-tone="warn"] { background: var(--pt-warn); }
+.jmm .j-co-dot[data-tone="bad"] { background: var(--pt-bad); }
+.jmm .j-co-meta { display: inline-flex; align-items: center; gap: 10px; flex: none; margin-left: auto; color: var(--pt-dim); text-transform: uppercase; }
+.jmm .j-co-applied { color: var(--pt-ok); }
+.jmm .j-co-status { color: var(--pt-text); }
+.jmm .j-co-status[data-status="applied"], .jmm .j-co-status[data-status="interviewing"], .jmm .j-co-status[data-status="offer"] { color: var(--pt-ok); }
+.jmm .j-co-status[data-status="rejected"], .jmm .j-co-status[data-status="archived"] { color: var(--pt-dim); }
+.jmm .j-co-wrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--spring-soft-dur) var(--spring-soft); }
+.jmm .j-co[data-open="true"] > .j-co-wrap { grid-template-rows: 1fr; }
+.jmm .j-co-inner { min-height: 0; overflow: hidden; }
+.jmm .j-co-list { padding: 4px 8px 8px; }
+/* the job page line "2 other Orchard Line Lending applications" and the Application card */
+.jmm .j-other { margin: 0 0 12px; }
+.jmm .j-other .j-link { margin-left: -4px; color: var(--pt-text); }
+.jmm .j-other .j-link:hover { color: var(--pt-strong); }
+.jmm .j-field-lbl { display: block; margin: 10px 0 4px; font-family: var(--j-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--j-text-2); }
+.jmm .j-card-title + .j-field-lbl { margin-top: 0; }
+.jmm .j-app-date { height: 30px; font-family: var(--j-mono); font-size: 12px; }
+
+
 /* the app's main column is narrow inside the 920 px page, so size the inner layouts by that column */
 .jmm .j-main { container-type: inline-size; container-name: jmain; }
 @container jmain (max-width: 720px) {
   .jmm .j-ov-grid, .jmm .j-rs { grid-template-columns: minmax(0, 1fr); }
   .jmm .j-pagebox { max-width: 560px; }
 }
-@container jmain (max-width: 500px) {
+@container jmain (max-width: 620px) {
   .jmm .j-jc { grid-template-columns: minmax(0, 1fr); padding: 12px 14px; }
   .jmm .j-jc-side { flex-direction: row; align-items: center; justify-content: flex-start; flex-wrap: wrap; min-width: 0; }
   .jmm .j-jc-side .j-select { width: auto; }
+}
+@container jmain (max-width: 500px) {
   .jmm .j-fsec-desc { display: none; }
 }
 @container jmain (max-width: 480px) {
@@ -593,7 +805,19 @@ html.framed .mockup-wrap { margin-bottom: 0; }
   .jmm .j-fit-head { gap: 14px; }
 }
 
+/* Ghost look on narrow screens (after the layout block above, so these win) */
+@media (max-width: 820px) {
+  .jmm { --j-pad: 12px; }
+  .jmm .j-main { margin: 8px; padding: 14px var(--j-pad) 20px; }
+  .jmm .j-nav-btn { height: 30px; padding: 0 8px; font-size: 10.5px; letter-spacing: 0.12em; }
+  .jmm .j-nav-bar { display: none; }
+  .jmm .j-nav-btn[aria-current="page"] { box-shadow: inset 0 -1px 0 hsl(var(--hud-up)); }
+  .jmm .j-search { flex: 1 1 100%; }
+  .jmm .j-co-dots { display: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .mockup-card { --hud-glow: 0.35; }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .jmm .j-seg-item[data-state="running"] .j-seg-bar::after { display: none; }
 }
@@ -844,7 +1068,7 @@ html.kg-settled .stat.kg-in::before { animation: none; }
   <div class="sec outer-only" id="tryit">Interactive demo: try it</div>
   <div class="mockup-wrap" id="demoWrap">
     <div class="mock-note">
-      <span class="try">Invented data. Try this: click <b>Use sample link</b>, then <b>Add jobs</b>. Watch the worker, open the job's tabs, then add <b>6 sample links</b> to see them sort by fit. <b>Next scene</b> steps through everything.</span>
+      <span class="try">Invented data. Try this: click <b>Use sample link</b>, then <b>Add jobs</b>. Watch the worker, open the job's tabs, then add <b>6 sample links</b> to see them sort by fit. Click <b>Applied</b> or <b>By company</b> to find earlier applications; search covers notes. <b>Next scene</b> steps through everything.</span>
       <span class="ctl-group">
         <label class="sr-only" for="speedSel">Replay speed</label>
         <select class="ctl-sel" id="speedSel" onchange="setSpeed(this.value)">
@@ -871,8 +1095,9 @@ html.kg-settled .stat.kg-in::before { animation: none; }
       <div class="win-bar"><span class="win-dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="win-title">Job Market Maker, 127.0.0.1:4317</span></div>
       <div class="jmm" id="jmm">
         <aside class="j-side" aria-label="App navigation">
-          <div class="j-brand"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" style="fill:var(--j-accent)"/><path d="M9 14.5l3.2 3.2L19 10.5" style="fill:none;stroke:var(--j-on-accent);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round"/></svg><span>Job Market Maker</span></div>
+          <div class="j-brand"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="0.75" y="0.75" width="26.5" height="26.5" rx="3"/><path d="M9 14.5l3.2 3.2L19 10.5"/></svg><span>Job Market Maker</span></div>
           <nav class="j-nav">
+            <span class="j-nav-bar" id="navBar" aria-hidden="true"></span>
             <button class="j-nav-btn" id="navJobs" aria-current="page" onclick="goJobs()"><svg class="j-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><span>Jobs</span><span class="j-nav-badge" id="navBadge" hidden>0</span></button>
             <button class="j-nav-btn" id="navResume" onclick="goBase()"><svg class="j-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span>Resume</span></button>
             <span class="j-nav-tip" title="Not part of the demo. The real pages hold the user's private background and settings."><button class="j-nav-btn" disabled><svg class="j-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Profile</span></button></span>
@@ -896,6 +1121,7 @@ html.kg-settled .stat.kg-in::before { animation: none; }
                 <button class="j-btn j-btn-primary" id="addBtn" onclick="submitAdd()">Add jobs</button>
               </div>
             </div>
+            <div class="j-note j-add-heads" id="addHeads" role="status" aria-live="polite" hidden></div>
             <div class="j-add-msg" id="addMsg" hidden></div>
             <div class="j-sample-row">
               <button class="j-btn j-btn-sm" id="sampleBtn" onclick="useSample()">Use sample link</button>
@@ -908,9 +1134,29 @@ html.kg-settled .stat.kg-in::before { animation: none; }
             </div>
             <div class="j-kw-tip" id="waysTip" aria-live="polite" style="margin-top:0"></div>
             <div class="j-toolbar">
-              <div class="j-seg" role="group" aria-label="Order jobs">
-                <button class="j-seg-btn" id="viewFit" aria-pressed="true" onclick="setJobsView('fit')">By fit</button>
-                <button class="j-seg-btn" id="viewNew" aria-pressed="false" onclick="setJobsView('newest')">Newest</button>
+              <div class="j-toolrow">
+                <div class="j-seg j-seg-slide" role="group" aria-label="Order jobs">
+                  <button class="j-seg-btn" id="viewFit" aria-pressed="true" onclick="setJobsView('fit')">By fit</button>
+                  <button class="j-seg-btn" id="viewCo" aria-pressed="false" onclick="setJobsView('company')">By company</button>
+                  <button class="j-seg-btn" id="viewNew" aria-pressed="false" onclick="setJobsView('newest')">Newest</button>
+                  <span class="j-seg-ind" aria-hidden="true"></span>
+                </div>
+                <label class="j-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span class="sr-only">Search jobs and notes</span><input class="j-input" id="jSearch" type="search" placeholder="Search jobs and notes" autocomplete="off" oninput="setSearch(this.value)"></label>
+              </div>
+              <div class="j-filters">
+                <div class="j-seg j-seg-slide" id="statusSeg" role="group" aria-label="Filter jobs by status">
+                  <button class="j-seg-btn" data-filter="active" aria-pressed="true" onclick="setFilter('active')">Active <span class="j-seg-count" id="cnt-active"></span></button>
+                  <button class="j-seg-btn" data-filter="applied" aria-pressed="false" onclick="setFilter('applied')" title="Applied, Interviewing and Offer">Applied <span class="j-seg-count" id="cnt-applied"></span></button>
+                  <button class="j-seg-btn" data-filter="archived" aria-pressed="false" onclick="setFilter('archived')" title="Rejected and Archived">Archived <span class="j-seg-count" id="cnt-archived"></span></button>
+                  <button class="j-seg-btn" data-filter="all" aria-pressed="false" onclick="setFilter('all')">All <span class="j-seg-count" id="cnt-all"></span></button>
+                  <span class="j-seg-ind" aria-hidden="true"></span>
+                </div>
+                <div class="j-seg j-seg-slide" id="fitSeg" role="group" aria-label="Filter jobs by fit">
+                  <button class="j-seg-btn" data-fit="apply" aria-pressed="false" onclick="setFit('apply')" title="Only Apply. Click again to clear."><span class="j-fit-dot" data-tone="ok" aria-hidden="true"></span>Apply <span class="j-seg-count" id="cnt-apply"></span></button>
+                  <button class="j-seg-btn" data-fit="caveat" aria-pressed="false" onclick="setFit('caveat')" title="Only Apply with caveat. Click again to clear."><span class="j-fit-dot" data-tone="warn" aria-hidden="true"></span>Caveat <span class="j-seg-count" id="cnt-caveat"></span></button>
+                  <button class="j-seg-btn" data-fit="skip" aria-pressed="false" onclick="setFit('skip')" title="Only Skip. Click again to clear."><span class="j-fit-dot" data-tone="bad" aria-hidden="true"></span>Skip <span class="j-seg-count" id="cnt-skip"></span></button>
+                  <span class="j-seg-ind" aria-hidden="true"></span>
+                </div>
               </div>
             </div>
             <div id="jobsDyn"></div>
@@ -978,40 +1224,47 @@ html.kg-settled .stat.kg-in::before { animation: none; }
       </ul>
       <p>The resume is the user's real Word PDF with only the summary, bullets and skill labels rewritten, fitted to the same lines. Resume and cover-letter claims are audited against a single background file. Everything runs through the local Claude Code CLI in headless mode on the user's existing subscription, with no API keys and no other models.</p>
 
-      <h4>Files changed (as of 2026-12-08)</h4>
+      <h4>Files changed (as of 2026-12-28)</h4>
       <ul class="pr-checklist">
         <li><span><code>app/server.py</code>: local HTTP server and API</span></li>
         <li><span><code>app/jmm/</code>: __init__, pdf_engine, cover_letter, fetcher, claude_runner, prompts, pipeline, worker, store, inbox, config, autofill</span></li>
-        <li><span><code>app/web/</code>: app.js, index.html, styles.css, capture.html, workday-fill.js</span></li>
+        <li><span><code>app/web/</code>: app.js, index.html, styles.css, capture.html, workday-fill.js, and <code>fonts/</code> (Inter and JetBrains Mono under the SIL Open Font License, served by the app itself)</span></li>
         <li><span><code>app/tests/</code>: 11 test files plus the mock Claude CLI</span></li>
         <li><span>Launcher: <code>Start Job Market Maker.command</code>, <code>install.sh</code>, <code>requirements.txt</code></span></li>
-        <li><span><code>scripts/</code>: jmm, jmm.py, add-job.sh, install-autostart.sh, uninstall-autostart.sh</span></li>
+        <li><span><code>scripts/</code>: jmm, jmm.py (every <code>jmm</code> command; <code>bin/jmm.cmd</code> runs the same file on Windows), add-job.sh, install-autostart.sh, uninstall-autostart.sh</span></li>
         <li><span>Windows: <code>bin/jmm.cmd</code>, <code>install.cmd</code>, <code>Start Job Market Maker.cmd</code> (not yet run on a PC)</span></li>
         <li><span>Docs: README.md, SPEC.md</span></li>
       </ul>
 
       <h4>How to run</h4>
-      <p>Double-click <code>Start Job Market Maker.command</code>. It installs the one dependency (PyMuPDF 1.28.2) on first run, starts the server on 127.0.0.1:4317 and opens the browser. Optional launchd autostart scripts are included. With more than one profile, <code>jmm</code> and a profile name or number starts or opens that profile, each on its own port.</p>
+      <p>Double-click <code>Start Job Market Maker.command</code>. It installs the one dependency (PyMuPDF 1.28.2) on first run, starts the server on 127.0.0.1:4317 and opens the browser. Optional launchd autostart scripts are included. With more than one profile, <code>jmm</code> and a profile name or number starts or opens that profile, each on its own port. <code>jmm send</code> adds job links to a running profile from the command line, and <code>jmm autostart on</code> starts a profile at sign-in.</p>
     </div>
     <div class="pr-stats">
-      <div class="pr-stat"><strong class="add">26,700</strong>lines of source</div>
-      <div class="pr-stat"><strong class="chg">43</strong>files</div>
-      <div class="pr-stat"><strong>410</strong>tests passed (418 run, 8 live tests skipped)</div>
-      <div class="pr-stat"><strong>50</strong>review findings confirmed (some overlap)</div>
+      <div class="pr-stat"><strong class="add">27,406</strong>lines of source</div>
+      <div class="pr-stat"><strong class="chg">40</strong>files</div>
+      <div class="pr-stat"><strong>429</strong>tests passed (437 run, 8 live tests skipped)</div>
+      <div class="pr-stat"><strong>50 + 35</strong>review findings confirmed: 50 at the first review (some overlap), 35 more on 2026-12-28</div>
     </div>
-    <div class="pr-note">Line count is <code>wc -l</code> over the 43 source files on 2026-12-08 (26,682 lines), excluding test fixtures and the virtualenv. It is the size of the files, not a diff. At the first build on 2026-12-01 it was 20,561 lines in 32 files, with 267 tests passing and 8 live tests skipped (275 run).</div>
+    <div class="pr-note">Line count is <code>wc -l</code> over the 40 source files on 2026-12-28 (the .py, .js, .html, .css, .sh, .cmd and .command files plus <code>scripts/jmm</code>), excluding test fixtures, the virtualenv, data and docs. It is the size of the files, not a diff. On 2026-12-08 it was 26,682 lines in 43 files, with 410 of 418 tests passing; the file count fell on 2026-12-20, when the separate command scripts were merged into <code>scripts/jmm.py</code>. At the first build on 2026-12-01 it was 20,561 lines in 32 files, with 267 tests passing and 8 live tests skipped (275 run).</div>
   </div>
 
   <div class="sec">Since the first build</div>
   <div class="pr-card">
     <div class="pr-body">
-      <p>Added 2026-12-05 to 2026-12-08. The Product Demo tab still shows the app as of 2026-12-02, so none of these appear in it.</p>
+      <p>Added 2026-12-05 to 2026-12-28. The Product Demo tab now shows the 2026-12-28 look and the Jobs page features (status and fit filters, By company, the add-box heads-up, applied dates and the follow-up tag). The other items below are described here but not simulated.</p>
       <ul>
         <li><b>Answers:</b> each answer can be redone on its own with a note for that question only, an answer that needs a fact gets a box where the user types it, and regenerating keeps every question and warns before replacing edits.</li>
         <li><b>Workday autofill:</b> an Autofill tab per job and a Workday Fill bookmarklet fill the My Experience page with the same tailored bullets as the resume. It never clicks Save, Next or Submit, and it is tested on mock pages only.</li>
         <li><b>Fetching when a board pushes back:</b> spaced retries that honor Retry-After, Claude reading the board's public data feed, scheduled retries of the link (2, 10 and 30 minutes by default, set in Settings), and a bookmarklet capture that fills in the waiting job.</li>
         <li><b>Profiles:</b> one install can hold several profiles, each with its own data folder, port, settings and bookmarklets. A <code>jmm</code> command starts, lists, stops and adds them, and one server runs per data folder.</li>
         <li><b>Windows:</b> a Windows version (the <code>jmm</code> command, an installer and a start file) is built and its tests pass on the Mac, but it has not run on a PC yet.</li>
+        <li><b>Command line and sign-in start (2026-12-20):</b> <code>jmm send</code> adds job links to a running profile, and <code>jmm autostart on</code> or <code>off</code> starts a profile at sign-in: a LaunchAgent on the Mac (the command refuses while that profile's jobs are working, because it restarts the server) and a file in the Startup folder on Windows.</li>
+        <li><b>One Claude limit per computer (2026-12-20):</b> each profile's limit on Claude processes now counts the calls of every profile on the computer, through lock files, so profiles running side by side share one pool of Claude calls.</li>
+        <li><b>Clean stops and restarts (2026-12-20):</b> stopping a server also ends the Claude calls it started, and its unfinished jobs run again at the next start. A resume folder copied to another place finds its fonts again by name.</li>
+        <li><b>Ghost Suite look (2026-12-28):</b> dark only, with a HUD teal frame (sidebar, page header, frame corners) around black and white content, Inter and JetBrains Mono served by the app itself, square corners, and Ghost-style motion: a spring nav marker, a sliding filter underline, counts that count up, cards that move into place, company groups that spring open, and a page title that decodes in. All of it turns off under Reduce motion. The analysis animations (the 6-step progress strip, its sweep, the pulses, the queued shimmer and the spinners) keep their timing and were only recolored, and a script check confirmed they are otherwise identical to the previous build.</li>
+        <li><b>Finding earlier applications (2026-12-28):</b> a By company view collapses every company with two or more jobs into one group with the job count, a tone dot per job, the best fit, how many were applied to, and the latest status and date. Names are cleaned for grouping, so "Orchard Line Lending USA" and "Orchard Line Lending" are one company. The status filters (Active, Applied, Archived, All) and fit filters (Apply, Caveat, Skip) are clickable and combine, each count follows the other filter and the search, and the summary chips set the fit filter. A job page links to "N other applications" at the same company, the add box says when a pasted link is already in the list or the company already has jobs there (it never blocks), and keyboard shortcuts switch views and filters.</li>
+        <li><b>Applied dates and follow-ups (2026-12-28):</b> applied jobs show their date ("Applied Dec 5"), moving a job to Applied, Interviewing or Offer fills in today's date when it has none, a job still marked Applied 14 days later gets a "Follow up · applied N days ago" tag, and search covers notes, with "follow up" listing the jobs that are due one.</li>
+        <li><b>How the 2026-12-28 work was built:</b> in a preview copy of the web folder that read the live data without changing it, with the live app untouched, then reviewed and made live. Three review agents, each checked by an independent verifier, confirmed 25 findings on the look build; a review of the extras confirmed 3 and a review of the applied dates confirmed 7. All 35 were fixed.</li>
       </ul>
     </div>
   </div>
@@ -1214,7 +1467,9 @@ html.kg-settled .stat.kg-in::before { animation: none; }
     <table class="vtable">
       <thead><tr><th>Check</th><th>Result</th><th>Measured how</th></tr></thead>
       <tbody>
-        <tr><td>Unit tests</td><td>410 pass, 8 live job-board tests skipped by default (418 run on 2026-12-08; 267 of 275 at the first build), including node-based UI checks</td><td><code>unittest discover</code>, 2026-12-08</td></tr>
+        <tr><td>Unit tests</td><td>429 pass, 8 live job-board tests skipped by default (437 run on 2026-12-28; 410 of 418 on 2026-12-08; 267 of 275 at the first build), including node-based UI checks</td><td><code>unittest discover</code>, 2026-12-28</td></tr>
+        <tr><td>UI review (2026-12-28)</td><td>Look build: 3 review agents, each checked by an independent verifier, 25 confirmed findings. Extras: 3. Applied dates: 7. All fixed</td><td>Review workflow on the preview copy</td></tr>
+        <tr><td>Analysis animations</td><td>Same timing as before the new look; only the colors changed</td><td>Script check against the previous build, 2026-12-28</td></tr>
         <tr><td>Resume round trip</td><td>0 pixels changed outside edited lines; 100% line-break match (calibration 1.0)</td><td><code>fidelity_check</code> on the sample resume</td></tr>
         <tr><td>Stream-order splice</td><td>Works on 14 of 14 Word-made PDFs, 0 fallbacks</td><td>Run over 14 Word-made resume PDFs</td></tr>
         <tr><td>End-to-end test runs</td><td>2 public postings, full materials generated for both, ready in about 10 to 11.5 minutes; both recommended SKIP (current default: SKIP jobs get the analysis only); the truth check corrected 3 unsupported phrases in the first</td><td>Real Claude, public postings (companies not named)</td></tr>
@@ -1267,11 +1522,11 @@ html.kg-settled .stat.kg-in::before { animation: none; }
     <div class="challenge-card problem">
       <h3 class="red">&#9888; Current state</h3>
       <ul>
-        <li>A local Mac app, running on one machine today, with support for a separate profile per person. A Windows version is built but has not run on a PC yet. The <code>.command</code> launcher is the supported start, because macOS privacy settings can block other apps from reading <code>~/Documents</code>.</li>
+        <li>A local Mac app, running on one machine today, with support for a separate profile per person. A Windows version is built and its tests pass on the Mac, but it has not run on a PC yet. The <code>.command</code> launcher is the supported start, because macOS privacy settings can block other apps from reading <code>~/Documents</code>.</li>
         <li>LinkedIn and Indeed often block direct fetching, so the bookmarklet or a pasted job description is the path there.</li>
         <li>Workday and SmartRecruiters application questions are not public, so those jobs get answers only to questions found in the posting text, questions added by hand, or the 3 common defaults when there are none.</li>
         <li>ATS character limits are not read yet. The length cap works when a limit is supplied, but the Greenhouse, Lever and Ashby parsers don't pass one.</li>
-        <li>No outcome data yet. The app tracks application status (new, applied, and so on), but not enough time has passed to compare results.</li>
+        <li>No outcome data yet. The app tracks each job's application status and applied date, and tags a job still marked Applied 14 days later for a follow-up, but not enough time has passed to compare results.</li>
         <li>Resume fidelity is verified on Word-made PDFs only. PDFs from Google Docs, LaTeX or design tools are untested.</li>
         <li>By default a SKIP job gets the analysis only. When several links arrive together, a job's materials wait while other new links are still waiting in the queue, then run best fit first.</li>
       </ul>
@@ -1281,7 +1536,7 @@ html.kg-settled .stat.kg-in::before { animation: none; }
       <ul>
         <li>Character limits read from the ATS question data, so every answer fits the form the first time.</li>
         <li>Questions captured from the application page itself through the bookmarklet, for boards that don't publish them.</li>
-        <li>An outcome view: response rate by recommendation (APPLY, APPLY WITH CAVEAT, SKIP) once there are enough applications to say anything.</li>
+        <li>An outcome view: response rate by recommendation (APPLY, APPLY WITH CAVEAT, SKIP) once there are enough applications to say anything, built on the statuses and applied dates the app already records.</li>
         <li>Truth-check hardening found in the final code read, including a re-audit of text that changes after the truth check's re-fit.</li>
       </ul>
     </div>
@@ -1496,6 +1751,7 @@ const ICON_FILE = '<svg class="j-ico" viewBox="0 0 24 24" fill="none" stroke="cu
 const ICON_SPARK = '<svg class="j-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>';
 const ICON_CHECK = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
 const ICON_ARROW = '<svg class="j-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
+const ICON_CO_CHEV = '<svg class="j-co-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>';
 const ICON_FOLDER = '<svg class="j-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>';
 
 /* ---------------------------------------------------------------- sample data (invented, section 4 of the build guide) */
@@ -1688,6 +1944,30 @@ const AONLY_MSG = 'Analysis only: recommended SKIP, so no materials were written
 const DEFER_STEP_MSG = 'Queued: best fit first, after the new links are analyzed';
 const FAIL_MSG = "Couldn't read the job posting (HTTP 403). Paste the job description to continue; nothing is generated from a guessed posting.";
 
+/* Earlier jobs (invented), so the Jobs page has history for the 2026-12-28 features: status and fit filters,
+   By company groups, applied dates and the follow-up tag. The demo's "today" is 2026-12-01, the date in FOLDER, so
+   the dates never drift. None of them is Active, so scenes 1 to 9 read as before. */
+const DEMO_TODAY = '2026-12-01';
+const FOLLOW_UP_DAYS = 14;
+const HISTORY = [
+  { id: 'h1', company: 'Orchard Line Lending', title: 'Credit Operations Analyst', location: 'Remote (US)', created: -3,
+    url: 'https://careers.orchardline.example/jobs/credit-operations-analyst?gh_jid=4398812', score: 72, rec: 'APPLY WITH CAVEAT',
+    verdict: 'Credit operations and automation match; the role is more hands-on reporting than the sources show recently.',
+    added: '2026-11-10', app: 'applied', applied: '2026-11-12', notes: 'Sample note: search covers notes too.' },
+  { id: 'h2', company: 'Orchard Line Lending USA', title: 'Funding Operations Lead', location: 'Denver, CO', created: -4,
+    url: 'https://careers.orchardline.example/jobs/funding-operations-lead?gh_jid=4302245', score: 64, rec: 'APPLY WITH CAVEAT',
+    verdict: 'Funding operations match; the posting asks for years of leading a funding team, which the sources do not show.',
+    added: '2026-10-16', app: 'archived', applied: '', notes: 'Sample note: archived without applying.' },
+  { id: 'h3', company: 'Brackenfold Capital, LLC', title: 'Credit Risk Analyst', location: 'Remote (US)', created: -2,
+    url: 'https://careers.brackenfold.example/jobs/credit-risk-analyst?gh_jid=5490031', score: 81, rec: 'APPLY',
+    verdict: 'Credit risk analytics, Snowflake SQL and dashboards match the must-haves directly.',
+    added: '2026-11-18', app: 'applied', applied: '2026-11-20', notes: 'Sample note: salary range is in the posting.' },
+  { id: 'h4', company: 'Quillmoor Lending', title: 'Loan Operations Analyst', location: 'Remote (US)', created: -1,
+    url: 'https://careers.quillmoor.example/jobs/loan-operations-analyst?gh_jid=7710458', score: 83, rec: 'APPLY',
+    verdict: 'Loan operations and the automation around them match; two tools in the posting are not in the sources.',
+    added: '2026-11-22', app: 'applied', applied: '2026-11-24', notes: 'Sample note: posting closes Dec 15.' },
+];
+
 const SCENES = [
   { title: 'Paste a link', cap: "One paste starts the worker. There's no form to fill in." },
   { title: 'The worker runs', cap: 'The resume, letter and answers run as three parallel parts. Up to 4 Claude processes run at once, across 2 jobs.' },
@@ -1698,6 +1978,7 @@ const SCENES = [
   { title: 'Answers that ask for input', cap: 'It answers what the user’s sources support, and asks the user for the rest.' },
   { title: 'The Skills list', cap: "For Skills fields where you type each skill and pick a match: 15 to 25 skills from the user's own sources, the job's keywords first." },
   { title: 'Files in the folder', cap: 'Every file lands in one folder named for the job, as each part finishes.' },
+  { title: 'Past applications by company', cap: 'Earlier applications collapse under their company. Open a group, combine the status and fit filters, or search: it covers notes too. Applied jobs show their date, and one still marked Applied 14 days later gets a follow-up tag. The earlier jobs are invented.' },
 ];
 
 /* ---------------------------------------------------------------- state */
@@ -1713,6 +1994,7 @@ function fresh() {
     q: { edits: {}, editing: null, draft: '', added: false, adding: false, addText: '', note: '' },
     skills: SKILLS0.map(([skill, evidence]) => ({ skill, evidence })), skEditing: false, skDraft: '',
     finderSel: null, sigs: {},
+    filter: 'active', fit: null, search: '', coOpen: {}, appliedAt: {}, notes: {},
   };
 }
 
@@ -1747,14 +2029,16 @@ function mainRow() {
     id: 'orchard', main: true, tl: 'main', url: SAMPLE_URL, created: S.main.created, t,
     meta: t >= MAIN_STEPS.fetch.e ? MAIN_META : null, status, steps, message, since: status === 'running' ? sinceOf(steps) : null,
     fit: analyzed ? { score: FIT.score, rec: FIT.rec, verdict: FIT.verdict } : null, fit_override: S.override,
-    app_status: S.appStatus.orchard || 'new', analysis_only: false, materials_queued: false,
+    app_status: S.appStatus.orchard || 'new', applied_at: S.appliedAt.orchard || null, notes: S.notes.orchard || '', day: DEMO_TODAY,
+    analysis_only: false, materials_queued: false,
     done: { analyze: analyzed, research: t >= MAIN_STEPS.research.e, resume: t >= MAIN_STEPS.resume.e, cover: t >= MAIN_STEPS.cover.e, answers: t >= MAIN_STEPS.answers.e, all: t >= TOTAL.main },
   };
 }
 
 function batchRow(j, i, t) {
   const r = { id: j.id, tl: 'batch', url: j.url, created: S.batch.created + i / 100, t, meta: null, steps: {}, status: 'queued', message: QUEUED_MSG,
-    fit: null, fit_override: null, app_status: S.appStatus[j.id] || 'new', analysis_only: false, materials_queued: false, since: null };
+    fit: null, fit_override: null, app_status: S.appStatus[j.id] || 'new', applied_at: S.appliedAt[j.id] || null, notes: '', day: DEMO_TODAY,
+    analysis_only: false, materials_queued: false, since: null };
   const st = r.steps;
   if (j.kind === 'fail') {
     st.fetch = stepAt(span(j.fetch, [[j.fetch[0], 'Reading the job posting…'], [j.fallbackAt, "Direct fetch didn't work, asking Claude to read the page…"]], FAIL_MSG, { end: 'error' }), t);
@@ -1798,7 +2082,17 @@ function allRows() {
   const m = mainRow();
   if (m) rows.push(m);
   if (S.batch.added) BATCH.forEach((j, i) => rows.push(batchRow(j, i, S.batch.t)));
+  HISTORY.forEach(h => rows.push(historyRow(h)));
   return rows;
+}
+function historyRow(h) {
+  const steps = {};
+  for (const k of ALL_STEPS) steps[k] = { state: 'done', msg: null, dur: 0 };
+  return { id: h.id, tl: 'main', url: h.url, created: h.created, t: 0, day: h.added, meta: { company: h.company, title: h.title, location: h.location },
+    status: 'ready', steps, message: 'Saved to Applications/' + h.company + ' - ' + h.title + ' (' + h.added + ')', since: null,
+    fit: { score: h.score, rec: h.rec, verdict: h.verdict }, fit_override: null,
+    app_status: S.appStatus[h.id] || h.app, applied_at: h.id in S.appliedAt ? S.appliedAt[h.id] : h.applied, notes: h.notes,
+    analysis_only: false, materials_queued: false, invented: true };
 }
 const isBusy = r => r.status === 'queued' || r.status === 'running';
 const filesAt = t => FILES.filter(f => S.main.added && t >= f.at);
@@ -1859,6 +2153,89 @@ function bestNext(rows) {
 const sectionCollapsed = key => typeof S.collapsed[key] === 'boolean' ? S.collapsed[key] : !!(FIT_SECTIONS.find(s => s.key === key) || {}).collapsed;
 const stripVerdict = v => String(v || '').replace(/^\s*(apply with caveat|apply|skip)\s*:\s*/i, '');
 
+/* ---------------------------------------------------------------- filters, By company, applied dates (ported from the real app.js, 2026-12-28) */
+const FILTERS = [
+  { key: 'active', label: 'Active', test: s => !s || s === 'new' },
+  { key: 'applied', label: 'Applied', test: s => s === 'applied' || s === 'interviewing' || s === 'offer' },
+  { key: 'archived', label: 'Archived', test: s => s === 'rejected' || s === 'archived' },
+  { key: 'all', label: 'All', test: () => true },
+];
+const FIT_FILTERS = ['apply', 'caveat', 'skip'];
+const APP_LABELS = Object.fromEntries(APP_STATUSES);
+const filterTest = key => (FILTERS.find(f => f.key === key) || FILTERS[0]).test;
+const fitTest = (r, fit) => { const s = FIT_FILTERS.includes(fit) ? FIT_SECTIONS.find(x => x.key === fit) : null; return !s || effectiveRec(r) === s.rec; };
+const dayNum = v => { const m = String(v || '').match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) / 86400000 : null; };
+const daysSince = v => { const d = dayNum(v); return d === null ? null : dayNum(DEMO_TODAY) - d; };
+/* Days since applying when a job is still just "Applied" FOLLOW_UP_DAYS or more days later, else null. */
+function followUpDays(r) {
+  if (!r || r.app_status !== 'applied') return null;
+  const d = daysSince(r.applied_at);
+  return d !== null && d >= FOLLOW_UP_DAYS ? d : null;
+}
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+/* "Applied Nov 24" for a job in the Applied filter that has a date. */
+function appliedLabel(r) {
+  const m = r && filterTest('applied')(r.app_status) ? String(r.applied_at || '').match(/^(\d{4})-(\d{2})-(\d{2})/) : null;
+  return m ? 'Applied ' + MONTHS[+m[2] - 1] + ' ' + (+m[3]) + (m[1] !== DEMO_TODAY.slice(0, 4) ? ', ' + m[1] : '') : '';
+}
+function relDay(v) {
+  const d = daysSince(v);
+  if (d === null) return '';
+  if (d <= 0) return 'today';
+  if (d === 1) return 'yesterday';
+  return d < 14 ? d + ' days ago' : Math.floor(d / 7) + ' weeks ago';
+}
+/* Names are cleaned for grouping: a trailing corporate suffix or exact-case country word goes, never the whole name. */
+const CO_SUFFIX = /,?\s+(?:Inc\.?|INC\.?|LLC|Ltd\.?|LTD\.?|Corp\.?|CORP\.?|Corporation|Co\.|PLC|GmbH|S\.A\.|AG)$/;
+const CO_COUNTRY = /\s+(?:USA|US|U\.S\.|UK|EMEA)$/;
+function cleanCompany(name) {
+  let s = String(name || '').trim(), prev;
+  do { prev = s; const x = s.replace(CO_SUFFIX, '').replace(CO_COUNTRY, '').trim(); if (x) s = x; } while (s !== prev);
+  return s;
+}
+function companyInfo(r) {
+  const name = r && r.meta && r.meta.company ? cleanCompany(r.meta.company) : '';
+  return { key: name.toLowerCase().replace(/[^a-z0-9]/g, ''), name };
+}
+const appliedCount = list => list.filter(r => filterTest('applied')(r.app_status)).length;
+const FOLLOW_UP_QUERY = /^follow[\s-]?ups?$/;
+function matchesSearch(r, q) {
+  const query = String(q || '').trim().toLowerCase();
+  if (!query) return true;
+  if (FOLLOW_UP_QUERY.test(query)) return followUpDays(r) !== null;
+  const m = r.meta || {};
+  const hay = [m.company, companyInfo(r).name, m.title, m.location, r.url, r.message, STATUS_LABELS[r.status], APP_LABELS[r.app_status], r.notes]
+    .filter(Boolean).join(' ').toLowerCase();
+  return query.split(/\s+/).every(w => hay.includes(w));
+}
+/* Companies with 2+ jobs become one group; the rest stay plain cards. Newest first, by each group's newest job. */
+function companyGroups(rows) {
+  const out = [], by = new Map();
+  for (const r of rows.slice().sort((a, b) => b.created - a.created)) {
+    const co = companyInfo(r);
+    if (!co.key) { out.push({ single: r }); continue; }
+    if (!by.has(co.key)) { const g = { key: co.key, rows: [] }; by.set(co.key, g); out.push(g); }
+    by.get(co.key).rows.push(r);
+  }
+  return out.map(g => {
+    if (g.single) return g;
+    if (g.rows.length < 2) return { single: g.rows[0] };
+    const tally = new Map();
+    for (const r of g.rows) { const n = companyInfo(r).name; tally.set(n, (tally.get(n) || 0) + 1); }
+    let name = companyInfo(g.rows[0]).name, top = tally.get(name);
+    for (const [n, c] of tally) if (c > top) { name = n; top = c; }
+    const scores = g.rows.map(scoreOf).filter(v => v !== null);
+    return Object.assign(g, { name, best: scores.length ? Math.max(...scores) : null });
+  });
+}
+/* "2 other Orchard Line Lending applications · 1 applied" on the job page. */
+function otherApps(r) {
+  const co = companyInfo(r);
+  if (!co.key) return null;
+  const others = allRows().filter(x => x.id !== r.id && companyInfo(x).key === co.key);
+  return others.length ? { key: co.key, name: co.name, n: others.length, applied: appliedCount(others) } : null;
+}
+
 /* ---------------------------------------------------------------- small renderers */
 function ringHtml(score, size, stroke) {
   const r = (size - stroke) / 2, c = 2 * Math.PI * r, f = Math.max(0, Math.min(100, score)) / 100, h = size / 2;
@@ -1895,7 +2272,8 @@ function cardHtml(r) {
   const title = m
     ? '<span class="j-jc-company">' + esc(m.company) + '</span><span class="j-jc-sep" aria-hidden="true">·</span><span class="j-jc-role">' + esc(m.title) + '</span>'
     : '<span class="j-jc-company">' + esc(shortUrl(r.url)) + '</span>';
-  const sub = m ? [hostOf(r.url), m.location].join(' · ') : (r.main ? 'Sample posting' : 'Invented posting');
+  const sub = m ? [hostOf(r.url), m.location, relDay(r.day)].filter(Boolean).join(' · ') : (r.main ? 'Sample posting' : 'Invented posting');
+  const ap = appliedLabel(r), fu = followUpDays(r);
   const reason = r.fit ? stripVerdict(r.fit.verdict) : '';
   const links = [];
   if (r.analysis_only && !isBusy(r)) links.push('<button type="button" class="j-btn j-btn-xs" data-act="gen" title="In the app this writes the resume, cover letter and answers anyway. Not simulated in the demo.">' + ICON_SPARK + 'Generate materials</button>');
@@ -1906,6 +2284,8 @@ function cardHtml(r) {
   return '<article class="j-jc' + (r.status === 'running' ? ' is-running' : '') + (isNew ? ' is-new' : '') + (S.pulse === r.id ? ' is-pulse' : '') + '" data-id="' + r.id + '" data-status="' + r.status + '" role="listitem">' +
     '<div class="j-jc-main"><div class="j-jc-top"><button type="button" class="j-jc-title' + (m ? '' : ' is-placeholder') + '" data-act="open" data-arg="' + r.id + '">' + title + '</button>' +
     badgeHtml(r.status) + (rec ? recChip(rec, !!r.fit_override) : '') + (r.fit_override ? '<span class="j-chip j-call-chip" title="You set this recommendation">Your call</span>' : '') +
+    (ap ? '<span class="j-chip j-applied-chip"' + (fu !== null ? ' data-tone="warn" title="Still marked Applied ' + fu + ' days later. A short follow-up note is fair, or change the status if you heard back."' : '') + '>' + esc(fu !== null ? 'Follow up · applied ' + fu + ' days ago' : ap) + '</span>' : '') +
+    (r.invented ? '<span class="j-chip" title="An earlier job invented for the demo">Invented</span>' : '') +
     (r.analysis_only ? '<span class="j-chip" title="Analyzed only: the resume, cover letter, and answers weren’t written because it was recommended SKIP">Analysis only</span>' : '') + '</div>' +
     '<div class="j-jc-sub">' + esc(sub) + '</div>' + (reason ? '<div class="j-jc-reason" title="' + esc(reason) + '">' + esc(reason) + '</div>' : '') +
     stripHtml(r, false) +
@@ -1916,21 +2296,37 @@ function cardHtml(r) {
 
 /* ---------------------------------------------------------------- Jobs page */
 function renderJobs(force) {
-  const rows = allRows();
-  const sig = JSON.stringify([S.jobsView, S.collapsed, S.pulse, rows.map(r => [r.id, r.status, r.message, r.meta, r.fit, r.fit_override, r.app_status, r.analysis_only, r.since, stripModel(r).map(x => x.st + x.lbl), r.main && r.done])]);
+  const all = allRows();
+  const inSearch = all.filter(r => matchesSearch(r, S.search));
+  const base = inSearch.filter(r => filterTest(S.filter)(r.app_status));
+  const rows = base.filter(r => fitTest(r, S.fit));
+  const sig = JSON.stringify([S.jobsView, S.filter, S.fit, S.search, S.collapsed, S.pulse, all.map(r => [r.id, r.status, r.message, r.meta, r.fit, r.fit_override, r.app_status, r.applied_at, r.analysis_only, r.since, stripModel(r).map(x => x.st + x.lbl), r.main && r.done])]);
   if (!force && S.sigs.jobs === sig) return;
   S.sigs.jobs = sig;
+  /* counts follow each other and the search: a status count keeps the fit filter, a fit count keeps the status filter */
+  for (const f of FILTERS) {
+    document.querySelector('#statusSeg [data-filter="' + f.key + '"]').setAttribute('aria-pressed', String(S.filter === f.key));
+    setTxt($('cnt-' + f.key), inSearch.filter(r => fitTest(r, S.fit) && f.test(r.app_status)).length);
+  }
+  for (const k of FIT_FILTERS) {
+    document.querySelector('#fitSeg [data-fit="' + k + '"]').setAttribute('aria-pressed', String(S.fit === k));
+    setTxt($('cnt-' + k), base.filter(r => fitTest(r, k)).length);
+  }
   const box = $('jobsDyn');
   let html = '';
   if (!rows.length) {
-    html = '<div class="j-card j-empty"><h3>No jobs yet</h3><p>Paste a job posting link above. A worker picks it up immediately and builds a tailored resume, a cover letter, and answers to the application questions.</p></div>';
+    html = emptyHtml(all);
   } else if (S.jobsView === 'newest') {
     html = '<div class="j-list-cards" role="list" aria-label="Jobs">' + rows.slice().sort((a, b) => b.created - a.created).map(cardHtml).join('') + '</div>';
+  } else if (S.jobsView === 'company') {
+    html = companyHtml(rows);
   } else {
-    const groups = groupJobs(rows);
-    const chips = fitSummary(groups).map(it => '<span class="j-chip" data-tone="' + it.tone + '">' + esc(it.text) + '</span>').join('');
-    const aonly = groups.reduce((n, g) => n + g.analysisOnly, 0);
-    const best = bestNext(rows);
+    const groups = groupJobs(rows), sum = groupJobs(base);
+    const chips = fitSummary(sum).map(it => FIT_FILTERS.includes(it.key)
+      ? '<button type="button" class="j-chip j-fit-chip" data-tone="' + it.tone + '" data-act="fit" data-arg="' + it.key + '" aria-pressed="' + (S.fit === it.key) + '" title="' + (S.fit === it.key ? 'Click again to show every recommendation' : 'Show only these') + '">' + esc(it.text) + '</button>'
+      : '<span class="j-chip" data-tone="' + it.tone + '">' + esc(it.text) + '</span>').join('');
+    const aonly = sum.reduce((n, g) => n + g.analysisOnly, 0);
+    const best = bestNext(all);
     let bestHtml = '';
     if (best) {
       const name = [best.meta.company, best.meta.title].join(' · ');
@@ -1941,12 +2337,12 @@ function renderJobs(force) {
       '</div>' + bestHtml + '</div><div class="j-fsecs">';
     for (const g of groups) {
       if (!g.rows.length) continue;
-      const col = sectionCollapsed(g.key);
-      html += '<section class="j-fsec" data-key="' + g.key + '" data-tone="' + g.tone + '" id="fsec-' + g.key + '"><h3 style="font:inherit"><button type="button" class="j-fsec-head" data-act="sec" data-arg="' + g.key + '" aria-expanded="' + !col + '" aria-controls="fbody-' + g.key + '">' +
+      const col = S.fit ? false : sectionCollapsed(g.key);
+      html += '<section class="j-fsec" data-key="' + g.key + '" data-tone="' + g.tone + '" id="fsec-' + g.key + '"><h3 style="font:inherit"><button type="button" class="j-fsec-head" data-act="sec" data-arg="' + g.key + '" aria-expanded="' + !col + '" aria-controls="fbody-' + g.key + '"' + (S.fit ? ' aria-disabled="true"' : '') + '>' +
         ICON_CHEV + '<span class="j-fsec-dot" aria-hidden="true"></span><span class="j-fsec-label">' + g.label + '</span><span class="j-fsec-count">' + g.rows.length + '</span>' +
         '<span class="j-fsec-avg" title="Average fit score">' + (g.avg != null ? 'avg ' + g.avg : '') + '</span>' +
         (g.analysisOnly ? '<span class="j-chip j-fsec-aonly">' + g.analysisOnly + ' analysis only</span>' : '') +
-        '<span class="j-fsec-desc">' + g.desc + '</span><span class="j-fsec-toggle" aria-hidden="true">' + (col ? 'Show' : 'Hide') + '</span></button></h3>' +
+        '<span class="j-fsec-desc">' + g.desc + '</span>' + (S.fit ? '' : '<span class="j-fsec-toggle" aria-hidden="true">' + (col ? 'Show' : 'Hide') + '</span>') + '</button></h3>' +
         (g.analysisOnly && !col ? '<p class="j-fsec-note">' + ICON_SPARK + 'Analysis only: no resume, cover letter, or answers yet. Generate materials is on each job.</p>' : '') +
         '<div class="j-list-cards" id="fbody-' + g.key + '" role="list" aria-label="' + g.label + '"' + (col ? ' hidden' : '') + '>' + g.rows.map(cardHtml).join('') + '</div></section>';
     }
@@ -1955,7 +2351,93 @@ function renderJobs(force) {
   box.innerHTML = html;
   for (const r of rows) S.seen.add(r.id);
   $('viewFit').setAttribute('aria-pressed', String(S.jobsView === 'fit'));
+  $('viewCo').setAttribute('aria-pressed', String(S.jobsView === 'company'));
   $('viewNew').setAttribute('aria-pressed', String(S.jobsView === 'newest'));
+  placeInds();
+}
+function emptyHtml(all) {
+  if (S.filter === 'active' && !S.fit && !S.search.trim()) {
+    const earlier = all.filter(r => r.invented && !filterTest('active')(r.app_status)).length;
+    return '<div class="j-card j-empty"><h3>No active jobs</h3><p>Paste a job posting link above. A worker picks it up immediately and builds a tailored resume, a cover letter, and answers to the application questions.</p>' +
+      (earlier ? '<p>' + earlier + ' earlier job' + (earlier === 1 ? ' is' : 's are') + ' under Applied and Archived (invented for the demo).</p><div class="j-row"><button type="button" class="j-btn j-btn-sm" data-act="show-all">Show all jobs</button></div>' : '') + '</div>';
+  }
+  const what = S.search.trim() ? 'the search' + (S.fit || S.filter !== 'all' ? ' and the filters' : '') : 'these filters';
+  return '<div class="j-card j-empty"><h3>No jobs match</h3><p>Nothing here matches ' + what + '.</p><div class="j-row">' +
+    (S.filter !== 'all' ? '<button type="button" class="j-btn j-btn-sm" data-act="show-all">Show all jobs</button>' : '') +
+    (S.fit || S.search.trim() ? '<button type="button" class="j-btn j-btn-sm" data-act="clear-filters">Clear filters</button>' : '') + '</div></div>';
+}
+function companyHtml(rows) {
+  const q = S.search.trim().toLowerCase();
+  return '<div class="j-co-groups" role="list" aria-label="Jobs by company">' + companyGroups(rows).map(g => {
+    if (g.single) return cardHtml(g.single);
+    const open = g.key in S.coOpen ? S.coOpen[g.key] : !!(q && g.name.toLowerCase().includes(q));
+    const newest = g.rows[0], st = APP_LABELS[newest.app_status] ? newest.app_status : 'new';
+    const applied = appliedCount(g.rows);
+    return '<section class="j-co" role="listitem" data-company="' + g.key + '" data-open="' + open + '" id="co-' + g.key + '">' +
+      '<h3 class="j-co-title"><button type="button" class="j-co-head" data-act="co" data-arg="' + g.key + '" aria-expanded="' + open + '" aria-controls="cow-' + g.key + '">' +
+      ICON_CO_CHEV + '<span class="j-co-name">' + esc(g.name) + '</span><span class="j-co-n"><span class="j-co-count">' + g.rows.length + '</span> jobs</span>' +
+      '<span class="j-co-dots" aria-hidden="true">' + g.rows.map(r => '<span class="j-co-dot" data-tone="' + (RECOMMENDATION_TONES[effectiveRec(r)] || 'neutral') + '"></span>').join('') + '</span>' +
+      (g.best != null ? '<span class="j-co-best">best ' + g.best + '</span>' : '') +
+      '<span class="j-co-meta">' + (applied ? '<span class="j-co-applied">' + applied + ' applied</span>' : '') +
+      '<span class="j-co-status" data-status="' + st + '">' + APP_LABELS[st] + '</span><span class="j-co-date">' + esc(relDay(newest.day)) + '</span></span></button></h3>' +
+      '<div class="j-co-wrap" id="cow-' + g.key + '"' + (open ? '' : ' inert') + '><div class="j-co-inner"><div class="j-list-cards j-co-list" role="list" aria-label="' + esc(g.name) + ' jobs">' +
+      g.rows.map(cardHtml).join('') + '</div></div></div></section>';
+  }).join('') + '</div>';
+}
+/* A group opens or closes on the live node, so the spring (grid rows 0fr to 1fr) plays; a later render reads S.coOpen. */
+function toggleCompany(key, head) {
+  const g = head.closest('.j-co');
+  const open = g.dataset.open !== 'true';
+  S.coOpen[key] = open;
+  g.dataset.open = String(open);
+  head.setAttribute('aria-expanded', String(open));
+  g.querySelector('.j-co-wrap').inert = !open;
+}
+/* "N other applications": the Jobs page, By company, status All, no fit filter or search, that group springs open. */
+function showCompany(key) {
+  S.jobsView = 'company'; S.filter = 'all'; S.fit = null; S.search = ''; $('jSearch').value = '';
+  S.coOpen[key] = false;
+  showView('jobs');
+  update();
+  const g = $('co-' + key);
+  if (!g) return;
+  void g.offsetHeight;
+  toggleCompany(key, g.querySelector('.j-co-head'));
+  g.scrollIntoView({ block: 'nearest', behavior: still() ? 'auto' : 'smooth' });
+}
+function setFilter(k) { S.filter = k; renderJobs(true); }
+function setFit(k) { S.fit = S.fit === k ? null : k; renderJobs(true); }
+function setSearch(v) { S.search = v; renderJobs(true); }
+/* A card that a filter, the search or a closed group hides is shown again before it is pulsed. */
+function revealRow(r) {
+  if (!(matchesSearch(r, S.search) && filterTest(S.filter)(r.app_status) && fitTest(r, S.fit))) {
+    S.filter = 'all'; S.fit = null; S.search = ''; $('jSearch').value = '';
+  }
+  if (S.jobsView === 'company') { const co = companyInfo(r); if (co.key) S.coOpen[co.key] = true; }
+}
+/* The underline slides to the pressed option (Ghost's spring); it is placed without motion the first time. */
+function placeInds(anim) {
+  document.querySelectorAll('#jmm .j-seg-slide').forEach(seg => {
+    const ind = seg.querySelector('.j-seg-ind'), b = seg.querySelector('.j-seg-btn[aria-pressed="true"]');
+    if (!b || !b.offsetWidth) { ind.classList.remove('is-on'); ind._placed = false; return; }
+    const slide = anim !== false && ind._placed && !still();
+    if (!slide) ind.classList.add('no-anim');
+    ind.style.transform = 'translate(' + (b.offsetLeft + 8) + 'px, ' + (b.offsetTop + b.offsetHeight - 4) + 'px) scaleX(' + Math.max(0.08, (b.offsetWidth - 16) / 100) + ')';
+    ind.classList.add('is-on');
+    if (!slide) { void ind.offsetWidth; ind.classList.remove('no-anim'); }
+    ind._placed = true;
+  });
+}
+/* The teal nav marker springs to the current page (Jobs for the job and folder pages too). */
+function placeNav() {
+  const bar = $('navBar'), to = S.view === 'base' ? $('navResume') : $('navJobs');
+  if (!bar || !to.offsetHeight || getComputedStyle(bar).display === 'none') { if (bar) { bar.classList.remove('is-on'); bar._placed = false; } return; }
+  const slide = bar._placed && !still();
+  if (!slide) bar.classList.add('no-anim');
+  bar.style.transform = 'translateY(' + to.offsetTop + 'px)';
+  bar.classList.add('is-on');
+  if (!slide) { void bar.offsetWidth; bar.classList.remove('no-anim'); }
+  bar._placed = true;
 }
 
 /* ---------------------------------------------------------------- detail page */
@@ -1984,7 +2466,7 @@ function renderDetail(force) {
     if (d) b.dataset.dot = d; else delete b.dataset.dot;
   }
   let sig, build;
-  if (S.tab === 'overview') { sig = ['ov', r.status, r.done, r.fit_override, r.app_status, filesAt(r.t).length, ALL_STEPS.map(k => r.steps[k].state + r.steps[k].msg)]; build = () => overviewHtml(r); }
+  if (S.tab === 'overview') { sig = ['ov', r.status, r.done, r.fit_override, r.app_status, r.applied_at, otherApps(r), filesAt(r.t).length, ALL_STEPS.map(k => r.steps[k].state + r.steps[k].msg)]; build = () => overviewHtml(r); }
   else if (S.tab === 'resume') { sig = ['rs', r.done.resume, r.steps.resume.msg, S.rv]; build = () => resumeHtml(r); }
   else if (S.tab === 'cover') { sig = ['cv', r.done.cover, r.steps.cover.msg, S.coverPdf]; build = () => coverHtml(r); }
   else if (S.tab === 'questions') { sig = ['qs', r.done.answers, r.steps.answers.msg, S.q.edits, S.q.editing, S.q.added, S.q.adding, S.q.note, S.skills, S.skEditing]; build = () => questionsHtml(r); }
@@ -1992,7 +2474,12 @@ function renderDetail(force) {
   sig = JSON.stringify(sig);
   if (force || S.sigs.body !== sig) {
     S.sigs.body = sig;
+    const ae = document.activeElement, fid = ae && ae.id && $('detBody').contains(ae) ? ae.id : null;
+    let caret = null;
+    try { if (fid && ae.selectionStart != null) caret = [ae.selectionStart, ae.selectionEnd]; } catch (e) { caret = null; }
     $('detBody').innerHTML = build();
+    const back = fid && $(fid);
+    if (back) { back.focus({ preventScroll: true }); if (caret) try { back.setSelectionRange(caret[0], caret[1]); } catch (e) { /* not a text field */ } }
     $('detBody').setAttribute('aria-labelledby', 'dt-' + S.tab);
   }
 }
@@ -2038,8 +2525,11 @@ function overviewHtml(r) {
     left += '<div class="j-card"><div class="j-card-title">Fit</div><p class="j-muted">The fit analysis appears here once the posting has been analyzed.</p></div>';
   }
   const files = filesAt(r.t);
-  const right = '<div class="j-card"><div class="j-card-title">Application</div><label class="j-small j-muted" for="ovApp">Status</label><select class="j-select" id="ovApp" data-app="orchard">' +
-    APP_STATUSES.map(([v, l]) => '<option value="' + v + '"' + (r.app_status === v ? ' selected' : '') + '>' + l + '</option>').join('') + '</select></div>' +
+  const right = '<div class="j-card"><div class="j-card-title">Application</div><label class="j-field-lbl" for="ovApp">Status</label><select class="j-select" id="ovApp" data-app="orchard">' +
+    APP_STATUSES.map(([v, l]) => '<option value="' + v + '"' + (r.app_status === v ? ' selected' : '') + '>' + l + '</option>').join('') + '</select>' +
+    '<label class="j-field-lbl" for="ovApplied">Applied</label><input class="j-input j-app-date" type="date" id="ovApplied" data-applied="orchard" value="' + esc(r.applied_at || '') + '">' +
+    '<label class="j-field-lbl" for="ovNotes">Notes</label><textarea class="j-textarea" id="ovNotes" rows="3" data-input="notes" placeholder="Anything to remember about this job. Search covers notes.">' + esc(r.notes || '') + '</textarea>' +
+    '<p class="j-field-hint" style="margin-top:6px">Marking a job Applied, Interviewing or Offer fills in today’s date (Dec 1 in the demo) if it has none.</p></div>' +
     '<div class="j-card"><div class="j-card-title">Files' + (files.length ? '<button type="button" class="j-link" data-act="folder">' + ICON_FOLDER + 'Open folder</button>' : '') + '</div>' +
     (files.length ? '<ul class="j-files">' + files.map(f => '<li><button type="button" data-act="file" data-arg="' + f.key + '">' + ICON_FILE + esc(f.name) + '</button></li>').join('') + '</ul>' : '<p class="j-muted j-small">Files appear here as each part finishes.</p>') +
     (r.done.all ? '<p class="j-small j-muted" style="margin-top:8px">Saved to ' + esc(FOLDER) + '</p>' : '') + '</div>' +
@@ -2050,7 +2540,10 @@ function overviewHtml(r) {
       return '<li data-state="' + s.state + '"><span class="j-st-dot" aria-hidden="true"></span><span><span class="j-st-name">' + STEP_NAMES[k] + '</span>' + (s.msg ? '<span class="j-st-msg">' + esc(s.msg) + '</span>' : '<span class="j-st-msg">' + s.state + '</span>') + '</span><span class="j-st-dur">' + d + '</span></li>';
     }).join('') + '</ul><p class="j-muted j-small" style="margin-top:8px">Step durations are illustrative.</p></div>' +
     '<div class="j-card"><div class="j-danger-row"><button type="button" class="j-btn j-btn-sm" data-act="inert"' + (isBusy(r) ? ' disabled' : '') + '>Retry</button><button type="button" class="j-btn j-btn-sm j-btn-danger" data-act="inert">Delete</button></div></div>';
-  return '<div class="j-ov-grid"><div class="j-stack">' + left + '</div><div class="j-stack">' + right + '</div></div>';
+  const o = otherApps(r);
+  const other = o ? '<p class="j-other"><button type="button" class="j-link" data-act="other" data-arg="' + o.key + '" title="Open the Jobs page on this company">' +
+    o.n + ' other ' + esc(o.name) + ' application' + (o.n === 1 ? '' : 's') + (o.applied ? ' · ' + o.applied + ' applied' : '') + ICON_ARROW + '</button></p>' : '';
+  return other + '<div class="j-ov-grid"><div class="j-stack">' + left + '</div><div class="j-stack">' + right + '</div></div>';
 }
 
 function waitNote(r, step, what) {
@@ -2235,6 +2728,7 @@ function showView(v) {
   if (v === 'jobs') $('navJobs').setAttribute('aria-current', 'page'); else $('navJobs').removeAttribute('aria-current');
   if (v === 'base') $('navResume').setAttribute('aria-current', 'page'); else $('navResume').removeAttribute('aria-current');
   S.sigs = {};
+  placeNav();
 }
 function goJobs() {
   showView('jobs');
@@ -2276,6 +2770,11 @@ function setScene(n) {
 }
 function nextScene() { goScene(Math.min(SCENES.length, S.scene + 1)); }
 function goScene(n) {
+  if (n <= 2 || n === 4) {   // these scenes show new jobs: no fit filter or search, and Active or All
+    S.fit = null; S.search = ''; $('jSearch').value = '';
+    S.filter = 'active';
+    if (n === 4) S.jobsView = 'fit';
+  }
   if (n === 1) { goJobs(); setScene(1); $('addInput').focus({ preventScroll: true }); }
   else if (n === 2) { if (!S.main.added) addMain(''); goJobs(); setScene(2); }
   else if (n === 3) { ensureMain(MAIN_STEPS.analyze.e); openDetail('overview'); }
@@ -2292,6 +2791,7 @@ function goScene(n) {
     if (c) c.scrollIntoView({ block: 'center', behavior: still() ? 'auto' : 'smooth' });
   }
   else if (n === 9) { ensureMain(TOTAL.main); goFinder(); }
+  else if (n === 10) { if (!S.main.added) addMain('', true); showCompany('orchardlinelending'); setScene(10); return; }
   if (n !== 8) $('demoWrap').scrollIntoView({ block: 'nearest', behavior: still() ? 'auto' : 'smooth' });
 }
 /* Make sure the sample job exists and its replay has reached at least `t`. One replay runs at a time. */
@@ -2323,6 +2823,27 @@ function updateAddHint() {
   const h = $('addHint');
   h.textContent = p.mode === 'urls' ? (p.urls.length === 1 ? '1 link' : p.urls.length + ' links') : p.mode === 'text' ? 'Job description · ' + p.words + ' words' : p.mode === 'short' ? 'Paste a link or the full posting' : '';
   h.dataset.tone = p.mode === 'short' ? 'warn' : '';
+  addHeadsUp(p.mode === 'urls' && p.urls.length === 1 ? p.urls[0] : '');
+}
+/* A heads-up only, never a block: "Already in your list" for a link already added, else the jobs at the same company. */
+function addHeadsUp(url) {
+  const el = $('addHeads');
+  const rows = url ? allRows() : [];
+  const dupe = rows.find(r => r.url === url);
+  const same = dupe ? [] : rows.filter(r => hostOf(r.url) === hostOf(url));
+  const co = (dupe || same[0]) ? companyInfo(dupe || same[0]) : null;
+  let html = '';
+  if (dupe) {
+    const name = [co.name, dupe.meta && dupe.meta.title].filter(Boolean).join(' · ') || shortUrl(dupe.url);
+    const st = dupe.app_status && dupe.app_status !== 'new' ? ' (' + APP_LABELS[dupe.app_status] + ')' : '';
+    html = 'Already in your list: ' + esc(name + st) + '.';
+  } else if (same.length && co.name) {
+    const n = same.length, ap = appliedCount(same);
+    html = 'You have ' + n + ' ' + esc(co.name) + ' job' + (n === 1 ? '' : 's') + ' here' + (ap ? ', ' + ap + ' applied' : '') + '.' +
+      (n > 1 ? ' <button type="button" class="j-link" data-act="heads-show" data-arg="' + co.key + '">Show them</button>' : '');
+  }
+  el.innerHTML = html;
+  el.hidden = !html;
 }
 function addKey(e) { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); submitAdd(); } }
 function useSample() { $('addInput').value = SAMPLE_URL; updateAddHint(); $('addBtn').focus(); }
@@ -2332,6 +2853,8 @@ function submitAdd() {
   const p = parseAddInput($('addInput').value);
   if (p.mode === 'empty') { toast('Paste a job link or a job description first', $('addBox')); $('addInput').focus(); return; }
   if (p.mode === 'short') { toast('That doesn’t look like a link or a full job description. Paste the posting link, or the complete posting text.', $('addBox')); $('addInput').focus(); return; }
+  S.filter = 'active';
+  S.fit = null; S.search = ''; $('jSearch').value = '';
   if (p.urls.length > 1) {
     if (S.batch.added) { setAddMsg('The six sample postings are already in the list. Reset demo to start over.'); return; }
     const same = p.urls.length === BATCH.length && BATCH.every(j => p.urls.includes(j.url));
@@ -2486,6 +3009,7 @@ function copyText(text, btn) {
 function pulseCard(id) {
   const rows = allRows();
   const r = rows.find(x => x.id === id);
+  if (r) revealRow(r);
   if (r && S.jobsView === 'fit') { const k = fitSectionKey(r); if (sectionCollapsed(k)) S.collapsed[k] = false; }
   S.pulse = id;
   renderJobs(true);
@@ -2496,15 +3020,22 @@ function pulseCard(id) {
 function openJob(id) {
   if (id === 'orchard') { openDetail('overview'); return; }
   pulseCard(id);
-  toast('The demo has a detail page for the Orchard Line Lending job only.', $('jmm').querySelector('.j-jc[data-id="' + id + '"]'));
+  toast('The demo has a detail page for the sample Senior Manager, AI Operations job only.', $('jmm').querySelector('.j-jc[data-id="' + id + '"]'));
 }
 function act(name, arg, el) {
   switch (name) {
     case 'open': openJob(arg); break;
-    case 'sec': S.collapsed[arg] = !sectionCollapsed(arg); renderJobs(true); break;
+    case 'sec': if (!S.fit) { S.collapsed[arg] = !sectionCollapsed(arg); renderJobs(true); } break;
+    case 'co': toggleCompany(arg, el); break;
+    case 'fit': setFit(arg); break;
+    case 'show-all': S.filter = 'all'; renderJobs(true); break;
+    case 'clear-filters': S.fit = null; S.search = ''; $('jSearch').value = ''; renderJobs(true); break;
+    case 'other': showCompany(arg); setScene(10); break;
+    case 'heads-show': showCompany(arg); break;
     case 'best': if (arg === 'orchard') openDetail('overview'); else pulseCard(arg); break;
     case 'aonly': {
-      const g = groupJobs(allRows()).filter(x => x.analysisOnly);
+      S.fit = null;
+      const g = groupJobs(allRows().filter(r => matchesSearch(r, S.search) && filterTest(S.filter)(r.app_status))).filter(x => x.analysisOnly);
       for (const x of g) S.collapsed[x.key] = false;
       renderJobs(true);
       if (g.length) { const sec = $('fsec-' + g[0].key); if (sec) { sec.scrollIntoView({ block: 'start', behavior: still() ? 'auto' : 'smooth' }); sec.querySelector('button').focus({ preventScroll: true }); } }
@@ -2585,14 +3116,29 @@ function wireApp() {
   });
   root.addEventListener('change', e => {
     const sel = e.target.closest('select[data-app]');
-    if (sel) { S.appStatus[sel.dataset.app] = sel.value; S.sigs = {}; update(); }
+    if (sel) {
+      const id = sel.dataset.app, row = allRows().find(x => x.id === id);
+      S.appStatus[id] = sel.value;
+      if (filterTest('applied')(sel.value) && row && !row.applied_at) S.appliedAt[id] = DEMO_TODAY;   // fills "today" if it has no date
+      S.sigs = {}; update();
+      if (S.view === 'jobs' && !filterTest(S.filter)(sel.value)) {
+        const where = filterTest('applied')(sel.value) ? 'Applied' : filterTest('archived')(sel.value) ? 'Archived' : 'Active';
+        toast('Marked ' + APP_LABELS[sel.value] + '. It is under ' + where + ' now.', $('jobsDyn'));
+      }
+      return;
+    }
+    const d = e.target.closest('input[data-applied]');
+    if (d) { S.appliedAt[d.dataset.applied] = d.value || null; S.sigs = {}; update(); }
   });
   root.addEventListener('input', e => {
     const k = e.target.dataset && e.target.dataset.input;
     if (k === 'q-draft') S.q.draft = e.target.value;
     else if (k === 'q-addtext') S.q.addText = e.target.value;
     else if (k === 'sk-draft') S.skDraft = e.target.value;
+    else if (k === 'notes') S.notes.orchard = e.target.value;
   });
+  let lastW = 0;
+  if (window.ResizeObserver) new ResizeObserver(() => { const w = root.offsetWidth; if (w === lastW) return; lastW = w; placeNav(); placeInds(false); }).observe(root);
   const dots = $('sceneDots');
   dots.innerHTML = SCENES.map((s, i) => '<button type="button" class="scene-dot" onclick="goScene(' + (i + 1) + ')" title="Scene ' + (i + 1) + ': ' + esc(s.title) + '" aria-label="Scene ' + (i + 1) + ': ' + esc(s.title) + '">' + (i + 1) + '</button>').join('');
 }
@@ -2607,6 +3153,7 @@ function resetDemo() {
   S.gen = gen;
   $('addInput').value = '';
   $('extraInput').value = '';
+  $('jSearch').value = '';
   setAddMsg('');
   $('waysTip').textContent = '';
   updateAddHint();
