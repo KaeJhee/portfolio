@@ -416,6 +416,43 @@ details.more[open] > summary { margin-bottom: 4px; }
 .bench-range { font-family: var(--mono); font-size: 11px; color: var(--text-3); }
 .bench-badge.gate { color: #9A6700; background: #FFF4D6; }
 
+/* COO/COLE: follow-ups and Out of Office */
+.detail .fq-steps { margin: 0 0 12px; padding-left: 20px; font-size: 12px; color: var(--text-2); }
+.detail .fq-steps li { margin: 0; padding: 2px 0; font-size: 12px; color: var(--text-2); }
+.detail .fq-steps li::before { content: none; }
+.fq-bar { margin-bottom: 10px; }
+.fq-clock { font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--text); padding: 4px 10px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.fq-gap { flex: 1; }
+.fq-banner { font-size: 12px; color: #9A4300; background: var(--toast-light); border: 1px solid var(--toast-border); border-radius: var(--radius); padding: 7px 12px; margin-bottom: 10px; }
+.fq-group { font-size: 11px; font-weight: 600; color: var(--text-2); margin: 10px 0 4px; }
+.fq-group:first-child { margin-top: 0; }
+.fq-row { display: block; width: 100%; font: inherit; text-align: left; padding: 7px 10px; margin-bottom: 5px; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 7px; cursor: pointer; }
+.fq-row:hover { border-color: var(--accent-border); }
+.fq-row[aria-pressed="true"] { border-color: var(--toast); box-shadow: inset 3px 0 0 var(--toast); }
+.fq-row:focus-visible { outline: 2px solid var(--toast-dark); outline-offset: 1px; }
+.fq-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-family: var(--mono); font-size: 11.5px; font-weight: 600; }
+.fq-for { font-family: 'Inter', sans-serif; font-size: 10px; font-weight: 600; color: #fff; background: #334155; border-radius: 5px; padding: 1px 7px; }
+.fq-why { display: block; font-size: 11px; line-height: 1.45; color: var(--text-2); margin-top: 2px; overflow-wrap: anywhere; }
+.fq-why.due { color: var(--blue); font-weight: 600; }
+.fq-why.amber { color: #9A6700; }
+.fq-why.red { color: #B42318; }
+.fq-line { display: flex; gap: 6px; margin-top: 8px; }
+.fq-line .lk-field { flex: 1; min-width: 0; }
+.fq-line .demo-btn { flex-shrink: 0; }
+.fq-when { min-height: 18px; margin-top: 6px; font-size: 11.5px; color: var(--text-2); overflow-wrap: anywhere; }
+.fq-when b { color: var(--text); }
+.fq-try { margin-top: 6px; }
+.fq-second { margin-top: 18px; }
+#demo-queue .demo-btn[hidden], .fq-banner[hidden] { display: none; }
+#demo-queue .demo-status { color: var(--text-2); }
+.fq-chat { max-height: 190px; overflow-y: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 8px 12px; font-size: 12px; color: var(--text-2); }
+.fq-chat:focus-visible { outline: 2px solid var(--toast-border); outline-offset: 2px; }
+.fq-msg { padding: 5px 0; white-space: pre-line; overflow-wrap: anywhere; }
+.fq-msg + .fq-msg { border-top: 1px solid var(--border); }
+.fq-msg b { color: var(--text); }
+@media print { .fq-chat { max-height: none; } }
+@media (max-width: 640px) { .fq-gap { flex-basis: 100%; height: 0; } }
+
 /* COO/COLE: Data Lookup and reconciler */
 .theme-toast .demo-btn[aria-pressed="true"] { background: var(--toast-light); border-color: var(--toast-border); color: #9A4300; }
 .demo-status.warn { background: var(--about-light); border-color: var(--about-border); color: var(--about-dark); }
@@ -922,11 +959,11 @@ html.kg-settled .stat.kg-in::before { animation: none; }
           <div class="project-icon">CM</div>
           <div>
             <div class="project-title"><a class="project-link" href="#coo-cole-case-management-dashboard">COO/COLE Case Management Dashboard</a></div>
-            <div class="project-org">Toast · 10-person underwriting team · 700+ active cases</div>
+            <div class="project-org">Toast · 10-person underwriting team · 1,000+ cases</div>
           </div>
           <div class="project-tag">Toast</div>
         </div>
-        <div class="project-summary">The team's 700+ row spreadsheet became a full application without leaving Google Workspace: a live case table with optimistic-UI edits, 15+ chart analytics including a cohort-bucketed Bizops funnel that separates queue-wait from rep turnaround, and a per-rep diagnostics panel that reconciles dashboard counts against raw sheet countifs. It now largely runs itself: nightly auto-expiry and monthly history snapshots on scheduled triggers, a Needs Attention queue for slipping cases, and no-code configuration so team leads administer everything from Settings without a developer in the loop. Leadership answers ad-hoc questions with a built-in SQL-style Data Lookup, and its case export feeds a separate tool for Legal and Risk, the COO/COLE Reconciler.</div>
+        <div class="project-summary">The team's case spreadsheet became a full application without leaving Google Workspace, and it has handled 1,000+ cases. Each rep's queue puts the most urgent case first and says why. Follow-ups are typed in plain words, such as "every Monday at 9am", and the case comes back at that time with a team chat reminder. When someone is out, a backup sees their open cases for exactly those days, and nothing is reassigned. Teammates' edits appear within about 20 seconds, analytics answer five plain questions from live data, and scheduled jobs handle expiry, monthly history and their own health checks. Team leads configure it all in Settings without a developer. Leadership answers ad-hoc questions with a built-in SQL-style Data Lookup and chart builder, and its case export feeds a separate tool for Legal and Risk, the COO/COLE Reconciler.</div>
         <div class="project-meta">
           <span><b>Stack</b>Apps Script, JavaScript, Tailwind, Chart.js (2 custom plugins)</span>
           <span><b>Users</b>10</span>
@@ -1292,12 +1329,12 @@ html.kg-settled .stat.kg-in::before { animation: none; }
     <!-- COO/COLE Dashboard -->
     <div class="detail" id="coo-cole-case-management-dashboard">
       <h3>COO/COLE Case Management Dashboard</h3>
-      <div class="sub">Full-stack web app · 10-person underwriting team · 700+ active cases · self-running · feeds the separate COO/COLE Reconciler</div>
+      <div class="sub">Full-stack web app · 10-person underwriting team · 1,000+ cases · live updates · self-running · feeds the separate COO/COLE Reconciler</div>
 
-      <p>A full-stack web application built on top of a live Google Sheet (no separate backend or hosting) that replaced manual spreadsheet workflows for case tracking, analytics, and address-change requests across a 10-person team and 700+ cases. The Cases tab tracks the full lifecycle with optimistic-UI edits written straight back to the sheet, the Address Change tab manages a parallel five-status workflow on its own sheet, and the Analytics tab is an operational scorecard with team-level, per-rep, and Bizops-funnel views, all scopeable by year from a single header filter. Over successive iterations the tool evolved from a case tracker into a largely self-running system: non-technical leads administer it with zero code changes, it runs its own scheduled maintenance, and it documents itself for whoever maintains it next. Leadership's ad-hoc data questions now run through a built-in Data Lookup that brings the Snowflake Query Helper's SQL model into the dashboard, and its case export feeds a separate tool, the COO/COLE Reconciler, which gives Legal and Risk a repeatable answer to how many submitted applications actually completed a COO or COLE.</p>
+      <p>A full-stack web application built on top of a live Google Sheet (no separate backend or hosting) that replaced manual spreadsheet workflows for case tracking, analytics, and address-change requests across a 10-person team and 1,000+ cases. The Cases tab tracks the full lifecycle with optimistic-UI edits written straight back to the sheet, the Address Change tab manages a parallel five-status workflow on its own sheet, and the Analytics tab answers five questions from live data: are we keeping up, what is stuck, how fast do cases move, who is carrying what, and where do cases come from. The December 2026 release turned it into a shared workspace, with a prioritized queue, follow-ups that come back on time, out-of-office cover, messages on each case, and live updates. Over successive iterations the tool evolved from a case tracker into a largely self-running system: non-technical leads administer it with zero code changes, it runs its own scheduled maintenance, and it documents itself for whoever maintains it next. Leadership's ad-hoc data questions now run through a built-in Data Lookup that brings the Snowflake Query Helper's SQL model into the dashboard, and its case export feeds a separate tool, the COO/COLE Reconciler, which gives Legal and Risk a repeatable answer to how many submitted applications actually completed a COO or COLE.</p>
 
       <details class="more">
-        <summary><span class="more-label"><span class="m-closed">More details</span><span class="m-open">Hide details</span></span><span class="more-list">Mock view · Try it: Data Lookup · Key features · Stack</span></summary>
+        <summary><span class="more-label"><span class="m-closed">More details</span><span class="m-open">Hide details</span></span><span class="more-list">Mock view · Try it: follow-ups and Out of Office · Try it: Data Lookup · Working together · Key features · Stack</span></summary>
       <h4>Mock view</h4>
       <div class="mockup" tabindex="0" role="region" aria-label="Case Management Dashboard mock view">
         <div class="mockup-head">
@@ -1319,6 +1356,67 @@ html.kg-settled .stat.kg-in::before { animation: none; }
             <tr><td>C-1039</td><td>[Redacted]</td><td>Bizops</td><td><span class="pill-blue">In Review</span></td><td>5</td></tr>
           </tbody>
         </table>
+      </div>
+
+      <h4>Try it: follow-ups and Out of Office</h4>
+      <div class="demo" id="demo-queue">
+        <div class="demo-head">
+          <div class="demo-title">My Queue</div>
+          <div class="demo-note">Invented sample cases on a made-up clock. Nothing is sent.</div>
+        </div>
+        <p class="demo-why"><b>Why it exists:</b> cases slip when the next step lives in someone's head, or when that person is out. A follow-up brings the case back at the right time, and Out of Office puts a rep's open cases in a teammate's queue for exactly those days.</p>
+        <ol class="fq-steps">
+          <li>Press <b>Set</b> to save the follow-up. The case moves to Later.</li>
+          <li>Press <b>Skip ahead</b>. The case returns to the top and a reminder arrives.</li>
+          <li>Set Rep A's <b>Out of Office</b>, skip ahead, then open <b>Rep B's queue</b>.</li>
+        </ol>
+        <div class="demo-controls fq-bar">
+          <span class="fq-clock" data-fq="clock">Mon, Jan 4, 9:00 AM</span>
+          <button class="demo-btn" type="button" data-fq-skip disabled>Skip ahead</button>
+          <span class="fq-gap"></span>
+          <button class="demo-btn" type="button" data-fq-view="Rep A" aria-pressed="true">Rep A's queue</button>
+          <button class="demo-btn" type="button" data-fq-view="Rep B" aria-pressed="false">Rep B's queue</button>
+          <button class="demo-btn" type="button" data-fq-reset>Reset</button>
+        </div>
+        <div class="fq-banner" data-fq="banner" hidden></div>
+        <div class="sb-grid fq-grid">
+          <div class="sb-pane">
+            <div class="sb-pane-head"><span data-fq="queue-title">Rep A's queue</span><small>Suggested</small></div>
+            <div data-fq="queue"></div>
+          </div>
+          <div class="sb-pane">
+            <div class="sb-pane-head"><span data-fq="fu-title">Follow-up</span><small>Case panel</small></div>
+            <label class="sr-only" for="fq-text">What to do and when</label>
+            <div class="fq-line">
+              <input id="fq-text" class="lk-field" type="text" maxlength="80" autocomplete="off" value="call owner tomorrow at 3pm">
+              <button class="demo-btn primary" type="button" data-fq-set>Set</button>
+            </div>
+            <div class="fq-when" data-fq="when"></div>
+            <div class="demo-controls fq-try">
+              <button class="demo-btn" type="button" data-fq-text="check docs every Monday at 9am">every Monday at 9am</button>
+              <button class="demo-btn" type="button" data-fq-text="call back in 30 minutes">in 30 minutes</button>
+              <button class="demo-btn" type="button" data-fq-done hidden>Done for now</button>
+              <button class="demo-btn" type="button" data-fq-clear hidden>Clear</button>
+            </div>
+            <div class="sb-pane-head fq-second"><span>Out of Office, Rep A</span><small>Backup: Rep B</small></div>
+            <div class="demo-controls" role="group" aria-label="Days out">
+              <button class="demo-btn" type="button" data-fq-days="today" aria-pressed="false">Today</button>
+              <button class="demo-btn" type="button" data-fq-days="tomorrow" aria-pressed="true">Tomorrow</button>
+              <button class="demo-btn" type="button" data-fq-days="week" aria-pressed="false">Next week</button>
+            </div>
+            <div class="fq-line">
+              <label class="sr-only" for="fq-note">Note for the backup, optional</label>
+              <input id="fq-note" class="lk-field" type="text" maxlength="80" autocomplete="off" placeholder="Note for your backup (optional)">
+              <button class="demo-btn primary" type="button" data-fq-out>Set out of office</button>
+              <button class="demo-btn" type="button" data-fq-back hidden>I'm back</button>
+            </div>
+            <div class="fq-when" data-fq="ooo"></div>
+          </div>
+        </div>
+        <div class="demo-cap">Team chat messages, simulated</div>
+        <div class="fq-chat" data-fq="chat" tabindex="0" role="region" aria-label="Simulated team chat messages"></div>
+        <div class="demo-status" data-fq="status" role="status"></div>
+        <a class="print-only demo-live" href="https://kaejhee.github.io/portfolio/#demo-queue">Try it live: kaejhee.github.io/portfolio/#demo-queue</a>
       </div>
 
       <h4>Try it: Data Lookup</h4>
@@ -1379,21 +1477,33 @@ html.kg-settled .stat.kg-in::before { animation: none; }
         <a class="print-only demo-live" href="https://kaejhee.github.io/portfolio/#demo-lookup">Try it live: kaejhee.github.io/portfolio/#demo-lookup</a>
       </div>
 
+      <h4>Working together</h4>
+      <ul>
+        <li>My Queue: a Suggested view orders each rep's cases by what needs doing and says why (follow-ups due, tags, teammates' changes, upcoming auto-expiry, age), with an Aged view for the plain oldest-first table</li>
+        <li>Follow-ups in plain words: "call owner tomorrow at 3pm" or "every Monday at 9am" sets the case aside, then returns it to the top at that minute with a team chat reminder. Repeating follow-ups come back until someone clears them</li>
+        <li>Out-of-office cover: a rep picks their days and a backup, who gets the open cases in team chat and sees them in their own queue for exactly those days. Nothing is reassigned, so reporting stays accurate, and the rep returns to a summary of what changed</li>
+        <li>Messages: a note thread on every case with @tags, read receipts and quick reactions, plus an optional team chat message to whoever is tagged. In the dashboard, an untagged note shows only to its author</li>
+        <li>Live updates: a small change feed brings teammates' edits in within about 20 seconds, and the case panel shows who else has the case open. An activity log records status, rep, new-case and removal changes, and a full-screen Wall view summarizes the day for a TV or second monitor</li>
+        <li>Everyday speed: a drag-and-drop Board by status or rep with a rep-by-age heatmap, a ⌘K palette that jumps to any case or command, undo on status and rep changes, and a hand-off that moves a rep's open cases in one checked step</li>
+        <li>Saves that stick: each case's edits save in order, stay on screen until the sheet confirms them, and offer Retry if one fails. Every save finds its case by case number and GUID, and refuses if it can't match exactly one, so rows that shift in the sheet don't send an edit to the wrong case</li>
+        <li>Health page and summaries: Settings shows whether the scheduled jobs, team chat and sheet lookups are working, and the jobs alert the maintainer if one stops. Leads can copy or print a weekly recap, and an optional weekday morning summary tells each rep what is waiting</li>
+      </ul>
+
       <h4>Key features</h4>
       <ul>
         <li>Live case table backed by Google Sheets with an inline edit drawer, add/delete modals, and a manager Settings panel for self-serve config, plus a gated "Edit Case Details" mode that locks structural fields (Case #, Source, Type) behind an explicit toggle while status, rep, and notes stay instantly editable</li>
         <li>No-code administration: reps, submitters, statuses, case types, sources, address-change statuses, and the auto-expire/staleness thresholds all live in a Config tab edited through Settings, with self-healing hash-derived badge colors for newly added values, transparent schema backfills on upgrade, and off-list legacy values preserved (marked "legacy") rather than silently clobbered</li>
-        <li>Scheduled autonomy: stale-case auto-expiry runs as a nightly time-driven trigger (moved out of the read path so reads stay write-free and cacheable), a monthly job appends summary snapshots to an auto-created History tab for durable trend and audit history, and a "Needs Attention" tab surfaces open cases past a configurable staleness threshold with a live count badge</li>
-        <li>Performance pass: page load collapsed from four serial RPCs into one bundled call with graceful fallback, and a short-TTL server-side analytics cache keyed per year and explicitly invalidated by every write, so it stays fast without ever serving stale numbers; the cases payload is cached too (gzip-packed to fit the cache's per-key limit), and repeat visits paint instantly from the last loaded cases while fresh data loads</li>
-        <li>Year filter: one header dropdown (YTD, All Time, or any year auto-discovered from the data) scopes both the case table and the full analytics engine, which rebases its year boundaries so past years render complete pictures; rolling 7/30-day lookbacks deliberately stay anchored to today and are labeled as such</li>
-        <li>Analytics tab (30-day, MoM, YTD) with Time-to-Decision buckets and a Bizops/Collections funnel of three cohort-bucketed nested-bar charts (Created → Picked → Decided) that surface each month's open WIP as a visible band, separating queue-wait from rep turnaround</li>
+        <li>Scheduled autonomy: stale-case auto-expiry runs as a nightly time-driven trigger (moved out of the read path so reads stay write-free and cacheable), a monthly job appends summary snapshots to an auto-created History tab for durable trend and audit history, and a "Needs Attention" tab surfaces open cases past a configurable staleness threshold with a live count badge and opens them in place, with the same amber and red markers on the main case table</li>
+        <li>Performance pass: page load collapsed from four serial RPCs into one bundled call that starts before the page finishes loading, with graceful fallback, and repeat visits paint instantly from the last loaded cases. The whole team shares one server cache (gzip-packed and split to fit the cache's per-key limit) that replays recent changes on top, so a save writes one small feed entry and the next load still skips the full sheet read. A business-hours job keeps the cache warm, and creating a case reads back one row instead of the whole sheet</li>
+        <li>Year filter: one header dropdown (YTD, All Time, or any year auto-discovered from the data) scopes the case table and the year-based analytics, so past years render complete pictures. YTD keeps every open case in view whatever year it was submitted, and the headline analytics read from today or the last 12 months, so nothing resets on January 1</li>
+        <li>Analytics built around five questions, each with a headline written from live data: keeping up, stuck, speed, workload and sources. Speed is a median that counts same-day completions, and Bizops and Collections handoffs still separate waiting time from rep time. Bars slide and glow when a teammate's change arrives, a click on a stage or rep opens those cases, Replay the year plays the last 12 months, and the full breakdowns sit behind Show details</li>
         <li>Inherited-case days rebasing: for handoff cases, rep-time metrics are recomputed in-memory as (final date − pick date) so team and per-rep averages reflect rep-controlled time, not queue inflation, while system-time charts re-derive from raw dates and stay unaffected</li>
         <li>Rep Diagnostics panel: a per-rep deep dive (as submitter and as assigned rep) built to reconcile dashboard chart counts against sheet countifs, with row-level raw-value dumps that expose the hidden whitespace and casing that break exact-match counts</li>
-        <li>Two custom Chart.js v4 plugins, barTotalsPlugin (per-bar and stacked totals) and nestedBarLabelsPlugin ("inner / outer" cohort labels), with disciplined chart-instance teardown to avoid canvas-reuse leaks</li>
+        <li>Two custom Chart.js v4 plugins, one that prints per-bar and stacked totals (counting only the series left visible) and one that gives downloaded charts a white background, with charts updated in place instead of torn down and redrawn</li>
         <li>Hardened Sheets-as-database layer: a bottom-up last-row scan so appends never land at row 4,000+, LockService on concurrent writes (with try/finally lock release), VLOOKUP formula copy + flush before read-back, UTC date normalization, same-day 0-day clamping, and server-side status normalization (case-insensitive canonicalization against the config list) that eliminated an entire class of data-validation rejections</li>
         <li>Address Change tab on its own sheet: five-status lifecycle, full add-request parity (mark Complete and "Checked in Clear" at creation), idempotent status-column and data-validation auto-creation, and unified GUID search across both workflows</li>
         <li>Idle-refresh banner after 30 minutes of inactivity and a version-update notifier that polls the deployed app version every 10 minutes</li>
-        <li>Data Lookup, the Snowflake Query Helper's SQL model embedded in the dashboard: Settings was rebuilt as a leadership reporting panel that opens on it, and its filters (a date range on any of five date columns, multi-select case type and status, plus source, rep, submitter, fraud, TCA and GUID) combine like a SQL WHERE, with values OR'd within a filter and filters AND'd. A live read-only SELECT preview shows the exact logic behind any shared number; results report matching cases and unique GUIDs, copy as a GUID list or a table, and export to CSV, and an amber notice counts cases a date filter dropped for a blank date, so a result is never silently short</li>
+        <li>Data Lookup, the Snowflake Query Helper's SQL model embedded in the dashboard: Settings was rebuilt as a leadership reporting panel that opens on it, and its filters (a date range on any of five date columns, multi-select case type and status, plus source, rep, submitter, fraud, TCA and GUID) combine like a SQL WHERE, with values OR'd within a filter and filters AND'd. A live read-only SELECT preview shows the exact logic behind any shared number; results report matching cases and unique GUIDs, copy as a GUID list or a table, and export to CSV. One-click periods step back by week, month or quarter, any result charts instantly as bars, lines, a pie or a pivot grid, and an amber notice counts cases a date filter dropped for a blank date, so a result is never silently short</li>
         <li>Self-documenting: an in-app About/Maintenance panel carries the deploy steps, scheduled-job reminders, and conventions a successor needs, and a Help modal explains every tab and automatic behavior; the institutional knowledge lives in the app, not in one person's head</li>
       </ul>
 
@@ -2558,6 +2668,249 @@ document.addEventListener('click', e => {
       requestAnimationFrame(tick);
     });
   });
+})();
+
+// ── COO/COLE follow-ups and Out of Office: invented cases on a made-up clock ──
+(function () {
+  const box = document.getElementById('demo-queue');
+  if (!box) return;
+  // [queue-rules] Reading a time from plain words, kept apart from the page so it can be checked on its own
+  const WEEK = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+  // Wording this demo does not read. It says so instead of guessing.
+  const BEYOND = /\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? \d|\d[\/-]\d|\bmonth|\bweekly\b|\bdaily\b|\b(?:every|each)\b/;
+  function hourIn(s) {
+    const clock = /\b(\d{1,2})(?::([0-5]\d))? ?(am|pm)\b/.exec(s);
+    if (clock && clock[1] >= 1 && clock[1] <= 12) return { h: clock[1] % 12 + (clock[3] === 'pm' ? 12 : 0), m: Number(clock[2] || 0) };
+    const bare = /\bat (\d{1,2})(?::([0-5]\d))?\b(?!\/)/.exec(s);
+    if (bare && bare[1] <= 23) return { h: Number(bare[1]) + (bare[1] >= 1 && bare[1] <= 6 ? 12 : 0), m: Number(bare[2] || 0) }; // "at 3" is 3 PM
+    return /\bnoon\b/.test(s) ? { h: 12, m: 0 } : null;
+  }
+  // Text and the current time in; { at, timed, days } out, where days lists the weekdays it repeats on.
+  // null means no time was found, and { beyond: true } means the wording is outside this demo.
+  function readWhen(text, now) {
+    const s = ' ' + String(text || '').toLowerCase().replace(/\s+/g, ' ') + ' ';
+    const on = (add, t) => new Date(now.getFullYear(), now.getMonth(), now.getDate() + add, t ? t.h : 9, t ? t.m : 0);
+    const wait = /\bin (an?|\d{1,3}) (minute|min|hour|hr)s?\b/.exec(s);
+    if (wait) return { at: new Date(now.getTime() + (/^a/.test(wait[1]) ? 1 : Number(wait[1])) * (wait[2][0] === 'm' ? 60000 : 3600000)), timed: true, days: null };
+    const t = hourIn(s);
+    const again = /\b(?:every|each) (?:(day)|(weekday)|(sunday|monday|tuesday|wednesday|thursday|friday|saturday)s?)\b(?!,? ?(?:and|&|\/|,) ?(?:sun|mon|tue|wed|thu|fri|sat))/.exec(s);
+    if (again) {
+      const days = again[1] ? [0, 1, 2, 3, 4, 5, 6] : again[2] ? [1, 2, 3, 4, 5] : [WEEK.indexOf(again[3])];
+      let add = 0;
+      while (on(add, t) <= now || !days.includes(on(add, t).getDay())) add++;
+      return { at: on(add, t), timed: Boolean(t), days };
+    }
+    if (BEYOND.test(s)) return { beyond: true };
+    let add = null, at = t;
+    const span = /\bin (an?|\d{1,3}) (day|week)s?\b/.exec(s);
+    const named = /\b(sunday|monday|tuesday|wednesday|thursday|friday|saturday)\b/.exec(s);
+    if (/\btomorrow\b/.test(s)) add = 1;
+    else if (/\b(?:today|tonight|this afternoon)\b/.test(s)) {
+      add = 0;
+      at = t || (/tonight/.test(s) ? { h: 18, m: 0 } : /afternoon/.test(s) ? { h: 14, m: 0 } : null);
+      if (!at) return null;
+    }
+    else if (span) add = (/^a/.test(span[1]) ? 1 : Number(span[1])) * (span[2] === 'week' ? 7 : 1);
+    else if (/\bnext week\b/.test(s)) add = (8 - now.getDay()) % 7 || 7;
+    else if (named) add = (WEEK.indexOf(named[1]) - now.getDay() + 7) % 7 || 7;
+    else if (t) add = on(0, t) > now ? 0 : 1;
+    if (add == null) return null;
+    const d = on(add, at);
+    return d > now ? { at: d, timed: Boolean(at), days: null } : null;
+  }
+  // The next repeat that is still ahead of the clock
+  function nextRepeat(days, from, now) {
+    const d = new Date(from);
+    do { d.setDate(d.getDate() + 1); } while (d <= now || !days.includes(d.getDay()));
+    return d;
+  }
+  // [/queue-rules]
+  const $ = k => box.querySelector(`[data-fq="${k}"]`);
+  const btn = k => box.querySelector(`[data-fq-${k}]`);
+  const text = box.querySelector('#fq-text'), note = box.querySelector('#fq-note');
+  const views = [...box.querySelectorAll('[data-fq-view]')], dayBtns = [...box.querySelectorAll('[data-fq-days]')];
+  const CASES = [
+    ['C-3001', 'COLE', 'Pending', 'Rep A', '2026-12-01'],
+    ['C-3002', 'COO', 'In Progress', 'Rep A', '2026-12-17'],
+    ['C-3003', 'COO & COLE', 'In Progress', 'Rep A', '2026-12-28'],
+    ['C-3004', 'COO', 'Pending', 'Rep A', '2026-12-31'],
+    ['C-3005', 'COLE', 'In Progress', 'Rep B', '2026-12-22'],
+    ['C-3006', 'COO', 'Pending', 'Rep B', '2026-12-30']
+  ].map(([id, type, status, rep, submitted]) => ({ id, type, status, rep, submitted }));
+  const MORNING = 9;
+  let now, view, picked, follow, out, chat, daysOut;
+  const midnight = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  const plusDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+  const day = d => d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+  const hour = d => d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }).replace(/\u202f/g, ' ');
+  const when = d => ({ 0: 'Today', 1: 'Tomorrow' }[Math.round((midnight(d) - midnight(now)) / 86400000)] || day(d)) + ', ' + hour(d);
+  const repeats = days => days.length === 7 ? 'every day' : days.length === 5 ? 'every weekday' : 'every ' + WEEK[days[0]][0].toUpperCase() + WEEK[days[0]].slice(1);
+  const age = c => { const [y, m, d] = c.submitted.split('-').map(Number); return Math.round((midnight(now) - new Date(y, m - 1, d)) / 86400000); };
+  const due = c => Boolean(follow[c.id]) && follow[c.id].at <= now;
+  const isOut = () => Boolean(out) && midnight(now) >= out.from && midnight(now) <= out.until;
+  const span = o => +o.from === +o.until ? day(o.from) : day(o.from) + ' to ' + day(o.until);
+  const say = (cls, words) => { $('status').className = 'demo-status' + (cls ? ' ' + cls : ''); $('status').textContent = words; };
+  const send = (to, title, body) => chat.unshift({ to, title, body, at: hour(now), day: day(now) });
+  const chosen = () => CASES.find(c => c.id === picked);
+  // Due follow-ups first, then the oldest. The live tool also counts tags, teammates' changes and cases about to expire.
+  const urgent = list => list.slice().sort((a, b) => due(b) - due(a) || age(b) - age(a));
+  const mine = who => CASES.filter(c => c.rep === who || (who === 'Rep B' && c.rep === 'Rep A' && isOut()));
+
+  function daysFor(k) {
+    const d = midnight(now);
+    if (k === 'today') return { from: d, until: d };
+    if (k === 'tomorrow') return { from: plusDays(d, 1), until: plusDays(d, 1) };
+    const mon = plusDays(d, (8 - d.getDay()) % 7 || 7);
+    return { from: mon, until: plusDays(mon, 4) };
+  }
+  function coverMessage(title) {
+    // Follow-ups that fall due while Rep A is out come first, then the oldest
+    const soon = c => follow[c.id] && follow[c.id].at < plusDays(out.until, 1) ? +follow[c.id].at : Infinity;
+    const list = CASES.filter(c => c.rep === 'Rep A').sort((x, y) => (soon(x) === soon(y) ? age(y) - age(x) : soon(x) - soon(y)));
+    const lines = list.map(c => `${c.id}: ${c.status}, ${age(c)} days old` + (follow[c.id] ? `, follow-up ${when(follow[c.id].at).replace(/^To/, 'to')}` : ''));
+    send('Rep B', title, [out.note && 'Note from Rep A: ' + out.note, `${list.length} open cases:`, ...lines].filter(Boolean).join('\n'));
+  }
+  // Everything still ahead: reminders, the first morning out, and the first morning back
+  function ahead() {
+    const list = Object.keys(follow).map(id => ({ at: follow[id].next, id })).filter(e => e.at > now);
+    if (out) {
+      const start = new Date(out.from), end = plusDays(out.until, 1);
+      start.setHours(MORNING); end.setHours(MORNING);
+      if (start > now) list.push({ at: start, start: true });
+      if (end > now) list.push({ at: end, end: true });
+    }
+    return list.sort((a, b) => a.at - b.at);
+  }
+  function skip() {
+    const list = ahead();
+    if (!list.length) return;
+    now = new Date(list[0].at);
+    const said = [];
+    list.filter(e => +e.at === +now).forEach(e => {
+      if (e.start) { coverMessage(`You're the backup for Rep A starting today, ${span(out)}`); said.push("Rep A is out. Their open cases are in Rep B's queue, still assigned to Rep A."); }
+      else if (e.end) { out = null; said.push("Rep A is back, and their cases have left Rep B's queue."); }
+    });
+    list.filter(e => +e.at === +now && e.id).forEach(e => {
+      const f = follow[e.id], to = f.by === 'Rep A' && isOut() ? 'Rep B' : f.by;
+      send(to, to === f.by ? `Your reminder on case ${e.id}` : `Reminder for ${f.by}, who's out, on case ${e.id}`, f.text);
+      if (f.days) f.next = nextRepeat(f.days, f.next, now);
+      said.push(`${e.id} is back at the top${to === f.by ? '' : ", and the reminder went to Rep B because they're covering"}.`);
+    });
+    render();
+    if (btn('skip').disabled) focusRow();
+    say('ok', said.join(' '));
+  }
+  // Buttons that hide or switch off after a press hand the focus to the chosen case
+  const focusRow = () => $('queue').querySelector(`[data-fq-case="${picked}"]`).focus({ preventScroll: true });
+  function row(c) {
+    const f = follow[c.id], b = el('button', 'fq-row'), top = el('span', 'fq-top'), n = age(c);
+    b.type = 'button';
+    b.dataset.fqCase = c.id;
+    b.setAttribute('aria-pressed', String(c.id === picked));
+    top.append(c.id, el('span', c.status === 'Pending' ? 'pill-orange' : 'pill-blue', c.status));
+    if (c.rep !== view) top.append(el('span', 'fq-for', 'For ' + c.rep));
+    b.append(top);
+    if (f) b.append(el('span', 'fq-why' + (due(c) ? ' due' : ''), (due(c) ? 'Follow up now: ' : when(f.at) + (f.days ? ', ' + repeats(f.days) : '') + ': ') + f.text));
+    if (!f || due(c)) b.append(el('span', 'fq-why' + (n > 28 ? ' red' : n >= 14 ? ' amber' : ''), `${c.type}, open ${n} days` + (n >= 14 ? ', needs attention' : '')));
+    b.addEventListener('click', () => { picked = c.id; text.value = f ? f.text : ''; render(); focusRow(); });
+    return b;
+  }
+  function renderQueue() {
+    const list = urgent(mine(view)), later = list.filter(c => follow[c.id] && !due(c)).sort((a, b) => follow[a.id].at - follow[b.id].at);
+    const nodes = [];
+    [['Follow-up due', list.filter(due)], ['Open, oldest first', list.filter(c => !follow[c.id])], ['Later', later]].forEach(([name, items]) => {
+      if (items.length) nodes.push(el('div', 'fq-group', `${name} (${items.length})`), ...items.map(row));
+    });
+    $('queue').replaceChildren(...nodes);
+  }
+  // What the text means so far, before it is saved
+  function renderFollow() {
+    const c = chosen(), f = follow[c.id], w = $('when'), read = readWhen(text.value, now), saved = Boolean(f) && f.text === text.value.trim();
+    $('fu-title').textContent = 'Follow-up on ' + c.id;
+    btn('set').disabled = saved || !(read && read.timed);
+    btn('done').hidden = !(f && f.days && due(c));
+    btn('clear').hidden = !f;
+    w.replaceChildren();
+    if (saved) w.append(el('b', '', due(c) ? 'Due now' : when(f.at)), (f.days ? ', repeats ' + repeats(f.days) : '') + `. Set by ${f.by}.`);
+    else if (!text.value.trim()) w.append('Type what to do and when, such as "call owner tomorrow at 3pm".');
+    else if (read && read.beyond) w.append('This demo reads days, weekdays and times. The live tool also reads dates and monthly repeats.');
+    else if (!read) w.append('No upcoming time found yet. Try "tomorrow at 3pm".');
+    else if (!read.timed) w.append(el('b', '', day(read.at)), '. Add a time, such as "at 3pm".');
+    else w.append(el('b', '', when(read.at)), (read.days ? ', repeats ' + repeats(read.days) : '') + '. Not saved yet.');
+  }
+  function renderOut() {
+    const pick = daysFor(daysOut);
+    dayBtns.forEach(b => { b.disabled = Boolean(out); b.setAttribute('aria-pressed', String(!out && b.dataset.fqDays === daysOut)); });
+    note.disabled = Boolean(out);
+    btn('out').hidden = Boolean(out);
+    btn('back').hidden = !out;
+    $('ooo').textContent = out ? `Out ${span(out)}. Rep B is the backup.` : `${span(pick)}. Rep B will see Rep A's 4 open cases and gets the list now.`;
+    const banner = $('banner'), gone = isOut();
+    banner.hidden = !gone;
+    banner.textContent = !gone ? '' : view === 'Rep A' ? `You're marked as out until ${day(out.until)}. Rep B is covering your cases.` : `You're covering for Rep A until ${day(out.until)}. Their open cases are marked below.`;
+  }
+  function render() {
+    if (!mine(view).some(c => c.id === picked)) { picked = urgent(mine(view))[0].id; text.value = follow[picked] ? follow[picked].text : ''; }
+    const next = ahead()[0];
+    $('clock').textContent = day(now) + ', ' + hour(now);
+    btn('skip').disabled = !next;
+    btn('skip').textContent = next ? 'Skip ahead to ' + when(next.at).replace(/^To/, 'to') : 'Skip ahead';
+    views.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.fqView === view)));
+    $('queue-title').textContent = view + "'s queue";
+    renderQueue(); renderFollow(); renderOut();
+    $('chat').replaceChildren(...(chat.length ? chat.map(m => {
+      const d = el('div', 'fq-msg');
+      d.append(el('b', '', `To ${m.to}: ${m.title}`), ` (${m.day}, ${m.at})\n${m.body}`);
+      return d;
+    }) : [el('div', 'fq-msg', 'No messages yet.')]));
+  }
+  function setFollow() {
+    const read = readWhen(text.value, now);
+    if (!read || !read.timed) return;
+    const words = text.value.trim();
+    text.value = words;
+    follow[picked] = { text: words, at: read.at, next: read.at, days: read.days, by: view };
+    render();
+    say('ok', `${picked} is set aside until ${when(read.at).replace(/^To/, 'to')}${read.days ? ', then ' + repeats(read.days) : ''}. Skip ahead to see it come back.`);
+  }
+  function reset() {
+    now = new Date(2027, 0, 4, 9, 0);
+    view = 'Rep A'; picked = 'C-3003'; follow = {}; out = null; chat = []; daysOut = 'tomorrow';
+    text.value = 'call owner tomorrow at 3pm'; note.value = '';
+    render();
+    say('', 'Start with Set: the follow-up on C-3003 is already typed.');
+  }
+  btn('set').addEventListener('click', () => { setFollow(); btn('skip').focus(); });
+  text.addEventListener('input', renderFollow);
+  text.addEventListener('keydown', e => { if (e.key === 'Enter' && !btn('set').disabled) { e.preventDefault(); setFollow(); } });
+  box.querySelectorAll('[data-fq-text]').forEach(b => b.addEventListener('click', () => { text.value = b.dataset.fqText; renderFollow(); }));
+  btn('done').addEventListener('click', () => {
+    const f = follow[picked];
+    f.at = f.next = nextRepeat(f.days, f.at, now);
+    render();
+    say('ok', `${picked} is put away until ${when(f.at).replace(/^To/, 'to')}.`);
+    focusRow();
+  });
+  btn('clear').addEventListener('click', () => { delete follow[picked]; text.value = ''; render(); say('', `The follow-up on ${picked} is cleared.`); focusRow(); });
+  btn('skip').addEventListener('click', skip);
+  btn('reset').addEventListener('click', reset);
+  views.forEach(b => b.addEventListener('click', () => { view = b.dataset.fqView; render(); }));
+  dayBtns.forEach(b => b.addEventListener('click', () => { daysOut = b.dataset.fqDays; renderOut(); }));
+  btn('out').addEventListener('click', () => {
+    out = Object.assign(daysFor(daysOut), { note: note.value.trim() });
+    coverMessage(`You're the backup for Rep A, ${span(out)}`);
+    render();
+    say('ok', isOut() ? "Rep B has the list, and the cases are in Rep B's queue now. Open it to see them." : `Rep B has the list. The cases join Rep B's queue on ${day(out.from)}. Skip ahead to see it.`);
+    btn('back').focus();
+  });
+  btn('back').addEventListener('click', () => {
+    out = null;
+    send('Rep B', "You're no longer the backup for Rep A", "Rep A's cases are not in your queue. Nothing to do.");
+    render();
+    say('ok', 'Rep A is back. Nothing was ever reassigned, so there is nothing to hand back.');
+    btn('out').focus();
+  });
+  reset();
 })();
 
 // ── COO/COLE Data Lookup: SQL-style filters over invented cases ──
