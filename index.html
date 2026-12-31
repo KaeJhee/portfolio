@@ -416,7 +416,7 @@ details.more[open] > summary { margin-bottom: 4px; }
 .bench-range { font-family: var(--mono); font-size: 11px; color: var(--text-3); }
 .bench-badge.gate { color: #9A6700; background: #FFF4D6; }
 
-/* COO/COLE: follow-ups and Out of Office */
+/* COO/COLE: messages, follow-ups and Out of Office */
 .detail .fq-steps { margin: 0 0 12px; padding-left: 20px; font-size: 12px; color: var(--text-2); }
 .detail .fq-steps li { margin: 0; padding: 2px 0; font-size: 12px; color: var(--text-2); }
 .detail .fq-steps li::before { content: none; }
@@ -443,14 +443,82 @@ details.more[open] > summary { margin-bottom: 4px; }
 .fq-when b { color: var(--text); }
 .fq-try { margin-top: 6px; }
 .fq-second { margin-top: 18px; }
-#demo-queue .demo-btn[hidden], .fq-banner[hidden] { display: none; }
+.fq-as { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.fq-as small { font-size: 11px; color: var(--text-2); }
+.fq-why.tag { color: #6D28D9; font-weight: 600; }
+.fq-notes { align-items: center; justify-content: space-between; margin-top: 0; font-size: 11.5px; color: var(--text-2); }
+#demo-queue [hidden] { display: none; }
 #demo-queue .demo-status { color: var(--text-2); }
-.fq-chat { max-height: 190px; overflow-y: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 8px 12px; font-size: 12px; color: var(--text-2); }
-.fq-chat:focus-visible { outline: 2px solid var(--toast-border); outline-offset: 2px; }
-.fq-msg { padding: 5px 0; white-space: pre-line; overflow-wrap: anywhere; }
-.fq-msg + .fq-msg { border-top: 1px solid var(--border); }
+.fq-talk { margin-top: 12px; align-items: start; }
+.fq-dock { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; min-width: 0; }
+.fq-panel, .fq-tc { display: flex; flex-direction: column; width: 100%; min-width: 0; height: 352px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: 0 6px 20px rgba(26, 25, 22, 0.08); }
+.fq-panel { scroll-margin: 130px 0 12px; }
+.fq-tc { height: 404px; }
+.fq-panel-head { display: flex; align-items: center; gap: 8px; padding: 10px 14px; font-size: 13px; color: var(--text); border-bottom: 1px solid var(--border); }
+.fq-panel-head small { display: block; font-size: 11px; color: var(--text-2); }
+.fq-list-btn { font: inherit; font-size: 18px; line-height: 1; width: 28px; height: 28px; padding: 0 0 3px; border: 1px solid var(--border); border-radius: 50%; background: var(--surface); color: var(--text-2); cursor: pointer; }
+.fq-scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 10px 14px; font-size: 12px; color: var(--text-2); }
+.fq-scroll:focus-visible { outline: 2px solid var(--toast-border); outline-offset: -2px; }
+.fq-conv { display: flex; gap: 10px; align-items: flex-start; width: 100%; font: inherit; text-align: left; padding: 9px 10px; margin-bottom: 4px; color: var(--text-2); background: none; border: 0; border-radius: 9px; cursor: pointer; }
+.fq-conv:hover { background: var(--surface-2); }
+.fq-conv.new { background: var(--blue-light); color: var(--text); }
+.fq-conv span, .fq-note > span { min-width: 0; overflow-wrap: anywhere; }
+.fq-conv span:nth-child(2), .fq-note > span:last-child { flex: 1; }
+.fq-av { flex: 0 0 26px; height: 26px; border-radius: 50%; font-size: 10px; font-weight: 700; line-height: 26px; text-align: center; color: #1E3A8A; background: #DBEAFE; }
+.fq-av.b { color: #7C2D12; background: #FFE4CC; }
+.fq-av.c { color: #166534; background: #DCFCE7; }
+.fq-id { font-family: var(--mono); font-size: 11.5px; font-weight: 600; color: var(--text); }
+.fq-pill { font-size: 10px; font-weight: 600; color: #BE123C; background: #FFF1F2; border-radius: 4px; padding: 1px 6px; margin-left: 6px; }
+.fq-count, .fq-num { min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; color: #fff; background: #E11D48; }
+.fq-num { display: inline-block; margin-left: 5px; }
+.fq-note { display: flex; gap: 10px; margin-bottom: 14px; }
+.fq-note b { color: var(--text); }
+.fq-note .fq-say { display: block; font-size: 12.5px; line-height: 1.45; color: var(--text); white-space: pre-wrap; }
+.fq-note .fq-tag, .fq-conv .fq-tag { color: #6D28D9; font-weight: 600; }
+.fq-seen { display: block; font-size: 11px; margin-top: 3px; }
+.fq-rx { display: flex; gap: 6px; margin-top: 5px; }
+.fq-rx button, .fq-rx .own { font: inherit; font-size: 11px; line-height: 1.3; padding: 2px 8px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text-2); }
+.fq-rx button { cursor: pointer; }
+.fq-rx button[aria-pressed="true"] { border-color: var(--blue); background: var(--blue-light); color: var(--blue); }
+.fq-write { position: relative; border-top: 1px solid var(--border); padding: 8px 12px 10px; }
+.fq-write .fq-line { margin-top: 0; align-items: flex-end; }
+.fq-write textarea { resize: none; line-height: 1.4; padding: 6px 9px; }
+.fq-aud { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-top: 7px; font-size: 11px; line-height: 1.4; color: var(--text-2); }
+.fq-aud label { display: flex; align-items: center; gap: 5px; flex-shrink: 0; font-weight: 600; cursor: pointer; }
+.fq-aud label:has(:disabled) { opacity: 0.55; cursor: default; }
+.fq-aud input { margin: 0; accent-color: var(--blue); }
+.fq-tags { position: absolute; left: 12px; bottom: calc(100% - 4px); width: 180px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 6px 18px rgba(26, 25, 22, 0.16); overflow: hidden; z-index: 3; }
+.fq-tags div { padding: 7px 12px; font-size: 12.5px; color: var(--text); cursor: pointer; }
+.fq-tags div:hover, .fq-tags [aria-selected="true"] { background: var(--blue-light); }
+.fq-tags small { color: var(--text-2); }
+.fq-bubble { position: relative; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 50%; color: #fff; background: #2563EB; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35); cursor: pointer; }
+.fq-bubble:hover { background: #1D4ED8; }
+.fq-count { position: absolute; top: -4px; right: -4px; box-shadow: 0 0 0 2px var(--surface-2); }
+.fq-bubble:focus-visible, .fq-conv:focus-visible, .fq-list-btn:focus-visible, .fq-rx button:focus-visible, .fq-open:focus-visible { outline: 2px solid var(--toast-dark); outline-offset: 1px; }
+.fq-tc-head { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 14px 6px; font-size: 13px; color: #fff; background: #1F2937; }
+.fq-tc-head small { font-size: 10px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #CBD5E1; }
+.fq-tc-who { display: flex; gap: 4px; padding: 0 10px 8px; background: #1F2937; }
+.fq-tc-who button { font: inherit; font-size: 12px; font-weight: 600; padding: 4px 10px; border: 0; border-radius: 6px; color: #CBD5E1; background: none; cursor: pointer; }
+.fq-tc-who button:hover { color: #fff; }
+.fq-tc-who button[aria-pressed="true"] { color: #1F2937; background: #fff; }
+.fq-tc-who button:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+.fq-msg { display: flex; gap: 10px; padding: 6px 0 10px; }
+.fq-msg > span:last-child { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .fq-msg b { color: var(--text); }
-@media print { .fq-chat { max-height: none; } }
+.fq-bot { flex: 0 0 30px; height: 30px; border-radius: 7px; font-size: 11px; font-weight: 700; line-height: 30px; text-align: center; color: #fff; background: var(--toast-dark); }
+.fq-app { font-size: 9px; font-weight: 700; color: var(--text-2); background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px; padding: 0 4px; margin: 0 6px 0 5px; }
+.fq-body { display: block; margin-top: 2px; font-size: 12.5px; line-height: 1.45; color: var(--text); white-space: pre-line; }
+.fq-open { font: inherit; font-size: 12px; font-weight: 600; margin-top: 4px; padding: 0; border: 0; background: none; color: var(--blue); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.fq-msg.new { animation: fq-in 0.35s ease-out; }
+.pg-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+#demo-ping { max-width: 520px; }
+.pg-tc { height: auto; min-height: 150px; margin-top: 12px; }
+.pg-tc .fq-tc-head { padding-bottom: 10px; }
+.pg-to { font-size: 11px; font-weight: 600; margin-bottom: 4px; }
+@keyframes fq-in { from { opacity: 0; transform: translateY(12px); } }
+@media (prefers-reduced-motion: reduce) { .fq-msg.new { animation: none; } }
+@media print { .pg-only { display: none !important; } .fq-panel, .fq-tc { height: auto; } .fq-panel, .fq-tc, .fq-bubble { box-shadow: none; } .fq-scroll { overflow: visible; } }
+@media (max-width: 700px) { .fq-tc { height: auto; max-height: 404px; } }
 @media (max-width: 640px) { .fq-gap { flex-basis: 100%; height: 0; } }
 
 /* COO/COLE: Data Lookup and reconciler */
@@ -1334,7 +1402,7 @@ html.kg-settled .stat.kg-in::before { animation: none; }
       <p>A full-stack web application built on top of a live Google Sheet (no separate backend or hosting) that replaced manual spreadsheet workflows for case tracking, analytics, and address-change requests across a 10-person team and 1,000+ cases. The Cases tab tracks the full lifecycle with optimistic-UI edits written straight back to the sheet, the Address Change tab manages a parallel five-status workflow on its own sheet, and the Analytics tab answers five questions from live data: are we keeping up, what is stuck, how fast do cases move, who is carrying what, and where do cases come from. The December 2026 release turned it into a shared workspace, with a prioritized queue, follow-ups that come back on time, out-of-office cover, messages on each case, and live updates. Over successive iterations the tool evolved from a case tracker into a largely self-running system: non-technical leads administer it with zero code changes, it runs its own scheduled maintenance, and it documents itself for whoever maintains it next. Leadership's ad-hoc data questions now run through a built-in Data Lookup that brings the Snowflake Query Helper's SQL model into the dashboard, and its case export feeds a separate tool, the COO/COLE Reconciler, which gives Legal and Risk a repeatable answer to how many submitted applications actually completed a COO or COLE.</p>
 
       <details class="more">
-        <summary><span class="more-label"><span class="m-closed">More details</span><span class="m-open">Hide details</span></span><span class="more-list">Mock view · Try it: follow-ups and Out of Office · Try it: Data Lookup · Working together · Key features · Stack</span></summary>
+        <summary><span class="more-label"><span class="m-closed">More details</span><span class="m-open">Hide details</span></span><span class="more-list">Mock view · Try it: tag or remind · Try it: messages, follow-ups and Out of Office · Try it: Data Lookup · Working together · Key features · Stack</span></summary>
       <h4>Mock view</h4>
       <div class="mockup" tabindex="0" role="region" aria-label="Case Management Dashboard mock view">
         <div class="mockup-head">
@@ -1358,24 +1426,53 @@ html.kg-settled .stat.kg-in::before { animation: none; }
         </table>
       </div>
 
-      <h4>Try it: follow-ups and Out of Office</h4>
+      <h4 class="pg-only">Try it: tag or remind</h4>
+      <div class="demo pg-only" id="demo-ping">
+        <div class="demo-head">
+          <div class="demo-title">Tag or remind</div>
+          <div class="demo-note">The quick version. Nothing is really sent.</div>
+        </div>
+        <div class="pg-bar">
+          <span class="fq-id">Case C-3002</span>
+          <span class="demo-controls" role="group" aria-label="What to send">
+            <button class="demo-btn" type="button" data-pg-mode="tag" aria-pressed="true">Tag</button>
+            <button class="demo-btn" type="button" data-pg-mode="remind" aria-pressed="false">Remind</button>
+          </span>
+        </div>
+        <label class="sr-only" for="pg-text">Your note</label>
+        <div class="fq-line">
+          <input id="pg-text" class="lk-field" type="text" maxlength="120" autocomplete="off">
+          <button class="demo-btn primary" type="button" data-pg-send>Send</button>
+        </div>
+        <div class="fq-when" data-pg="hint"></div>
+        <div class="demo-controls fq-try" data-pg="chips"></div>
+        <div class="fq-tc pg-tc">
+          <div class="fq-tc-head"><b>Team chat</b><small>Simulated</small></div>
+          <div class="fq-scroll" data-pg="chat" role="status"></div>
+        </div>
+      </div>
+
+      <h4>Try it: messages, follow-ups and Out of Office</h4>
       <div class="demo" id="demo-queue">
         <div class="demo-head">
-          <div class="demo-title">My Queue</div>
-          <div class="demo-note">Invented sample cases on a made-up clock. Nothing is sent.</div>
+          <div class="demo-title">My Queue and Messages</div>
+          <div class="demo-note">Invented sample cases on a made-up clock. The team chat is simulated, so nothing is sent.</div>
         </div>
-        <p class="demo-why"><b>Why it exists:</b> cases slip when the next step lives in someone's head, or when that person is out. A follow-up brings the case back at the right time, and Out of Office puts a rep's open cases in a teammate's queue for exactly those days.</p>
+        <p class="demo-why"><b>Why it exists:</b> cases slip when a question gets lost in chat, when the next step lives in someone's head, or when that person is out. Notes stay on the case and can tag a teammate, follow-ups bring a case back at the right time, and Out of Office puts a rep's open cases in a teammate's queue for exactly those days.</p>
         <ol class="fq-steps">
-          <li>Press <b>Set</b> to save the follow-up. The case moves to Later.</li>
-          <li>Press <b>Skip ahead</b>. The case returns to the top and a reminder arrives.</li>
-          <li>Set Rep A's <b>Out of Office</b>, skip ahead, then open <b>Rep B's queue</b>.</li>
+          <li><b>Answer a tag.</b> In Messages, open <b>C-3002</b> and write a reply. Type <b>@</b> to tag someone else too.</li>
+          <li><b>Send it to team chat.</b> Tick <b>Tag in team chat</b>, then <b>Send</b>. On the message that arrives, press <b>Open the dashboard</b> to see their side.</li>
+          <li><b>Set a reminder.</b> As Rep A, press <b>Set</b>, then <b>Skip ahead</b>. The case returns to the top and the reminder lands in team chat.</li>
+          <li><b>Cover time off.</b> Set Rep A's <b>Out of Office</b> and skip ahead. Then, as Rep C, reply on <b>C-3002</b> with team chat ticked. It goes to Rep B.</li>
         </ol>
         <div class="demo-controls fq-bar">
           <span class="fq-clock" data-fq="clock">Mon, Jan 4, 9:00 AM</span>
           <button class="demo-btn" type="button" data-fq-skip disabled>Skip ahead</button>
           <span class="fq-gap"></span>
-          <button class="demo-btn" type="button" data-fq-view="Rep A" aria-pressed="true">Rep A's queue</button>
-          <button class="demo-btn" type="button" data-fq-view="Rep B" aria-pressed="false">Rep B's queue</button>
+          <span class="fq-as" role="group" aria-label="Viewing as"><small>Viewing as</small>
+            <button class="demo-btn" type="button" data-fq-view="Rep A" aria-pressed="true">Rep A</button>
+            <button class="demo-btn" type="button" data-fq-view="Rep B" aria-pressed="false">Rep B</button>
+            <button class="demo-btn" type="button" data-fq-view="Rep C" aria-pressed="false">Rep C</button></span>
           <button class="demo-btn" type="button" data-fq-reset>Reset</button>
         </div>
         <div class="fq-banner" data-fq="banner" hidden></div>
@@ -1398,6 +1495,8 @@ html.kg-settled .stat.kg-in::before { animation: none; }
               <button class="demo-btn" type="button" data-fq-done hidden>Done for now</button>
               <button class="demo-btn" type="button" data-fq-clear hidden>Clear</button>
             </div>
+            <div class="sb-pane-head fq-second"><span data-fq="notes-title">Notes</span><small>Messages</small></div>
+            <div class="fq-line fq-notes"><span data-fq="notes"></span><button class="demo-btn" type="button" data-fq-write>Write a note</button></div>
             <div class="sb-pane-head fq-second"><span>Out of Office, Rep A</span><small>Backup: Rep B</small></div>
             <div class="demo-controls" role="group" aria-label="Days out">
               <button class="demo-btn" type="button" data-fq-days="today" aria-pressed="false">Today</button>
@@ -1413,9 +1512,40 @@ html.kg-settled .stat.kg-in::before { animation: none; }
             <div class="fq-when" data-fq="ooo"></div>
           </div>
         </div>
-        <div class="demo-cap">Team chat messages, simulated</div>
-        <div class="fq-chat" data-fq="chat" tabindex="0" role="region" aria-label="Simulated team chat messages"></div>
         <div class="demo-status" data-fq="status" role="status"></div>
+        <div class="sb-grid fq-grid fq-talk">
+          <div class="fq-dock">
+            <section class="fq-panel" id="fq-panel" aria-label="Messages">
+              <div class="fq-panel-head">
+                <button class="fq-list-btn" type="button" data-fq-list aria-label="Back to all messages" hidden>&lsaquo;</button>
+                <span><b data-fq="msg-title">Messages</b><small data-fq="msg-sub"></small></span>
+              </div>
+              <div class="fq-scroll" data-fq="thread" tabindex="0" role="region" aria-label="Messages"></div>
+              <div class="fq-write" data-fq="write" hidden>
+                <div class="fq-tags" id="fq-tags" role="listbox" aria-label="Tag a teammate" hidden></div>
+                <label class="sr-only" for="fq-say">Write a note</label>
+                <div class="fq-line">
+                  <textarea id="fq-say" class="lk-field" rows="2" maxlength="300" autocomplete="off" aria-autocomplete="list" aria-controls="fq-tags" placeholder="Write a note, @ to share. Enter sends"></textarea>
+                  <button class="demo-btn primary" type="button" data-fq-send>Send</button>
+                </div>
+                <div class="fq-aud"><span data-fq="aud" aria-live="polite"></span><label><input type="checkbox" data-fq-ping> Tag in team chat</label></div>
+              </div>
+            </section>
+            <button class="fq-bubble" type="button" data-fq-bubble aria-expanded="true" aria-controls="fq-panel">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+              <span class="fq-count" data-fq="count" hidden></span>
+            </button>
+          </div>
+          <div class="fq-tc">
+            <div class="fq-tc-head"><b>Team chat</b><small>Simulated</small></div>
+            <div class="fq-tc-who" role="group" aria-label="Whose team chat to show">
+              <button type="button" data-fq-inbox="Rep A">Rep A</button>
+              <button type="button" data-fq-inbox="Rep B">Rep B</button>
+              <button type="button" data-fq-inbox="Rep C">Rep C</button>
+            </div>
+            <div class="fq-scroll" data-fq="chat" tabindex="0" role="region" aria-label="Simulated team chat messages"></div>
+          </div>
+        </div>
         <a class="print-only demo-live" href="https://kaejhee.github.io/portfolio/#demo-queue">Try it live: kaejhee.github.io/portfolio/#demo-queue</a>
       </div>
 
@@ -2670,7 +2800,7 @@ document.addEventListener('click', e => {
   });
 })();
 
-// ── COO/COLE follow-ups and Out of Office: invented cases on a made-up clock ──
+// ── COO/COLE messages, follow-ups and Out of Office: invented cases on a made-up clock ──
 (function () {
   const box = document.getElementById('demo-queue');
   if (!box) return;
@@ -2725,35 +2855,74 @@ document.addEventListener('click', e => {
     return d;
   }
   // [/queue-rules]
+  // [chat-rules] Who a note reaches, kept apart from the page so it can be checked on its own
+  const TEAM = ['Rep A', 'Rep B', 'Rep C'], ALL = 'all';
+  const TAG = /@(all|everyone|rep [abc])(?![\p{L}\p{N}_])/giu;
+  // Names tagged in the text. @all or @everyone stands for the whole team.
+  function tagsIn(text) {
+    const found = [...text.matchAll(TAG)].map(m => /^rep/i.test(m[1]) ? 'Rep ' + m[1].slice(-1).toUpperCase() : ALL);
+    return found.includes(ALL) ? [ALL] : [...new Set(found)];
+  }
+  // A reply goes to everyone already in the conversation, plus anyone newly tagged. On a case with no conversation, only tags count.
+  function reaches(thread, text, me) {
+    const tagged = tagsIn(text), last = thread.filter(n => n.to.length).pop();
+    if (!last || tagged.includes(ALL)) return tagged;
+    if (last.to.includes(ALL)) return [ALL];
+    return [...new Set([...last.to, last.by, ...tagged])].filter(r => r !== me || tagged.includes(r));
+  }
+  // No tag: only the author. cover is { rep, since } while covering for someone who is out.
+  function canSee(n, me, cover) {
+    return n.by === me || n.to.includes(ALL) || n.to.includes(me) || (Boolean(cover) && n.to.includes(cover.rep) && n.at >= cover.since);
+  }
+  // Who gets a team chat message about a note. away is { rep, backup } while someone is out.
+  function pings(n, away) {
+    const list = [], isAway = r => Boolean(away) && away.rep === r;
+    (n.to.includes(ALL) ? TEAM.filter(r => r !== n.by && !isAway(r)) : n.to).forEach(r => {
+      const to = isAway(r) ? away.backup : r;
+      if ((isAway(r) && to === n.by) || list.some(p => p.to === to)) return;
+      list.push({ to, from: n.by + (isAway(r) ? ` tagged ${r}, who's out. You're covering, and it's` : ' tagged you') });
+    });
+    return list;
+  }
+  // [/chat-rules]
   const $ = k => box.querySelector(`[data-fq="${k}"]`);
   const btn = k => box.querySelector(`[data-fq-${k}]`);
-  const text = box.querySelector('#fq-text'), note = box.querySelector('#fq-note');
-  const views = [...box.querySelectorAll('[data-fq-view]')], dayBtns = [...box.querySelectorAll('[data-fq-days]')];
+  const all = k => [...box.querySelectorAll(`[data-fq-${k}]`)];
+  const text = box.querySelector('#fq-text'), note = box.querySelector('#fq-note'), words = box.querySelector('#fq-say'), picker = box.querySelector('#fq-tags');
+  const views = all('view'), dayBtns = all('days'), inboxes = all('inbox');
   const CASES = [
     ['C-3001', 'COLE', 'Pending', 'Rep A', '2026-12-01'],
     ['C-3002', 'COO', 'In Progress', 'Rep A', '2026-12-17'],
     ['C-3003', 'COO & COLE', 'In Progress', 'Rep A', '2026-12-28'],
     ['C-3004', 'COO', 'Pending', 'Rep A', '2026-12-31'],
     ['C-3005', 'COLE', 'In Progress', 'Rep B', '2026-12-22'],
-    ['C-3006', 'COO', 'Pending', 'Rep B', '2026-12-30']
+    ['C-3006', 'COO', 'Pending', 'Rep B', '2026-12-30'],
+    ['C-3007', 'COLE', 'In Progress', 'Rep C', '2026-12-29']
   ].map(([id, type, status, rep, submitted]) => ({ id, type, status, rep, submitted }));
+  const REACTIONS = [['up', '👍', 'Got it'], ['done', '✅', 'Done']];
   const MORNING = 9;
   let now, view, picked, follow, out, chat, daysOut;
+  let notes, reads, open, panelOn, inbox, hits, hit; // open: the case whose notes are showing in Messages, or null for the list
   const midnight = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
   const plusDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
   const day = d => d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
   const hour = d => d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }).replace(/\u202f/g, ' ');
-  const when = d => ({ 0: 'Today', 1: 'Tomorrow' }[Math.round((midnight(d) - midnight(now)) / 86400000)] || day(d)) + ', ' + hour(d);
+  const when = (d, from = now) => ({ 0: 'Today', 1: 'Tomorrow' }[Math.round((midnight(d) - midnight(from)) / 86400000)] || day(d)) + ', ' + hour(d);
   const repeats = days => days.length === 7 ? 'every day' : days.length === 5 ? 'every weekday' : 'every ' + WEEK[days[0]][0].toUpperCase() + WEEK[days[0]].slice(1);
   const age = c => { const [y, m, d] = c.submitted.split('-').map(Number); return Math.round((midnight(now) - new Date(y, m - 1, d)) / 86400000); };
   const due = c => Boolean(follow[c.id]) && follow[c.id].at <= now;
   const isOut = () => Boolean(out) && midnight(now) >= out.from && midnight(now) <= out.until;
   const span = o => +o.from === +o.until ? day(o.from) : day(o.from) + ' to ' + day(o.until);
-  const say = (cls, words) => { $('status').className = 'demo-status' + (cls ? ' ' + cls : ''); $('status').textContent = words; };
-  const send = (to, title, body) => chat.unshift({ to, title, body, at: hour(now), day: day(now) });
+  const say = (cls, line) => { $('status').className = 'demo-status' + (cls ? ' ' + cls : ''); $('status').textContent = line; };
+  const send = (to, title, body) => { chat.push({ to, title, body, at: new Date(now), fresh: true, unseen: true }); inbox = to; };
   const chosen = () => CASES.find(c => c.id === picked);
-  // Due follow-ups first, then the oldest. The live tool also counts tags, teammates' changes and cases about to expire.
-  const urgent = list => list.slice().sort((a, b) => due(b) - due(a) || age(b) - age(a));
+  const coverFor = who => who === 'Rep B' && isOut() ? { rep: 'Rep A', since: out.from } : null;
+  const thread = (id, who) => notes.filter(n => n.case === id && canSee(n, who, coverFor(who)));
+  const unread = (id, who) => thread(id, who).filter(n => n.to.length && n.by !== who && n.id > (reads[id + who] || 0));
+  const unreadAll = who => CASES.reduce((sum, c) => sum + unread(c.id, who).length, 0);
+  // Due follow-ups first, then unread tags, then the oldest. The live tool also counts teammates' changes and cases about to expire.
+  const tagged = c => unread(c.id, view).length > 0;
+  const urgent = list => list.slice().sort((a, b) => due(b) - due(a) || tagged(b) - tagged(a) || age(b) - age(a));
   const mine = who => CASES.filter(c => c.rep === who || (who === 'Rep B' && c.rep === 'Rep A' && isOut()));
 
   function daysFor(k) {
@@ -2767,8 +2936,8 @@ document.addEventListener('click', e => {
     // Follow-ups that fall due while Rep A is out come first, then the oldest
     const soon = c => follow[c.id] && follow[c.id].at < plusDays(out.until, 1) ? +follow[c.id].at : Infinity;
     const list = CASES.filter(c => c.rep === 'Rep A').sort((x, y) => (soon(x) === soon(y) ? age(y) - age(x) : soon(x) - soon(y)));
-    const lines = list.map(c => `${c.id}: ${c.status}, ${age(c)} days old` + (follow[c.id] ? `, follow-up ${when(follow[c.id].at).replace(/^To/, 'to')}` : ''));
-    send('Rep B', title, [out.note && 'Note from Rep A: ' + out.note, `${list.length} open cases:`, ...lines].filter(Boolean).join('\n'));
+    const lines = list.map(c => `• ${c.id}: ${c.status}, ${age(c)} days old` + (follow[c.id] ? `, follow-up ${when(follow[c.id].at).replace(/^To/, 'to')}` : ''));
+    send('Rep B', `🌴 ${title}. Start on case ${list[0].id}`, [out.note && 'Note from Rep A: ' + out.note, `${list.length} open cases:`, ...lines].filter(Boolean).join('\n'));
   }
   // Everything still ahead: reminders, the first morning out, and the first morning back
   function ahead() {
@@ -2787,14 +2956,14 @@ document.addEventListener('click', e => {
     now = new Date(list[0].at);
     const said = [];
     list.filter(e => +e.at === +now).forEach(e => {
-      if (e.start) { coverMessage(`You're the backup for Rep A starting today, ${span(out)}`); said.push("Rep A is out. Their open cases are in Rep B's queue, still assigned to Rep A."); }
+      if (e.start) { coverMessage(`Starting today: you're the backup for Rep A, ${span(out)}`); said.push("Rep A is out. Their open cases are in Rep B's queue, still assigned to Rep A."); }
       else if (e.end) { out = null; said.push("Rep A is back, and their cases have left Rep B's queue."); }
     });
     list.filter(e => +e.at === +now && e.id).forEach(e => {
       const f = follow[e.id], to = f.by === 'Rep A' && isOut() ? 'Rep B' : f.by;
-      send(to, to === f.by ? `Your reminder on case ${e.id}` : `Reminder for ${f.by}, who's out, on case ${e.id}`, f.text);
+      send(to, `⏰ ${to === f.by ? 'Your reminder' : `Reminder for ${f.by}, who's out. You're covering, and it's`} on case ${e.id}`, f.text);
       if (f.days) f.next = nextRepeat(f.days, f.next, now);
-      said.push(`${e.id} is back at the top${to === f.by ? '' : ", and the reminder went to Rep B because they're covering"}.`);
+      said.push(`${e.id} is back at the top, and the reminder went to ${to}'s team chat${to === f.by ? '' : " because they're covering"}.`);
     });
     render();
     if (btn('skip').disabled) focusRow();
@@ -2803,7 +2972,7 @@ document.addEventListener('click', e => {
   // Buttons that hide or switch off after a press hand the focus to the chosen case
   const focusRow = () => $('queue').querySelector(`[data-fq-case="${picked}"]`).focus({ preventScroll: true });
   function row(c) {
-    const f = follow[c.id], b = el('button', 'fq-row'), top = el('span', 'fq-top'), n = age(c);
+    const f = follow[c.id], b = el('button', 'fq-row'), top = el('span', 'fq-top'), n = age(c), ping = unread(c.id, view).pop();
     b.type = 'button';
     b.dataset.fqCase = c.id;
     b.setAttribute('aria-pressed', String(c.id === picked));
@@ -2811,14 +2980,15 @@ document.addEventListener('click', e => {
     if (c.rep !== view) top.append(el('span', 'fq-for', 'For ' + c.rep));
     b.append(top);
     if (f) b.append(el('span', 'fq-why' + (due(c) ? ' due' : ''), (due(c) ? 'Follow up now: ' : when(f.at) + (f.days ? ', ' + repeats(f.days) : '') + ': ') + f.text));
+    if (ping) b.append(el('span', 'fq-why tag', `${ping.by} ${tagWords(ping)}: ${ping.text}`));
     if (!f || due(c)) b.append(el('span', 'fq-why' + (n > 28 ? ' red' : n >= 14 ? ' amber' : ''), `${c.type}, open ${n} days` + (n >= 14 ? ', needs attention' : '')));
     b.addEventListener('click', () => { picked = c.id; text.value = f ? f.text : ''; render(); focusRow(); });
     return b;
   }
   function renderQueue() {
-    const list = urgent(mine(view)), later = list.filter(c => follow[c.id] && !due(c)).sort((a, b) => follow[a.id].at - follow[b.id].at);
+    const list = urgent(mine(view)), later = list.filter(c => follow[c.id] && !due(c) && !tagged(c)).sort((a, b) => follow[a.id].at - follow[b.id].at);
     const nodes = [];
-    [['Follow-up due', list.filter(due)], ['Open, oldest first', list.filter(c => !follow[c.id])], ['Later', later]].forEach(([name, items]) => {
+    [['Follow-up due', list.filter(due)], ['Messages for you', list.filter(c => !due(c) && tagged(c))], ['Open, oldest first', list.filter(c => !follow[c.id] && !tagged(c))], ['Later', later]].forEach(([name, items]) => {
       if (items.length) nodes.push(el('div', 'fq-group', `${name} (${items.length})`), ...items.map(row));
     });
     $('queue').replaceChildren(...nodes);
@@ -2837,6 +3007,10 @@ document.addEventListener('click', e => {
     else if (!read) w.append('No upcoming time found yet. Try "tomorrow at 3pm".');
     else if (!read.timed) w.append(el('b', '', day(read.at)), '. Add a time, such as "at 3pm".');
     else w.append(el('b', '', when(read.at)), (read.days ? ', repeats ' + repeats(read.days) : '') + '. Not saved yet.');
+    const n = thread(c.id, view).length;
+    $('notes-title').textContent = 'Notes on ' + c.id;
+    $('notes').textContent = n ? `${n} note${n === 1 ? '' : 's'} you can see.` : 'No notes yet.';
+    btn('write').textContent = n ? 'Open in Messages' : 'Write a note';
   }
   function renderOut() {
     const pick = daysFor(daysOut);
@@ -2845,10 +3019,178 @@ document.addEventListener('click', e => {
     btn('out').hidden = Boolean(out);
     btn('back').hidden = !out;
     $('ooo').textContent = out ? `Out ${span(out)}. Rep B is the backup.` : `${span(pick)}. Rep B will see Rep A's 4 open cases and gets the list now.`;
-    const banner = $('banner'), gone = isOut();
+    const banner = $('banner'), gone = isOut() && view !== 'Rep C';
     banner.hidden = !gone;
     banner.textContent = !gone ? '' : view === 'Rep A' ? `You're marked as out until ${day(out.until)}. Rep B is covering your cases.` : `You're covering for Rep A until ${day(out.until)}. Their open cases are marked below.`;
   }
+
+  // ── Messages: the dashboard's own notes ──
+  const tagWords = n => [ALL, view].some(r => tagsIn(n.text).includes(r)) ? 'tagged you' : !n.to.includes(view) && !n.to.includes(ALL) ? 'tagged Rep A' : 'replied';
+  const face = who => { const s = el('span', 'fq-av ' + who.slice(-1).toLowerCase(), who.slice(-1)); s.setAttribute('aria-hidden', 'true'); return s; };
+  const colored = t => t.split(/(@(?:all|everyone|rep [abc])(?![\p{L}\p{N}_]))/iu).map((part, i) => i % 2 ? el('span', 'fq-tag', part) : part);
+  const press = (cls, label, run) => { const b = el('button', cls, label); b.type = 'button'; b.addEventListener('click', run); return b; };
+  function seenLine(n) {
+    if (!n.to.length) return '🔒 Only you';
+    const saw = r => (reads[n.case + r] || 0) >= n.id, others = TEAM.filter(r => r !== n.by && r !== view);
+    const seen = others.filter(r => saw(r) && (n.to.includes(ALL) || n.to.includes(r))), waiting = others.filter(r => !saw(r) && n.to.includes(r));
+    return [seen.length && 'Seen by ' + seen.join(', '), waiting.length && 'Not seen yet by ' + waiting.join(', ')].filter(Boolean).join(' · ');
+  }
+  function noteBlock(n) {
+    const d = el('div', 'fq-note'), side = el('span'), said = el('span', 'fq-say'), rx = el('span', 'fq-rx');
+    said.append(...colored(n.text));
+    REACTIONS.forEach(([k, icon, name]) => {
+      const who = n.rx[k] || [], label = icon + (who.length ? ' ' + who.length : '');
+      if (n.by === view) { if (who.length) { const s = el('span', 'own', label); s.title = who.join(', '); rx.append(s); } return; }
+      const b = press('', label, () => {
+        n.rx[k] = who.includes(view) ? who.filter(r => r !== view) : [...who, view];
+        renderMessages();
+        $('thread').querySelector(`[data-fq-rx="${n.id}${k}"]`).focus({ preventScroll: true });
+      });
+      b.dataset.fqRx = n.id + k;
+      b.setAttribute('aria-label', `React: ${name}`);
+      b.setAttribute('aria-pressed', String(who.includes(view)));
+      rx.append(b);
+    });
+    side.append(el('b', '', n.by), ' ' + when(n.at), said);
+    if (rx.childNodes.length) side.append(rx);
+    const line = seenLine(n);
+    if (line) side.append(el('span', 'fq-seen', line));
+    d.append(face(n.by), side);
+    return d;
+  }
+  function conversation(id) {
+    const shared = thread(id, view).filter(n => n.to.length), last = shared[shared.length - 1], fresh = unread(id, view);
+    const b = press('fq-conv' + (fresh.length ? ' new' : ''), null, () => openNotes(id)), side = el('span');
+    b.dataset.fqConv = id;
+    side.append(el('span', 'fq-id', id));
+    if (fresh.length) side.append(el('span', 'fq-pill', fresh.some(n => tagWords(n) === 'tagged you') ? 'Tagged you' : 'New'));
+    side.append(el('br'), el('b', '', last.by + ': '), ...colored(last.text));
+    b.append(face(last.by), side);
+    if (fresh.length) b.append(el('span', 'fq-num', String(fresh.length)));
+    return b;
+  }
+  function renderMessages() {
+    if (open && panelOn) { const last = thread(open, view).pop(); if (last) reads[open + view] = last.id; }
+    const area = $('thread');
+    btn('list').hidden = $('write').hidden = !open;
+    $('msg-title').textContent = open || 'Messages';
+    $('msg-sub').textContent = open ? (c => `${c.status} · ${c.rep}`)(CASES.find(c => c.id === open)) : `${view}'s notes and tags`;
+    if (open) {
+      const list = thread(open, view);
+      area.replaceChildren(...(list.length ? list.map(noteBlock) : [el('p', '', 'No notes on this case yet. Write the first one.')]));
+      area.scrollTop = area.scrollHeight;
+    } else {
+      const latest = id => Math.max(0, ...thread(id, view).filter(n => n.to.length).map(n => n.id));
+      const list = CASES.map(c => c.id).filter(latest).sort((a, b) => latest(b) - latest(a));
+      area.replaceChildren(...(list.length ? list.map(conversation) : [el('p', '', "You're all caught up. Notes that tag you show up here.")]));
+      area.scrollTop = 0;
+    }
+    const count = unreadAll(view);
+    box.querySelector('#fq-panel').hidden = !panelOn;
+    btn('bubble').setAttribute('aria-expanded', String(panelOn));
+    btn('bubble').setAttribute('aria-label', 'Messages' + (count ? `, ${count} unread` : ''));
+    $('count').hidden = !count;
+    $('count').textContent = count;
+    views.forEach(b => {
+      const n = b.dataset.fqView === view ? 0 : unreadAll(b.dataset.fqView);
+      b.replaceChildren(b.dataset.fqView, ...(n ? [el('span', 'fq-num', String(n)), el('span', 'sr-only', ' unread')] : []));
+    });
+    renderAudience();
+  }
+  function renderAudience() {
+    if (!open) return;
+    const to = reaches(thread(open, view), words.value, view), gone = isOut() && to.includes('Rep A');
+    const line = !to.length ? '🔒 Only you will see this' : to.includes(ALL) ? 'Everyone will see this' : to.join(', ') + ' will see this' + (gone ? '. Rep A is out' + (view === 'Rep B' ? '' : ', Rep B is covering and will see it too') : '');
+    if ($('aud').textContent !== line) $('aud').textContent = line;
+    btn('ping').disabled = !to.length;
+    btn('ping').parentNode.title = to.length ? '' : 'Tag someone with @ first';
+  }
+  const showPanel = () => box.querySelector('#fq-panel').scrollIntoView({ block: 'nearest', behavior: REDUCED_MOTION ? 'auto' : 'smooth' });
+  function openNotes(id) {
+    open = id; panelOn = true; words.value = ''; btn('ping').checked = false; hits = [];
+    render(); renderPicker();
+    words.focus({ preventScroll: true });
+    showPanel();
+    say('', `Write a note on ${id}. Type @ to tag a teammate, or @all for everyone.`);
+  }
+  // The list that opens while a tag is being typed
+  function findHits() {
+    const m = /(?:^|\s)@([^@\n]{0,30})$/.exec(words.value.slice(0, words.selectionStart));
+    hits = m ? [ALL, ...TEAM.filter(r => r !== view)].filter(r => (r === ALL ? ['all', 'everyone'] : [r.toLowerCase()]).some(f => f.startsWith(m[1].toLowerCase()))) : [];
+    hit = 0;
+    renderPicker();
+  }
+  function renderPicker() {
+    picker.hidden = !hits.length;
+    picker.replaceChildren(...hits.map((r, i) => {
+      const o = el('div', '', r === ALL ? 'all ' : r);
+      if (r === ALL) o.append(el('small', '', 'everyone'));
+      o.id = 'fq-tag-' + i;
+      o.setAttribute('role', 'option');
+      o.setAttribute('aria-selected', String(i === hit));
+      o.addEventListener('mousedown', e => e.preventDefault()); // keeps the cursor in the note
+      o.addEventListener('click', () => pick(r));
+      return o;
+    }));
+    if (hits.length) words.setAttribute('aria-activedescendant', 'fq-tag-' + hit); else words.removeAttribute('aria-activedescendant');
+  }
+  function pick(name) {
+    const at = words.selectionStart, head = words.value.slice(0, words.value.slice(0, at).lastIndexOf('@')) + '@' + name + ' ';
+    words.value = head + words.value.slice(at).replace(/^ /, '');
+    words.focus({ preventScroll: true });
+    words.setSelectionRange(head.length, head.length);
+    hits = [];
+    renderPicker(); renderAudience();
+  }
+  function post() {
+    const body = words.value.trim();
+    if (!body) { words.focus({ preventScroll: true }); return; }
+    const to = reaches(thread(open, view), body, view), n = { id: notes.length + 1, case: open, by: view, text: body, to, rx: {}, at: new Date(now) };
+    const sent = btn('ping').checked && to.length ? pings(n, isOut() ? { rep: 'Rep A', backup: 'Rep B' } : null) : null;
+    notes.push(n);
+    words.value = ''; btn('ping').checked = false; hits = [];
+    if (sent) sent.forEach(p => send(p.to, `${p.from} on case ${open}`, body));
+    render(); renderPicker();
+    words.focus({ preventScroll: true });
+    const names = to.includes(ALL) ? 'Everyone' : to.join(' and ');
+    if (!to.length) say('ok', `Saved on ${open}. Nobody is tagged, so only you can see it.`);
+    else if (!sent) say('ok', `Posted. ${names} will see it in Messages. Tick "Tag in team chat" to message them there too.`);
+    else if (!sent.length) say('ok', "Posted. You're covering for Rep A, so there was nobody else to message.");
+    else if (sent.some(p => /who's out/.test(p.from))) say('ok', "Posted. Rep A is out, so their team chat message went to Rep B, who's covering.");
+    else say('ok', `Posted, and sent to ${sent.map(p => p.to).join(' and ')} in team chat. Press "Open the dashboard" there to see their side.`);
+  }
+
+  // ── Team chat, simulated: what lands in each person's chat app ──
+  function message(m, time, link) {
+    const d = el('div', 'fq-msg' + (m.fresh ? ' new' : '')), icon = el('span', 'fq-bot', 'CD'), side = el('span'), body = el('span', 'fq-body');
+    icon.setAttribute('aria-hidden', 'true');
+    body.append(el('b', '', m.title), '\n' + m.body);
+    side.append(el('b', '', 'Case Dashboard'), el('span', 'fq-app', 'APP'), time, body, ...(link ? [link] : []));
+    d.append(icon, side);
+    return d;
+  }
+  function renderChat() {
+    chat.filter(m => m.to === inbox).forEach(m => { m.unseen = false; });
+    inboxes.forEach(b => {
+      const who = b.dataset.fqInbox, n = chat.filter(m => m.to === who && m.unseen).length;
+      b.setAttribute('aria-pressed', String(who === inbox));
+      b.replaceChildren(who, ...(n ? [el('span', 'fq-num', String(n)), el('span', 'sr-only', ' new')] : []));
+    });
+    const list = chat.filter(m => m.to === inbox), log = $('chat');
+    log.replaceChildren(...(list.length ? list.map(m => {
+      const d = message(m, when(m.at), press('fq-open', 'Open the dashboard', () => { viewAs(m.to); showPanel(); }));
+      m.fresh = false;
+      return d;
+    }) : [el('p', '', `No messages for ${inbox} yet.`)]));
+    log.scrollTop = log.scrollHeight;
+  }
+  function viewAs(who) {
+    view = who; open = null; panelOn = true; hits = [];
+    render(); renderPicker();
+    const n = unreadAll(who);
+    say('', `Viewing as ${who}. ` + (n ? `${n === 1 ? 'A new note is' : n + ' new notes are'} waiting in Messages.` : 'Nothing new in Messages.'));
+  }
+
   function render() {
     if (!mine(view).some(c => c.id === picked)) { picked = urgent(mine(view))[0].id; text.value = follow[picked] ? follow[picked].text : ''; }
     const next = ahead()[0];
@@ -2857,33 +3199,33 @@ document.addEventListener('click', e => {
     btn('skip').textContent = next ? 'Skip ahead to ' + when(next.at).replace(/^To/, 'to') : 'Skip ahead';
     views.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.fqView === view)));
     $('queue-title').textContent = view + "'s queue";
-    renderQueue(); renderFollow(); renderOut();
-    $('chat').replaceChildren(...(chat.length ? chat.map(m => {
-      const d = el('div', 'fq-msg');
-      d.append(el('b', '', `To ${m.to}: ${m.title}`), ` (${m.day}, ${m.at})\n${m.body}`);
-      return d;
-    }) : [el('div', 'fq-msg', 'No messages yet.')]));
+    renderMessages(); renderQueue(); renderFollow(); renderOut(); renderChat();
   }
   function setFollow() {
     const read = readWhen(text.value, now);
     if (!read || !read.timed) return;
-    const words = text.value.trim();
-    text.value = words;
-    follow[picked] = { text: words, at: read.at, next: read.at, days: read.days, by: view };
+    const line = text.value.trim();
+    text.value = line;
+    follow[picked] = { text: line, at: read.at, next: read.at, days: read.days, by: view };
     render();
     say('ok', `${picked} is set aside until ${when(read.at).replace(/^To/, 'to')}${read.days ? ', then ' + repeats(read.days) : ''}. Skip ahead to see it come back.`);
   }
   function reset() {
     now = new Date(2027, 0, 4, 9, 0);
-    view = 'Rep A'; picked = 'C-3003'; follow = {}; out = null; chat = []; daysOut = 'tomorrow';
-    text.value = 'call owner tomorrow at 3pm'; note.value = '';
-    render();
-    say('', 'Start with Set: the follow-up on C-3003 is already typed.');
+    view = 'Rep A'; picked = 'C-3003'; follow = {}; out = null; daysOut = 'tomorrow';
+    const at = new Date(2027, 0, 4, 8, 52), first = '@Rep A owner called, the W9 is on its way. Can you check it today?';
+    notes = [{ id: 1, case: 'C-3002', by: 'Rep C', text: first, to: ['Rep A'], rx: {}, at }];
+    reads = { 'C-3002Rep C': 1 };
+    chat = [{ to: 'Rep A', title: 'Rep C tagged you on case C-3002', body: first, at }];
+    open = null; panelOn = true; inbox = 'Rep A'; hits = []; hit = 0;
+    text.value = 'call owner tomorrow at 3pm'; note.value = words.value = ''; btn('ping').checked = false;
+    render(); renderPicker();
+    say('', 'Rep C tagged Rep A on C-3002. Open it in Messages to reply.');
   }
   btn('set').addEventListener('click', () => { setFollow(); btn('skip').focus(); });
   text.addEventListener('input', renderFollow);
   text.addEventListener('keydown', e => { if (e.key === 'Enter' && !btn('set').disabled) { e.preventDefault(); setFollow(); } });
-  box.querySelectorAll('[data-fq-text]').forEach(b => b.addEventListener('click', () => { text.value = b.dataset.fqText; renderFollow(); }));
+  all('text').forEach(b => b.addEventListener('click', () => { text.value = b.dataset.fqText; renderFollow(); }));
   btn('done').addEventListener('click', () => {
     const f = follow[picked];
     f.at = f.next = nextRepeat(f.days, f.at, now);
@@ -2894,24 +3236,91 @@ document.addEventListener('click', e => {
   btn('clear').addEventListener('click', () => { delete follow[picked]; text.value = ''; render(); say('', `The follow-up on ${picked} is cleared.`); focusRow(); });
   btn('skip').addEventListener('click', skip);
   btn('reset').addEventListener('click', reset);
-  views.forEach(b => b.addEventListener('click', () => { view = b.dataset.fqView; render(); }));
+  views.forEach(b => b.addEventListener('click', () => viewAs(b.dataset.fqView)));
   dayBtns.forEach(b => b.addEventListener('click', () => { daysOut = b.dataset.fqDays; renderOut(); }));
   btn('out').addEventListener('click', () => {
     out = Object.assign(daysFor(daysOut), { note: note.value.trim() });
     coverMessage(`You're the backup for Rep A, ${span(out)}`);
     render();
-    say('ok', isOut() ? "Rep B has the list, and the cases are in Rep B's queue now. Open it to see them." : `Rep B has the list. The cases join Rep B's queue on ${day(out.from)}. Skip ahead to see it.`);
+    say('ok', isOut() ? "Rep B has the list in team chat, and the cases are in Rep B's queue now. View as Rep B to see them." : `Rep B has the list in team chat. The cases join Rep B's queue on ${day(out.from)}. Skip ahead to see it.`);
     btn('back').focus();
   });
   btn('back').addEventListener('click', () => {
     out = null;
-    send('Rep B', "You're no longer the backup for Rep A", "Rep A's cases are not in your queue. Nothing to do.");
+    send('Rep B', "✅ You're no longer the backup for Rep A", "Rep A's cases are not in your queue. Nothing to do.");
     render();
     say('ok', 'Rep A is back. Nothing was ever reassigned, so there is nothing to hand back.');
     btn('out').focus();
   });
+  btn('write').addEventListener('click', () => openNotes(picked));
+  btn('list').addEventListener('click', () => {
+    const id = open;
+    open = null; hits = [];
+    render(); renderPicker();
+    ($('thread').querySelector(`[data-fq-conv="${id}"]`) || btn('bubble')).focus({ preventScroll: true });
+  });
+  btn('bubble').addEventListener('click', () => { panelOn = !panelOn; render(); });
+  btn('send').addEventListener('click', post);
+  words.addEventListener('input', () => { findHits(); renderAudience(); });
+  words.addEventListener('blur', () => { hits = []; renderPicker(); });
+  words.addEventListener('keydown', e => {
+    if (hits.length) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); hit = (hit + (e.key === 'ArrowDown' ? 1 : hits.length - 1)) % hits.length; renderPicker(); return; }
+      if (e.key === 'Enter' || e.key === 'Tab') { e.preventDefault(); pick(hits[hit]); return; }
+      if (e.key === 'Escape') { e.stopPropagation(); hits = []; renderPicker(); return; }
+    }
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); post(); }
+  });
+  inboxes.forEach(b => b.addEventListener('click', () => { inbox = b.dataset.fqInbox; renderChat(); }));
   reset();
+
+  // ── The quick version: one line, Tag or Remind, and the message it sends. Same rules as above. ──
+  const mini = document.getElementById('demo-ping'), part = k => mini.querySelector(`[data-pg="${k}"]`);
+  const line = mini.querySelector('#pg-text'), go = mini.querySelector('[data-pg-send]'), modes = [...mini.querySelectorAll('[data-pg-mode]')];
+  const START = new Date(2027, 0, 4, 9, 0);
+  const TRY = {
+    tag: [['@Rep B', '@Rep B can you call the owner?'], ['@Rep C', '@Rep C is the W9 in?'], ['@all', "@all I'm taking this one today"]],
+    remind: [['tomorrow at 3pm', 'call owner tomorrow at 3pm'], ['in 30 minutes', 'check the W9 in 30 minutes'], ['every Monday at 9am', 'check docs every Monday at 9am']]
+  };
+  let mode;
+  // What this line would send, or { ask } when something is missing. Rep A is the one writing.
+  function plan() {
+    if (mode === 'tag') {
+      const list = pings({ by: 'Rep A', to: tagsIn(line.value).filter(r => r !== 'Rep A') }, null);
+      if (!list.length) return { ask: 'Tag someone, such as @Rep B. A note with no tag stays private to you.' };
+      return { to: list.map(p => p.to).join(' and '), title: `${list[0].from} on case C-3002`, at: START, lands: 'right away' };
+    }
+    const read = readWhen(line.value, START);
+    if (read && read.beyond) return { ask: 'This demo reads days, weekdays and times. The live tool also reads dates and monthly repeats.' };
+    if (!read || !read.timed) return { ask: 'Add a time, such as "tomorrow at 3pm".' };
+    return { to: 'Rep A', title: '⏰ Your reminder on case C-3002', at: read.at, lands: when(read.at, START).replace(/^To/, 'to') + (read.days ? ', then ' + repeats(read.days) : '') };
+  }
+  function hint() {
+    const p = plan();
+    go.disabled = Boolean(p.ask);
+    part('hint').textContent = p.ask || `Goes to ${p.to}${mode === 'tag' ? ' ' : ', '}${p.lands}.`;
+  }
+  function write(words) { line.value = words; hint(); }
+  function fire() {
+    const p = plan();
+    if (p.ask) return;
+    part('chat').replaceChildren(el('div', 'pg-to', `To ${p.to}, ${p.lands}`), message({ title: p.title, body: line.value.trim(), fresh: true }, when(p.at, START)));
+  }
+  function choose(k) {
+    mode = k;
+    modes.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.pgMode === k)));
+    go.textContent = k === 'tag' ? 'Send' : 'Set reminder';
+    part('chips').replaceChildren(...TRY[k].map(([label, words]) => press('demo-btn', label, () => write(words))));
+    part('chat').replaceChildren(el('p', '', k === 'tag' ? 'Press Send. The message they get shows up here.' : 'Press Set reminder. The message you get at that time shows up here.'));
+    write(TRY[k][0][1]);
+  }
+  modes.forEach(b => b.addEventListener('click', () => choose(b.dataset.pgMode)));
+  line.addEventListener('input', hint);
+  line.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); fire(); } });
+  go.addEventListener('click', fire);
+  choose('tag');
 })();
+
 
 // ── COO/COLE Data Lookup: SQL-style filters over invented cases ──
 (function () {
